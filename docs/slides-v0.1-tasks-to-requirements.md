@@ -178,6 +178,9 @@ From `docs/plan.md` (tag `v0.1`), tasks were the atomic split of the plan:
 
 *From:* plan **T3** · `feat/expense-storage`
 
+> **Amended at DESIGN:** the mechanism changed from `localStorage` to a **browser cookie**
+> — DEC-005 (see the DESIGN slide below).
+
 ---
 
 ## REQ-101 — the non-functional story
@@ -212,12 +215,35 @@ From `docs/plan.md` (tag `v0.1`), tasks were the atomic split of the plan:
 
 ---
 
+## DESIGN asks what REQ assumed
+
+The REQ stage **inherited** v0.1's mechanism: persistence was written as `localStorage`
+(`calcapp.expenses`) because that is what the code did — the mechanism was never put to me
+as an explicit question.
+
+At DESIGN (Step 4) the agent asked the persistence question **explicitly**
+("`localStorage`, IndexedDB, or server-side?"). I chose a **browser cookie**.
+
+- **DEC-005** — persistence = browser cookie, *superseding v0.1's `localStorage`*.
+- Consequences: ≈4 KB cap (silent-loss risk), cookie is script-readable (XSS, no
+  `HttpOnly` client-side), existing data must be migrated; reversibility = medium.
+- Follow-through: REQ-007 amended (cookie, + capacity guard), new **TASK-008**
+  (`feat/cookie-storage`).
+
+> **Lesson:** an implicit assumption survives until someone asks. REQ framed *what*;
+> DESIGN forced the *how* — and the answer changed.
+
+<!-- Point for the audience: the retrofit REQ stage was descriptive (it just recorded localStorage), so the mechanism was never a decision. Only DESIGN's explicit question made it one — that is why Gates and elicitation exist. -->
+
+---
+
 ## Traceability is the point
 
 ```
 REQ-003 (validation) ── derives_from ──▶ TASK-001
 REQ-004 (dashboard)  ── derives_from ──▶ TASK-002, TASK-004
 REQ-007 (storage)    ── derives_from ──▶ TASK-003
+REQ-007 (cookie)     ── changed_by   ──▶ DEC-005 / TASK-008
 REQ-101 (coverage)   ── derives_from ──▶ TASK-006
                          REQ-nnn ── tested_by ──▶ TST-nnn
 ```
@@ -236,6 +262,7 @@ REQ-101 (coverage)   ── derives_from ──▶ TASK-006
 2. Nothing new was built — the transformation buys **traceability and a testable definition of done**.
 3. Tasks are disposable; requirements survive the sprint. Write tasks to work, requirements to last.
 4. A Gate you always accept is not a Gate: at least one change or refusal per activity.
+5. REQ records what you asked; **DESIGN exposes what you assumed** — so ask the *how*, too.
 
 **Next:** the same cycle, on your own project.
 
