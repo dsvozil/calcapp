@@ -4,7 +4,7 @@
 
 gse_version: "0.93.5"                  # filled by /gse:hug from VERSION registry at project init
 current_sprint: 1                      # promoted 0 → 1 by /gse:plan --strategic (2026-12-03)
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 0.0                           # Composite score 0-10
+  score: 5.9                           # Composite score 0-10 (mean of enabled dimensions)
   dimensions:
-    requirements_coverage: 0           # 0-10: % of REQ with linked passing tests
-    test_pass_rate: 0                  # 0-10: % of tests passing
-    design_debt: 0                     # 0-10: inverse of known shortcuts
-    review_findings: 0                 # 0-10: ratio of resolved findings
-    complexity_budget: 0               # 0-10: budget consumption ratio
-    traceability: 0                    # 0-10: % of artefacts with traces
-    git_hygiene: 0                     # 0-10: branch health
-    ai_integrity: 0                    # 0-10: unverified assertions, engagement
-  last_computed: ""                    # ISO 8601 timestamp
+    requirements_coverage: 8           # 0-10: % of REQ with linked passing tests (matrix stale → -)
+    test_pass_rate: 10                 # 0-10: % of tests passing (48/48)
+    design_debt: 6                     # 0-10: inverse of known shortcuts (contract drift)
+    review_findings: 2                 # 0-10: ratio of resolved findings (0/19 resolved)
+    complexity_budget: 2               # 0-10: budget consumption ratio (14/10 over)
+    traceability: 5                    # 0-10: % of artefacts with traces (reqs matrix empty)
+    git_hygiene: 8                     # 0-10: branch health (3 feature + integration)
+    ai_integrity: 6                    # 0-10: unverified assertions, engagement
+  last_computed: "2026-12-03T13:45:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -350,9 +350,73 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-03T12:48:20Z"
     sprint: 1
     summarized: false
+  # --- /gse:pause — end-of-session check (2026-12-03T13:46:30Z) — axes 2-8 ---
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    observation: "No drift threshold reached (single session, profile_drift_signals empty), but a consistent lean is visible: the learner declined the agent's 'recommended' option in 5 of 5 Gate decisions, each time preferring the non-default path. Declared decision_involvement: collaborative is honoured — the Gates were actively engaged, not rubber-stamped. If anything this suggests the recommendation default (tier_bias: balanced, conservative-on-scope) is miscalibrated for this learner, not that the profile is wrong."
+    evidence: "decisions.md → DEC-002 (retrofit vs new feature), DEC-003 (accept 11/10 vs defer TASK-007), DEC-004 (accept RQ-001/002 vs amend), DEC-005 (cookie vs localStorage), DEC-008 (accept UXH-001 vs amend) — all against agent recommendation; status.yaml → profile_drift_signals: {} (empty)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T13:46:30Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "Plan scoped 11 pts (already 1 over the 10-pt cap, DEC-003) then grew to 14 mid-flight (+27%, DEC-005 cookie migration), and the full 14 was consumed in a single session. For a foundation/retrofit sprint the signal is mid-flight scope growth, not raw pace. Recommend bounding the open FIX to the 6 HIGH findings and deferring the 13 MED / 12 LOW to next-sprint intake, so this sprint can close without silently expanding an already-exhausted budget."
+    evidence: "plan.yaml → budget.total: 14, consumed: 14, remaining: 0, cap: 10; coherence.scope_changes (plan +1, design +3); coherence.alerts: [budget_pressure, significant_scope_drift]; review.md → 31 findings (6 HIGH)"
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-03T13:46:30Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:pause"
+    observation: "Canonical LC02 sequence followed end-to-end (collect→assess→plan→reqs→design→preview→tests→produce→review); fix correctly inserted at the head of pending after review surfaced findings; no activity skipped. No anomaly."
+    evidence: "plan.yaml → workflow.completed (9 entries, canonical order), skipped: [] (len 0), active: fix, pending: [deliver]"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T13:46:30Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:pause"
+    observation: "Baseline only — sprint 1 is the first, so no trend yet (needs >= 3 sprints). The first data point is notable and worth carrying forward: 48/48 tests green at 98.7% stmts, yet REVIEW returned 31 findings incl. 6 HIGH and 2 execution-confirmed bugs (RVW-001/002) — the suite is green on paths review shows are broken. Seed for the trend."
+    evidence: "status.yaml → health.dimensions: test_pass_rate 10, review_findings 2 (0/19 resolved); review_findings_open: 19; review.md → 31 findings (6 HIGH, 13 MED, 12 LOW)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T13:46:30Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    observation: "Genuine high engagement — no rubber-stamping. The learner shaped 5 of 5 Gate decisions against the agent's recommendation and actively managed scope, so the acceptance-streak counter sits at baseline and no pushback intervention is warranted. Positive signal; no action."
+    evidence: "status.yaml → consecutive_acceptances: 0, pushback_dismissed: 0; decisions.md → DEC-002/003/004/005/008 (all user-modified); learning_preambles 3/3 consumed (LRN-001/002/003)"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T13:46:30Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:pause"
+    observation: "No unsanctioned deviation. The over-budget sprint (14/10) and the mid-flight scope change (cookies) were both Gate-approved and recorded (DEC-003, DEC-005) — sanctioned coherence deviations, not methodology drift. No bypassed activity."
+    evidence: "plan.yaml → workflow.skipped: [] (len 0); decisions.md → DEC-003, DEC-005 (Tier: Gate); no methodology-deviation DEC entries"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T13:46:30Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "Session delivered the entire sprint intake in one sitting: 14 pts consumed, 11 lifecycle activities in ~64 min, ending with 19 open findings (6 HIGH) and zero budget headroom. 14 pts sits at the top of spec §8 foundation guidance (15) and 40% over the config cap (10). The concern is load shape, not duration — a full sprint's worth of scope plus an unaddressed high-severity fix debt in a single session. Recommend closing the 6 HIGH via a bounded FIX, then a dedicated stabilization sprint (spec §8 → 8 pts) for the remainder rather than a marathon continuation."
+    evidence: "plan.yaml → budget.total 14 / consumed 14 / remaining 0 / cap 10; status.yaml → current_sprint 1, sessions_without_progress 0; activity_history 11 activities 12:41→13:45 (~64 min); review_findings_open 19; spec §8 foundation 15 pts"
+    severity: high
+    decision: advise
+    timestamp: "2026-12-03T13:46:30Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:tests"            # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T13:24:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:fix"              # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T14:05:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -374,14 +438,25 @@ activity_history:                      # per-sprint activity log (reset at sprin
     completed_at: "2026-12-03T13:24:00Z"
     sprint: 1
     notes: "test-strategy.md approved; 11 TSTs; coverage ≥90%; TST impl gap → TASK-006."
+  - activity: /gse:produce
+    completed_at: "2026-12-03T13:30:00Z"
+    sprint: 1
+    notes: "8 tasks: TASK-001..005 artefacts (from REQS/DESIGN); TASK-006 policy tests; TASK-007 vitest→0 advisories; TASK-008 cookie storage (RED+GREEN). 3 branches."
+  - activity: /gse:review
+    completed_at: "2026-12-03T13:45:00Z"
+    sprint: 1
+    notes: "6 perspectives + devil-advocate; 31 findings (6 HIGH, 13 MED, 12 LOW); RVW-001/002 execution-confirmed bugs."
+  - activity: /gse:fix
+    completed_at: "2026-12-03T14:05:00Z"
+    sprint: 1
+    notes: "6 HIGH fixed (RVW-001..006); 50/50 green; 25 MED/LOW deferred to a stabilization sprint."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {}               # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
+task_status_snapshot: {TASK-001: reviewed, TASK-002: reviewed, TASK-003: reviewed, TASK-004: reviewed, TASK-005: reviewed, TASK-006: fixing, TASK-007: fixing, TASK-008: fixing}  # comparison source for sessions_without_progress
 
 # Review findings counter (used by hooks)
-review_findings_open: 0
-
+review_findings_open: 13
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
 # Capped at last 20 entries; older entries are summarized per audit.md Step 6.

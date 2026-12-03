@@ -82,6 +82,30 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
     expect(loadExpenses()).toEqual([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
   })
 
+  // RVW-001 regression — a non-string date must not throw out of loadExpenses.
+  it('TST-007 drops rows whose date is not a string without throwing', () => {
+    setRawCookie(
+      STORAGE_KEY,
+      JSON.stringify([
+        { id: 'ok', amount: 1, category: 'Food', date: '2026-01-01' },
+        { id: 'numeric-date', amount: 5, category: 'Food', date: 20260101 },
+        { id: 'missing-date', amount: 5, category: 'Food' },
+        { id: 'null-date', amount: 5, category: 'Food', date: null },
+      ]),
+    )
+
+    expect(() => loadExpenses()).not.toThrow()
+    expect(loadExpenses()).toEqual([{ id: 'ok', amount: 1, category: 'Food', date: '2026-01-01' }])
+  })
+
+  // RVW-002 regression — a malformed percent-encoded cookie must yield [], not throw.
+  it('TST-007 returns [] for a malformed percent-encoded cookie value', () => {
+    document.cookie = `${STORAGE_KEY}=%E0%A4%A; Path=/`
+
+    expect(() => loadExpenses()).not.toThrow()
+    expect(loadExpenses()).toEqual([])
+  })
+
   // Values with cookie-unsafe characters must survive the encode/decode round-trip.
   it('TST-007 round-trips values containing spaces, commas and quotes', () => {
     const tricky: ExpenseDraft[] = [{ amount: 1, category: 'Other', date: '2026-01-01' }]
