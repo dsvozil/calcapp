@@ -31,6 +31,13 @@ items:
     github_issue: null
     created: "2026-12-03T12:48:11Z"
     updated: "2026-12-03T12:48:11Z"
+    test_evidence:
+      status: pass
+      campaign_ref: docs/sprints/sprint-01/review.md
+      timestamp: "2026-12-03T14:10:00Z"
+      pass_rate: 100
+      code_coverage: 96.19
+      summary: "50/50 vitest green; src/ coverage 96.19% stmts"
 
   - id: TASK-002
     title: "REQ: money helpers"
@@ -59,6 +66,13 @@ items:
     github_issue: null
     created: "2026-12-03T12:48:11Z"
     updated: "2026-12-03T12:48:11Z"
+    test_evidence:
+      status: pass
+      campaign_ref: docs/sprints/sprint-01/review.md
+      timestamp: "2026-12-03T14:10:00Z"
+      pass_rate: 100
+      code_coverage: 96.19
+      summary: "50/50 vitest green; src/ coverage 96.19% stmts"
 
   - id: TASK-003
     title: "REQ: storage & load-time validation"
@@ -87,6 +101,13 @@ items:
     github_issue: null
     created: "2026-12-03T12:48:11Z"
     updated: "2026-12-03T12:48:11Z"
+    test_evidence:
+      status: pass
+      campaign_ref: docs/sprints/sprint-01/review.md
+      timestamp: "2026-12-03T14:10:00Z"
+      pass_rate: 100
+      code_coverage: 96.19
+      summary: "50/50 vitest green; src/ coverage 96.19% stmts"
 
   - id: TASK-004
     title: "REQ: UI flows (routing, add, dashboard, delete)"
@@ -115,6 +136,13 @@ items:
     github_issue: null
     created: "2026-12-03T12:48:11Z"
     updated: "2026-12-03T12:48:11Z"
+    test_evidence:
+      status: pass
+      campaign_ref: docs/sprints/sprint-01/review.md
+      timestamp: "2026-12-03T14:10:00Z"
+      pass_rate: 100
+      code_coverage: 96.19
+      summary: "50/50 vitest green; src/ coverage 96.19% stmts"
 
   - id: TASK-005
     title: "DES: component structure, routing & data model"
@@ -143,6 +171,13 @@ items:
     github_issue: null
     created: "2026-12-03T12:48:11Z"
     updated: "2026-12-03T12:48:11Z"
+    test_evidence:
+      status: pass
+      campaign_ref: docs/sprints/sprint-01/review.md
+      timestamp: "2026-12-03T14:10:00Z"
+      pass_rate: 100
+      code_coverage: 96.19
+      summary: "50/50 vitest green; src/ coverage 96.19% stmts"
 
   - id: TASK-006
     title: "TST: test strategy — REQ → existing tests"
@@ -171,6 +206,13 @@ items:
     github_issue: null
     created: "2026-12-03T12:48:11Z"
     updated: "2026-12-03T12:48:11Z"
+    test_evidence:
+      status: pass
+      campaign_ref: docs/sprints/sprint-01/review.md
+      timestamp: "2026-12-03T14:10:00Z"
+      pass_rate: 100
+      code_coverage: 96.19
+      summary: "50/50 vitest green; src/ coverage 96.19% stmts"
 
   - id: TASK-007
     title: "Bump the vitest chain to clear 3 critical advisories"
@@ -199,6 +241,13 @@ items:
     github_issue: null
     created: "2026-12-03T12:48:11Z"
     updated: "2026-12-03T12:48:11Z"
+    test_evidence:
+      status: pass
+      campaign_ref: docs/sprints/sprint-01/review.md
+      timestamp: "2026-12-03T14:10:00Z"
+      pass_rate: 100
+      code_coverage: 96.19
+      summary: "50/50 vitest green; src/ coverage 96.19% stmts"
 
   - id: TASK-008
     title: "Migrate persistence from localStorage to a browser cookie"
@@ -227,3 +276,10 @@ items:
     github_issue: null
     created: "2026-12-03T13:02:00Z"
     updated: "2026-12-03T13:02:00Z"
+    test_evidence:
+      status: pass
+      campaign_ref: docs/sprints/sprint-01/review.md
+      timestamp: "2026-12-03T14:10:00Z"
+      pass_rate: 100
+      code_coverage: 96.19
+      summary: "50/50 vitest green; src/ coverage 96.19% stmts"
