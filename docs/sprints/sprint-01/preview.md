@@ -4,7 +4,7 @@ gse:
   sprint: 1
   branch: gse/sprint-01/integration
   preview_variant: static
-  status: draft
+  status: approved
   created: "2026-12-03"
   updated: "2026-12-03"
   traces:
@@ -115,3 +115,12 @@ _LOW findings (Step 2.5 pass) — for visibility at PRODUCE and REVIEW._
 ## Accepted Risk
 
 - **UXH-001 (HIGH)** — migration silent-data-loss path **accepted via DEC-008**. See `.gse/decisions.md`. The cheap mitigation (clear the legacy key only after a verified write) remains available and is preferred before any non-dev use.
+
+## Inform-tier Decisions
+
+_Autonomous, low-risk choices made during PREVIEW (P7). Accepted as-is at closure (spec P16)._
+
+- Preview scoped to **TASK-008 only** — the sprint's single user-visible surface.
+- Wireframes rendered as **ASCII** (not image mockups).
+- Sample data **reuses the REQ values** (`42.50 / Food / 2026-11-10`) for continuity.
+- The localStorage→cookie **migration is shown** in the data-model preview (visibility over omission).

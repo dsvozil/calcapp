@@ -68,12 +68,15 @@ workflow:
     - activity: design
       completed_at: "2026-12-03T13:10:00Z"
       notes: "design.md approved; DEC-005 (cookies) + DEC-006 + DEC-007; architect (RVW-001..008) + security (SEC-001..006) findings applied; TASK-008 added."
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-03T13:18:00Z"
+      notes: "preview.md approved (static variant); ux-advocate pass → DEC-008 (UXH-001 accepted), 5 MED watch list, 4 LOW notes."
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T13:10:00Z"
+  last_evaluated: "2026-12-03T13:18:00Z"
   scope_changes:
     - timestamp: "2026-12-03T12:48:11Z"
       trigger: plan
