@@ -92,3 +92,31 @@ Each DEC-NNN entry follows this canonical structure. The `sprint:` field is REQU
 - **Consequences (P8):** *Now* — `src/storage.ts` and `tests/storage.test.ts` rewritten (TASK-008); cookies cap at ≈4 KB, materially limiting stored expenses (~30–50 rows); a client-readable cookie is exposed to any script on the page (XSS) and `HttpOnly` is impossible for a client-only store; cookies ride every HTTP request (moot — no server). *3 months* — silent data loss risk once the 4 KB cap is approached; migration of existing `localStorage` data needed. *1 year* — likely revisited on capacity grounds; **reversibility: medium cost** (rewrite `storage.ts` + tests).
 - **Review trigger:** when stored expenses approach the 4 KB cap, or if a backend is introduced.
 - **Traces:** derives_from: [REQ-007] | impacts: [TASK-003, TASK-008]
+
+### DEC-006 — Single shared validation module
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Validation lives in one module (`src/expense.ts`); both the form (on submit) and load-time (on read) route through `validateExpense` (+ the id rule) rather than re-deriving the rules.
+- **Context:** DESIGN Step 4. v0.1 had two rule sets — `validateExpense` (form) and `isStoredExpense` (storage) — which can drift (the `amount > 0` rule was already duplicated).
+- **Options considered:** (1) One shared module, load routes through it [chosen]; (2) validate per call-site; (3) schema library (Zod).
+- **Rationale:** A single rule source prevents silent divergence between what is accepted on entry and what is dropped on load. Zod was rejected as over-weight for three scalar rules.
+- **Consequences (P8):** *Now* — TASK-008 routes `loadExpenses` through `validateExpense` (small refactor). *3 months* — rule changes apply in one place. *1 year* — no drift. Reversibility: low cost.
+- **Review trigger:** if validation grows beyond scalar rules (e.g. cross-field or async).
+- **Traces:** derives_from: [REQ-003] | impacts: [TASK-001, TASK-003, TASK-008]
+
+### DEC-007 — Framework-free domain modules (policy-enforced)
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** `src/expense.ts`, `src/money.ts`, `src/storage.ts` must not import React (or page/form modules). A policy test enforces the boundary via an explicit allow-list.
+- **Context:** DESIGN Step 4 + architect rule on heavy UI frameworks. The domain modules live flat under `src/`, so a `src/domain/**` glob would not apply.
+- **Options considered:** (1) Framework-free + allow-list policy test [chosen]; (2) framework-free, no enforcement; (3) allow React in domain.
+- **Rationale:** Keeps core logic framework-agnostic and unit-testable without a DOM; the allow-list form is enforceable against the current flat layout.
+- **Consequences (P8):** *Now* — adds one policy test. *3 months* — prevents accidental React coupling in domain code. *1 year* — easier framework migration. Reversibility: low cost (delete the policy test).
+- **Review trigger:** if the domain modules are moved under `src/domain/` (switch the policy to a glob).
+- **Traces:** derives_from: [REQ-003, REQ-004, REQ-007] | impacts: [TASK-002, TASK-003]
