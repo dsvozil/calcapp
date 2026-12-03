@@ -1,0 +1,306 @@
+# GSE-One Backlog Archive — delivered TASKs, moved by /gse:compound Step 5
+# Archived sprints are read-only; consult via /gse:status --history.
+
+items:
+- id: TASK-001
+  title: 'REQ: expense model & validation'
+  description: Write REQ- artefacts (Given/When/Then) for the v0.1 expense model and
+    validation rules.
+  artefact_type: requirement
+  sprint: 1
+  priority: must
+  complexity: 1
+  traces:
+    implements: []
+    derives_from:
+    - GAP-01
+  acceptance_criteria: A REQ- artefact defines the Expense type and every validation
+    rule (positive amount, known category, non-empty date) as Given/When/Then, and
+    each rule traces to an existing test in tests/expense.test.ts.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-03T14:20:00Z'
+  completed_at: '2026-12-03T13:40:00Z'
+  origin: plan
+  origin_ref: null
+  git:
+    branch: gse/sprint-01/docs/req-expense
+    branch_status: deleted
+    worktree: null
+    worktree_status: removed
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  created: '2026-12-03T12:48:11Z'
+  updated: '2026-12-03T12:48:11Z'
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/review.md
+    timestamp: '2026-12-03T14:10:00Z'
+    pass_rate: 100
+    code_coverage: 96.19
+    summary: 50/50 vitest green; src/ coverage 96.19% stmts
+- id: TASK-002
+  title: 'REQ: money helpers'
+  description: Write REQ- artefacts (Given/When/Then) for formatAmount and monthTotal.
+  artefact_type: requirement
+  sprint: 1
+  priority: must
+  complexity: 1
+  traces:
+    implements: []
+    derives_from:
+    - GAP-01
+  acceptance_criteria: A REQ- artefact defines formatAmount (e.g. 42.5 → '42.50 €')
+    and monthTotal (sum of a given calendar month only) as Given/When/Then, traced
+    to tests/money.test.ts.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-03T14:20:00Z'
+  completed_at: '2026-12-03T13:40:00Z'
+  origin: plan
+  origin_ref: null
+  git:
+    branch: gse/sprint-01/docs/req-money
+    branch_status: deleted
+    worktree: null
+    worktree_status: removed
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  created: '2026-12-03T12:48:11Z'
+  updated: '2026-12-03T12:48:11Z'
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/review.md
+    timestamp: '2026-12-03T14:10:00Z'
+    pass_rate: 100
+    code_coverage: 96.19
+    summary: 50/50 vitest green; src/ coverage 96.19% stmts
+- id: TASK-003
+  title: 'REQ: storage & load-time validation'
+  description: Write REQ- artefacts (Given/When/Then) for the localStorage persistence
+    layer.
+  artefact_type: requirement
+  sprint: 1
+  priority: must
+  complexity: 1
+  traces:
+    implements: []
+    derives_from:
+    - GAP-01
+  acceptance_criteria: A REQ- artefact defines save/load semantics — round-trip fidelity,
+    missing key → [], corrupt JSON → [], invalid rows dropped — as Given/When/Then,
+    traced to tests/storage.test.ts.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-03T14:20:00Z'
+  completed_at: '2026-12-03T13:40:00Z'
+  origin: plan
+  origin_ref: null
+  git:
+    branch: gse/sprint-01/docs/req-storage
+    branch_status: deleted
+    worktree: null
+    worktree_status: removed
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  created: '2026-12-03T12:48:11Z'
+  updated: '2026-12-03T12:48:11Z'
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/review.md
+    timestamp: '2026-12-03T14:10:00Z'
+    pass_rate: 100
+    code_coverage: 96.19
+    summary: 50/50 vitest green; src/ coverage 96.19% stmts
+- id: TASK-004
+  title: 'REQ: UI flows (routing, add, dashboard, delete)'
+  description: Write REQ- artefacts (Given/When/Then) for the user-facing flows.
+  artefact_type: requirement
+  sprint: 1
+  priority: must
+  complexity: 3
+  traces:
+    implements: []
+    derives_from:
+    - GAP-01
+  acceptance_criteria: REQ- artefacts cover routing (/ and /add with mutual links),
+    the add form (labelled fields, onAdd callback), the dashboard list (newest-first)
+    and month total, the empty state ('No expenses yet', 0.00 €) and delete-with-confirmation
+    — each as Given/When/Then, traced to tests/App, ExpenseForm, AddExpense, Home.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-03T14:20:00Z'
+  completed_at: '2026-12-03T13:40:00Z'
+  origin: plan
+  origin_ref: null
+  git:
+    branch: gse/sprint-01/docs/req-ui
+    branch_status: deleted
+    worktree: null
+    worktree_status: removed
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  created: '2026-12-03T12:48:11Z'
+  updated: '2026-12-03T12:48:11Z'
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/review.md
+    timestamp: '2026-12-03T14:10:00Z'
+    pass_rate: 100
+    code_coverage: 96.19
+    summary: 50/50 vitest green; src/ coverage 96.19% stmts
+- id: TASK-005
+  title: 'DES: component structure, routing & data model'
+  description: Write DES- artefacts for the v0.1 architecture.
+  artefact_type: design
+  sprint: 1
+  priority: must
+  complexity: 3
+  traces:
+    implements: []
+    derives_from:
+    - GAP-02
+  acceptance_criteria: A DES- artefact documents the module decomposition (App/routes,
+    pages, ExpenseForm, expense, money, storage), the route table, the Expense data
+    model and the localStorage schema, each decision linked to the REQ- it satisfies.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-03T14:20:00Z'
+  completed_at: '2026-12-03T13:40:00Z'
+  origin: plan
+  origin_ref: null
+  git:
+    branch: gse/sprint-01/docs/design-v01
+    branch_status: deleted
+    worktree: null
+    worktree_status: removed
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  created: '2026-12-03T12:48:11Z'
+  updated: '2026-12-03T12:48:11Z'
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/review.md
+    timestamp: '2026-12-03T14:10:00Z'
+    pass_rate: 100
+    code_coverage: 96.19
+    summary: 50/50 vitest green; src/ coverage 96.19% stmts
+- id: TASK-006
+  title: 'TST: test strategy — REQ → existing tests'
+  description: Write the sprint test strategy and REQ→test traceability matrix.
+  artefact_type: test
+  sprint: 1
+  priority: must
+  complexity: 1
+  traces:
+    implements: []
+    derives_from:
+    - GAP-03
+  acceptance_criteria: test-strategy.md defines the verification pyramid, coverage
+    targets, and a REQ→test traceability matrix covering every v0.1 REQ with at least
+    one existing test.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-03T14:20:00Z'
+  completed_at: '2026-12-03T14:05:00Z'
+  origin: plan
+  origin_ref: null
+  git:
+    branch: gse/sprint-01/test/test-strategy
+    branch_status: deleted
+    worktree: null
+    worktree_status: removed
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  created: '2026-12-03T12:48:11Z'
+  updated: '2026-12-03T12:48:11Z'
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/review.md
+    timestamp: '2026-12-03T14:10:00Z'
+    pass_rate: 100
+    code_coverage: 96.19
+    summary: 50/50 vitest green; src/ coverage 96.19% stmts
+- id: TASK-007
+  title: Bump the vitest chain to clear 3 critical advisories
+  description: Upgrade vitest / @vitest/coverage-v8 past 4.1.0 (GAP-04). Touches the
+    pinned stack — approved by the learner at PLAN.
+  artefact_type: config
+  sprint: 1
+  priority: should
+  complexity: 1
+  traces:
+    implements: []
+    derives_from:
+    - GAP-04
+  acceptance_criteria: vitest and @vitest/coverage-v8 are >= 4.1.0; npm audit reports
+    0 critical; npm run test:run is green; package-lock.json updated.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-03T14:20:00Z'
+  completed_at: '2026-12-03T14:05:00Z'
+  origin: plan
+  origin_ref: null
+  git:
+    branch: gse/sprint-01/chore/vitest-bump
+    branch_status: deleted
+    worktree: null
+    worktree_status: removed
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  created: '2026-12-03T12:48:11Z'
+  updated: '2026-12-03T12:48:11Z'
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/review.md
+    timestamp: '2026-12-03T14:10:00Z'
+    pass_rate: 100
+    code_coverage: 96.19
+    summary: 50/50 vitest green; src/ coverage 96.19% stmts
+- id: TASK-008
+  title: Migrate persistence from localStorage to a browser cookie
+  description: Rewrite src/storage.ts to read/write a cookie instead of localStorage
+    (per DEC-005), migrate any existing calcapp.expenses data, and add a 4 KB capacity
+    guard.
+  artefact_type: code
+  sprint: 1
+  priority: must
+  complexity: 3
+  traces:
+    implements:
+    - REQ-007
+    derives_from:
+    - DEC-005
+  acceptance_criteria: saveExpenses/loadExpenses round-trip via a cookie; missing/corrupt
+    cookie → []; invalid rows dropped on load; a 4 KB capacity warning is surfaced;
+    tests/storage.test.ts updated (not weakened) and green.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-03T14:20:00Z'
+  completed_at: '2026-12-03T14:05:00Z'
+  origin: design
+  origin_ref: DEC-005
+  git:
+    branch: gse/sprint-01/feat/cookie-storage
+    branch_status: deleted
+    worktree: null
+    worktree_status: removed
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  created: '2026-12-03T13:02:00Z'
+  updated: '2026-12-03T13:02:00Z'
+  test_evidence:
+    status: pass
+    campaign_ref: docs/sprints/sprint-01/review.md
+    timestamp: '2026-12-03T14:10:00Z'
+    pass_rate: 100
+    code_coverage: 96.19
+    summary: 50/50 vitest green; src/ coverage 96.19% stmts

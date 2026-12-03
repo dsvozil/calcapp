@@ -64,3 +64,18 @@ competency_map:
       last_session: "2026-12-03"
       mode: deep
       note: LRN-003
+    client-storage-tradeoffs:
+      level: explained
+      last_session: "2026-12-03"
+      mode: quick
+      note: LRN-004
+    git-worktrees:
+      level: explained
+      last_session: "2026-12-03"
+      mode: quick
+      note: LRN-005
+    parallel-review-model:
+      level: explained
+      last_session: "2026-12-03"
+      mode: quick
+      note: LRN-006
