@@ -54,3 +54,8 @@ competency_map:
       last_session: "2026-12-03"
       mode: quick                  # contextual | quick | deep
       note: LRN-001
+    plan-complexity-budget:
+      level: explained
+      last_session: "2026-12-03"
+      mode: quick
+      note: LRN-002

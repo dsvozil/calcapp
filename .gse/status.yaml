@@ -63,6 +63,12 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: quick
     lrn_ref: LRN-001
     timestamp: "2026-12-03T12:42:00Z"
+  - topic: "Why PLAN fixes the sprint's size and shape now"
+    offered_at: "2026-12-03T12:45:00Z"
+    sprint: 0
+    response: quick
+    lrn_ref: LRN-002
+    timestamp: "2026-12-03T12:46:00Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
@@ -149,9 +155,135 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-03T12:41:11Z"
     sprint: 0
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_closure:/gse:collect"
+    observation: "No behavioral divergence observed — COLLECT ran inline with no user friction; single preamble response (quick) is consistent with declared intermediate/collaborative/detailed profile."
+    evidence: "status.yaml → profile_drift_signals: {} (empty); learning_preambles[0].response: quick; no repeated-question or hesitation signal"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:42:05Z"
+    sprint: 0
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_closure:/gse:collect"
+    observation: "No sprint to trend — COLLECT is a discovery activity, not a point-consuming task; no planned-vs-consumed data exists."
+    evidence: "current_sprint: 0; backlog.yaml items: [] (len 0); no plan.yaml.budget"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:42:05Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:collect"
+    observation: "No plan.yaml exists — no workflow.skipped or non-standard sequence to evaluate. COLLECT internal preflight produced the expected inventory (48 files)."
+    evidence: ".gse/plan.yaml absent; workflow.skipped unreachable; COLLECT completed its single inline step"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:42:05Z"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_closure:/gse:collect"
+    observation: "No GSE review archives or test-pass-rate history — zero sprints completed. (COLLECT detected an external v0.1 with tests + CI, but no review.md or GSE test evidence.)"
+    evidence: "docs/sprints/ absent; review_findings_open: 0; v0.1 evidence is pre-GSE, outside the GSE artefact chain"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:42:05Z"
+    sprint: 0
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:collect"
+    observation: "No Gate sequence completed — only the /gse:go complexity-mode Gate is behind us; acceptance streak at baseline."
+    evidence: "status.yaml → consecutive_acceptances: 0; pushback_dismissed: 0; no gate_sequence_end event"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:42:05Z"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:collect"
+    observation: "No sanctioned activity skipped within GSE. Note: v0.1 (T1–T8) was delivered before GSE adoption — this is a pre-GSE baseline, not a deviation from the methodology."
+    evidence: "activity_history: [/gse:hug, /gse:go, /gse:collect]; decisions.md has no methodology-deviation entries; v0.1 predates .gse/ init"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:42:05Z"
+    sprint: 0
+    summarized: false
+  - axis: sustainability
+    moment: "activity_closure:/gse:collect"
+    observation: "No session cadence or sprint-point data — first session, pre-sprint baseline; no budget in play."
+    evidence: "current_sprint: 0; no session history; plan.yaml.budget absent; spec §8 point guidance not yet applicable"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:42:05Z"
+    sprint: 0
+    summarized: false
+  - axis: profile_calibration
+    moment: "activity_closure:/gse:assess"
+    observation: "No behavioral divergence — ASSESS ran inline with no user friction; declared intermediate/collaborative/detailed profile is consistent so far."
+    evidence: "status.yaml → profile_drift_signals: {} (empty); learning_preambles[0].response: quick; no repeated-question or hesitation signal"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:44:05Z"
+    sprint: 0
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_closure:/gse:assess"
+    observation: "No sprint to trend — ASSESS is a discovery activity in LC01; no planned-vs-consumed points exist yet."
+    evidence: "current_sprint: 0; backlog.yaml items: [] (len 0); no plan.yaml.budget"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:44:05Z"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:assess"
+    observation: "No plan.yaml yet — canonical LC01 sequence followed (COLLECT > ASSESS), no activity skipped. PLAN is next and will materialise the workflow."
+    evidence: ".gse/plan.yaml absent; activity_history: [/gse:hug, /gse:go, /gse:collect, /gse:assess] — expected order"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:44:05Z"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_closure:/gse:assess"
+    observation: "No GSE review/test archives to trend — the single v0.1 data point (41 tests, 98.63% stmts) is pre-GSE and not a trend. GAP-04 dev advisories noted; not yet a quality-trend signal."
+    evidence: "docs/sprints/ absent; review_findings_open: 0; v0.1 evidence is outside the GSE artefact chain; trend needs >=3 sprints"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:44:05Z"
+    sprint: 0
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:assess"
+    observation: "No P16 Gate sequence completed — only the /gse:go mode Gate behind us; acceptance streak at baseline."
+    evidence: "status.yaml → consecutive_acceptances: 0; pushback_dismissed: 0; no gate_sequence_end event"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:44:05Z"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:assess"
+    observation: "No sanctioned activity skipped within GSE — COLLECT and ASSESS both ran; no methodology-deviation DEC entries. (v0.1 predates .gse/ — pre-GSE baseline, not a deviation.)"
+    evidence: "activity_history: [/gse:hug, /gse:go, /gse:collect, /gse:assess]; decisions.md has no methodology-deviation entries"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:44:05Z"
+    sprint: 0
+    summarized: false
+  - axis: sustainability
+    moment: "activity_closure:/gse:assess"
+    observation: "No session cadence or sprint-point data — pre-sprint baseline; spec §8 point guidance not yet applicable."
+    evidence: "current_sprint: 0; no session history; plan.yaml.budget absent"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:44:05Z"
+    sprint: 0
+    summarized: false
 
-last_activity: "/gse:go"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T12:41:23Z"  # ISO 8601 timestamp
+last_activity: "/gse:assess"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T12:44:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -165,6 +297,14 @@ activity_history:                      # list of { activity, completed_at, sprin
     completed_at: "2026-12-03T12:41:23Z"
     sprint: 0
     notes: "State init check; recovery clean; npm audit — 3 critical in dev tooling (vitest chain); mode=full."
+  - activity: /gse:collect
+    completed_at: "2026-12-03T12:42:00Z"
+    sprint: 0
+    notes: "Internal inventory: 48 files; v0.1 delivered (T1–T8), no GSE artefacts; pedagogy preamble → LRN-001 (quick)."
+  - activity: /gse:assess
+    completed_at: "2026-12-03T12:44:00Z"
+    sprint: 0
+    notes: "Gap analysis: 8/8 v0.1 goals functionally covered (41 tests, 98.63% stmts); 0/8 GSE-traceable; 5 gaps (GAP-01..05); GAP-04 = 3 critical dev advisories."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
