@@ -77,12 +77,15 @@ workflow:
     - activity: produce
       completed_at: "2026-12-03T13:30:00Z"
       notes: "8 tasks produced: TASK-001..005 artefacts existed from REQS/DESIGN; TASK-006 policy tests (5f06c62); TASK-007 vitest bump → 0 advisories (72b46f5); TASK-008 cookie storage, RED+GREEN (73709cb, 580f14a). 44/44 tests green on the feature branches."
-  active: review
+    - activity: review
+      completed_at: "2026-12-03T13:45:00Z"
+      notes: "6 perspectives + devil-advocate (isolated). 31 findings — 6 HIGH, 13 MEDIUM, 12 LOW. RVW-001/002 execution-confirmed bugs. FIX inserted."
+  active: fix
   pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T13:30:00Z"
+  last_evaluated: "2026-12-03T13:45:00Z"
   scope_changes:
     - timestamp: "2026-12-03T12:48:11Z"
       trigger: plan
@@ -92,6 +95,10 @@ coherence:
       trigger: design
       description: "DEC-005 — persistence changed from localStorage to a browser cookie; adds TASK-008 [code] (storage.ts + tests rewrite). Sprint goal now includes a behavioural change, not only artefact retrofit."
       budget_impact: "+3 pts (11 → 14)"
+    - timestamp: "2026-12-03T13:45:00Z"
+      trigger: review
+      description: "31 findings (6 HIGH, 13 MEDIUM, 12 LOW) → fix inserted before deliver (spec §14 / design §10.1)."
+      budget_impact: "pending (FIX scope)"
   alerts: [budget_pressure, significant_scope_drift]
 
 risks:

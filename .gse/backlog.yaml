@@ -15,10 +15,10 @@ items:
       implements: []
       derives_from: [GAP-01]
     acceptance_criteria: "A REQ- artefact defines the Expense type and every validation rule (positive amount, known category, non-empty date) as Given/When/Then, and each rule traces to an existing test in tests/expense.test.ts."
-    status: review
+    status: reviewed
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-03T13:40:00Z"
     origin: plan
     origin_ref: null
     git:
@@ -43,10 +43,10 @@ items:
       implements: []
       derives_from: [GAP-01]
     acceptance_criteria: "A REQ- artefact defines formatAmount (e.g. 42.5 → '42.50 €') and monthTotal (sum of a given calendar month only) as Given/When/Then, traced to tests/money.test.ts."
-    status: review
+    status: reviewed
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-03T13:40:00Z"
     origin: plan
     origin_ref: null
     git:
@@ -71,10 +71,10 @@ items:
       implements: []
       derives_from: [GAP-01]
     acceptance_criteria: "A REQ- artefact defines save/load semantics — round-trip fidelity, missing key → [], corrupt JSON → [], invalid rows dropped — as Given/When/Then, traced to tests/storage.test.ts."
-    status: review
+    status: reviewed
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-03T13:40:00Z"
     origin: plan
     origin_ref: null
     git:
@@ -99,10 +99,10 @@ items:
       implements: []
       derives_from: [GAP-01]
     acceptance_criteria: "REQ- artefacts cover routing (/ and /add with mutual links), the add form (labelled fields, onAdd callback), the dashboard list (newest-first) and month total, the empty state ('No expenses yet', 0.00 €) and delete-with-confirmation — each as Given/When/Then, traced to tests/App, ExpenseForm, AddExpense, Home."
-    status: review
+    status: reviewed
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-03T13:40:00Z"
     origin: plan
     origin_ref: null
     git:
@@ -127,10 +127,10 @@ items:
       implements: []
       derives_from: [GAP-02]
     acceptance_criteria: "A DES- artefact documents the module decomposition (App/routes, pages, ExpenseForm, expense, money, storage), the route table, the Expense data model and the localStorage schema, each decision linked to the REQ- it satisfies."
-    status: review
+    status: reviewed
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-03T13:40:00Z"
     origin: plan
     origin_ref: null
     git:
@@ -155,7 +155,7 @@ items:
       implements: []
       derives_from: [GAP-03]
     acceptance_criteria: "test-strategy.md defines the verification pyramid, coverage targets, and a REQ→test traceability matrix covering every v0.1 REQ with at least one existing test."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -183,7 +183,7 @@ items:
       implements: []
       derives_from: [GAP-04]
     acceptance_criteria: "vitest and @vitest/coverage-v8 are >= 4.1.0; npm audit reports 0 critical; npm run test:run is green; package-lock.json updated."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -211,7 +211,7 @@ items:
       implements: [REQ-007]
       derives_from: [DEC-005]
     acceptance_criteria: "saveExpenses/loadExpenses round-trip via a cookie; missing/corrupt cookie → []; invalid rows dropped on load; a 4 KB capacity warning is surfaced; tests/storage.test.ts updated (not weakened) and green."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
