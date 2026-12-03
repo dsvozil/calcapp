@@ -281,9 +281,72 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-03T12:44:05Z"
     sprint: 0
     summarized: false
+  - axis: profile_calibration
+    moment: "activity_closure:/gse:plan"
+    observation: "No behavioral divergence — the request to split REQ/DES/TST into per-module tasks (DEC-003) is consistent with declared collaborative/detailed profile; no drift signals."
+    evidence: "status.yaml → profile_drift_signals: {} (empty); DEC-003 records the user-requested granular split; learning_preambles responses: [quick, quick]"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:48:20Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "activity_closure:/gse:plan"
+    observation: "First sprint, nothing consumed yet — no velocity trend possible. But the plan is 11 pts vs the 10-pt cap (DEC-003), and TASK-007 (vitest bump) does not serve the sprint goal ('retrofit GSE artefacts'); deferring it would clear the overage and the budget_pressure alert."
+    evidence: "plan.yaml → budget.total: 11, budget.cap: 10, coherence.alerts: [budget_pressure]; goal text vs TASK-007 branch gse/sprint-01/chore/vitest-bump"
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-03T12:48:20Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:plan"
+    observation: "Canonical LC01 order followed (collect > assess > plan); workflow.skipped empty; none of the 7 tasks shares a branch. Shared sprint artefact directory (docs/sprints/sprint-01/) is flagged and mitigated in plan.risks."
+    evidence: "plan.yaml → workflow.completed [collect, assess, plan], skipped: [] (len 0); risks[0] records the shared-directory mitigation"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:48:20Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "activity_closure:/gse:plan"
+    observation: "No GSE review archives or test-pass-rate history — sprint 1 is the first; the v0.1 data point is pre-GSE and not a trend (needs >= 3 sprints)."
+    evidence: "docs/sprints/sprint-01/review.md absent; review_findings_open: 0; no test evidence yet"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:48:20Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "activity_closure:/gse:plan"
+    observation: "No P16 Gate sequence completed — acceptance streak at baseline; the PLAN Gates (DEC-002 goal, DEC-003 split) were actively shaped by the user, not rubber-stamped."
+    evidence: "status.yaml → consecutive_acceptances: 0; pushback_dismissed: 0; no gate_sequence_end event; DEC-002 + DEC-003 record user modifications"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:48:20Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:plan"
+    observation: "No sanctioned activity skipped. The over-budget acceptance (11 > 10) is a deliberate, Gate-approved coherence deviation (DEC-003), not an unsanctioned methodology deviation."
+    evidence: "plan.yaml → workflow.skipped: [] (len 0); decisions.md → DEC-003 documents the accepted overage; no methodology-deviation DEC entries"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:48:20Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "activity_closure:/gse:plan"
+    observation: "11 pts for a foundation/retrofit sprint sits within spec §8 guidance (foundation 15); the only overage is against the softer config cap (10), already surfaced as budget_pressure and folded into the sprint_velocity advice."
+    evidence: "plan.yaml → budget.total: 11; spec §8 foundation guidance: 15 pts; config cap: 10"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-03T12:48:20Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:plan"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T12:48:11Z"  # ISO 8601 timestamp
+last_activity: "/gse:reqs"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T12:54:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.

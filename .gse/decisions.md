@@ -63,3 +63,17 @@ Each DEC-NNN entry follows this canonical structure. The `sprint:` field is REQU
 - **Rationale:** Granularity was the learner's explicit ask; the extra point is dev-only tooling (not user-facing), so the over-run is low-risk if reviewed. Budget is directional (P10), not a hard wall.
 - **Consequences (P8):** *Now* — `budget_pressure` alert set; REVIEW carries a higher load. *3 months* — the extra task boundary may cause minor integration friction on the shared `docs/sprints/sprint-01/` directory. *1 year* — negligible; the cost is one review pass. Defect risk slightly elevated; fully reversible via tactical replan.
 - **Traces:** derives_from: [GAP-04]
+
+### DEC-004 — Accept REQ-quality MEDIUM findings RQ-001 and RQ-002
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Accept, without amending the requirement text, two MEDIUM findings from the Step 7.5 `requirements-analyst` audit: RQ-001 (REQ-101 claims the ≥90% target is "checked in CI", but `vite.config.ts` declares no `coverage.thresholds`, so CI reports but does not gate) and RQ-002 (REQ-003 AC2 omits the off-list-category rejection path that `validateExpense` implements).
+- **Context:** REQS Step 7.5 mandates that HIGH/MEDIUM findings be resolved before approval — either by amending the REQ, or by an explicit accepted-risk decision.
+- **Options considered:** For each: (1) amend the REQ / add CI thresholds [agent recommendation]; (2) accept as-is + DEC [chosen]; (3) Discuss.
+- **Excluded alternative:** *Add `test.coverage.thresholds` to `vite.config.ts`* (RQ-001 option 1) — a credible ~1-line fix that would make CI enforce the target; excluded because the learner preferred to keep the sprint scope fixed and record the gap rather than touch the pinned config.
+- **Rationale:** The learner chose to hold sprint scope steady and make the gaps explicit rather than correct them mid-retrofit. Both gaps are low-severity operational: RQ-001 affects enforcement, not the requirement's measurability (the 90% target is still manually checkable at DELIVER); RQ-002 affects test coverage of a boundary the code already handles.
+- **Consequences (P8):** *Now* — REQ-101's verification path is unrealized (CI will not fail below 90%); REQ-003 leaves one rejection path untested. *3 months* — a future contributor may trust a green CI as proof of the coverage target; add thresholds or a manual DELIVER check to prevent that. *1 year* — negligible if the app stays client-only. Reversible at any time (add thresholds, amend the REQ).
+- **Traces:** derives_from: [REQ-101, REQ-003]
