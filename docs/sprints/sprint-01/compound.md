@@ -69,3 +69,9 @@ gse:
 ## Summary
 
 - Patterns documented: **2** · Lessons learned: **4** · Methodology proposals: **4** · Learning notes: **3**
+
+## Integration (`/gse:integrate`)
+
+- **Axe 1:** tech debt routed to the backlog pool → **TASK-009** (stabilization, 5 pts), **TASK-010** (guardrail hardening, 1 pt).
+- **Axe 2:** local export only — no tickets submitted; `.gse/compound-tickets-draft.yaml` absent (nothing to consume).
+- **Axe 3:** accepted LEARN goals persisted in `profile.yaml → dimensions.learning_goals`; competency map updated (LRN-004/005/006).

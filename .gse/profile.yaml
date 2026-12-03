@@ -33,6 +33,9 @@ dimensions:                                 # Interview dimensions (12 here + 1 
   team_context: solo                        # solo | pair | small-team | large-team
   learning_goals:                           # list of short goal strings
     - "the GSE-One method"
+    - "client-side storage: cookies vs localStorage vs IndexedDB"
+    - "git worktrees in practice"
+    - "the parallel review model"
   contextual_tips: true                     # enable/disable inline micro-explanations
   emoji: true                               # enable/disable emoji in chat output
 
