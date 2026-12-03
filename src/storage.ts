@@ -8,6 +8,10 @@ export const STORAGE_KEY = 'calcapp.expenses'
 // than let data disappear without a trace (DEC-005 / SEC-003 / RVW-001).
 export const MAX_COOKIE_BYTES = 4096
 
+// Cookie lifetime: 90 days — durable across browser restarts (REQ-007) while
+// staying a bounded "short Max-Age" per DEC-005 / SEC-002 (RVW-003).
+export const MAX_AGE_SECONDS = 60 * 60 * 24 * 90
+
 // What lives in storage: a draft plus the id the add flow gives it. The id is
 // optional because saveExpenses also accepts bare drafts (plan T3).
 export type Expense = ExpenseDraft & { id?: string }
@@ -31,6 +35,10 @@ function parseStoredExpense(value: unknown): Expense | null {
   // mirrors what saveExpenses writes, it does not loosen it. (validateExpense
   // coerces strings for the form, so this one strictness guard stays local.)
   if (typeof raw.amount !== 'number') return null
+
+  // Same strictness for the date: validateExpense calls .trim() on it, so a
+  // non-string would otherwise throw and crash the render (RVW-001).
+  if (typeof raw.date !== 'string') return null
 
   const result = validateExpense({
     amount: raw.amount,
@@ -56,8 +64,16 @@ function parseList(raw: string): Expense[] {
 }
 
 function readCookie(): string | null {
-  const match = document.cookie.match(new RegExp(`(?:^|; )${STORAGE_KEY}=([^;]*)`))
-  return match ? decodeURIComponent(match[1]) : null
+  const escaped = STORAGE_KEY.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const match = document.cookie.match(new RegExp(`(?:^|; )${escaped}=([^;]*)`))
+  if (!match) return null
+
+  try {
+    return decodeURIComponent(match[1])
+  } catch {
+    // Malformed percent-encoding → behave as if the cookie were absent (RVW-002).
+    return null
+  }
 }
 
 // The full `name=value` length the browser would store — used both to write and
@@ -79,7 +95,9 @@ export function saveExpenses(expenses: readonly ExpenseDraft[]): SaveResult {
 
   const encoded = encodeURIComponent(JSON.stringify(expenses))
   const secure = typeof location !== 'undefined' && location.protocol === 'https:' ? '; Secure' : ''
-  document.cookie = `${STORAGE_KEY}=${encoded}; Path=/; SameSite=Strict${secure}`
+  // Bounded, durable cookie (90 days) — matches the SEC-001/DEC-005 "short
+  // Max-Age" mitigation (RVW-003).
+  document.cookie = `${STORAGE_KEY}=${encoded}; Path=/; SameSite=Strict; Max-Age=${MAX_AGE_SECONDS}${secure}`
 
   return { ok: true }
 }
