@@ -71,12 +71,15 @@ workflow:
     - activity: preview
       completed_at: "2026-12-03T13:18:00Z"
       notes: "preview.md approved (static variant); ux-advocate pass → DEC-008 (UXH-001 accepted), 5 MED watch list, 4 LOW notes."
-  active: tests
-  pending: [produce, review, deliver]
+    - activity: tests
+      completed_at: "2026-12-03T13:24:00Z"
+      notes: "test-strategy.md approved: web pyramid, 11 TSTs (8 validation, 1 verification, 2 policy), coverage ≥90% (REQ-101). TST impl check: 11 declared / 0 referenced (retrofit — TASK-006 annotates)."
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T13:18:00Z"
+  last_evaluated: "2026-12-03T13:24:00Z"
   scope_changes:
     - timestamp: "2026-12-03T12:48:11Z"
       trigger: plan
