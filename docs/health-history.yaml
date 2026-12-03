@@ -1,0 +1,17 @@
+# GSE-One Health History
+# Appended by /gse:health (Step 6). One row per sprint — read by /gse:health --trend.
+# Schema: sprint, overall, and the 8 dimensions (spec §7.1).
+
+history:
+  - sprint: 1
+    date: "2026-12-03"
+    overall: 6.3
+    requirements_coverage: 10
+    test_pass_rate: 10
+    design_debt: 5
+    review_findings: 0
+    complexity_budget: 0
+    traceability: 10
+    git_hygiene: 7.5
+    ai_integrity: 8
+    note: "Delivered v0.1.0. Two structural zeros (budget consumed; 25 findings deferred to TASK-009). Calibration: budget 14 vs cap 10 — overage accepted twice."

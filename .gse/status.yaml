@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 7.1                           # Composite score 0-10 (mean of enabled dimensions) — at delivery
+  score: 6.3                           # Composite score 0-10 (mean of 8 dimensions) — /gse:health 2026-12-03
   dimensions:
-    requirements_coverage: 9           # 0-10: % of REQ with linked passing tests (matrix populated)
-    test_pass_rate: 10                 # 0-10: % of tests passing (50/50)
-    design_debt: 7                     # 0-10: inverse of known shortcuts
-    review_findings: 5                 # 0-10: ratio of resolved findings (6/19 HIGH+MED resolved)
-    complexity_budget: 2               # 0-10: budget consumption ratio (14/10 over)
-    traceability: 8                    # 0-10: % of artefacts with traces
-    git_hygiene: 9                     # 0-10: branch health (sprint merged, cleaned)
-    ai_integrity: 7                    # 0-10: unverified assertions, engagement
-  last_computed: "2026-12-03T14:20:00Z"  # ISO 8601 timestamp
+    requirements_coverage: 10          # 8/8 REQs traced
+    test_pass_rate: 10                 # 50/50 passing
+    design_debt: 5                     # ~5 design/contract findings open
+    review_findings: 0                 # 0 HIGH open; 13 MED + 12 LOW deferred
+    complexity_budget: 0               # 14/14 consumed (sprint closed)
+    traceability: 10                   # all delivered tasks traced
+    git_hygiene: 7.5                   # 6 branches · 4 uncommitted (other sessions) · main clean+tagged
+    ai_integrity: 8                    # DA 8 findings; 0 hallucination; 0 consecutive acceptances
+  last_computed: "2026-12-03T14:40:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
