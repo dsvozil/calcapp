@@ -48,4 +48,9 @@ expertise_domains: {}
 
 # Progressive competency tracking — populated by /gse:learn and contextual tips.
 competency_map:
-  topics: {}
+  topics:
+    lc01-understanding-before-building:
+      level: explained             # not-seen | mentioned | explained | practiced
+      last_session: "2026-12-03"
+      mode: quick                  # contextual | quick | deep
+      note: LRN-001

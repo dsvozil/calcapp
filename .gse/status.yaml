@@ -56,7 +56,13 @@ activity_start_sha: ""                 # HEAD SHA at the start of the current cr
 # Each entry records a preamble offered by the coach and the user's response.
 # Used to respect `not-interested` (permanent suppress) and `not-now` (activity-scoped).
 # Persists across /gse:pause / /gse:resume.
-learning_preambles: []                 # list of { topic, offered_at, sprint, response, lrn_ref, timestamp }
+learning_preambles:                    # list of { topic, offered_at, sprint, response, lrn_ref, timestamp }
+  - topic: "Why GSE-One runs COLLECT → ASSESS → PLAN before any code"
+    offered_at: "2026-12-03T12:41:23Z"
+    sprint: 0
+    response: quick
+    lrn_ref: LRN-001
+    timestamp: "2026-12-03T12:42:00Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
