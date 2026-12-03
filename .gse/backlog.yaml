@@ -155,10 +155,10 @@ items:
       implements: []
       derives_from: [GAP-03]
     acceptance_criteria: "test-strategy.md defines the verification pyramid, coverage targets, and a REQ→test traceability matrix covering every v0.1 REQ with at least one existing test."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-03T14:05:00Z"
     origin: plan
     origin_ref: null
     git:
@@ -183,10 +183,10 @@ items:
       implements: []
       derives_from: [GAP-04]
     acceptance_criteria: "vitest and @vitest/coverage-v8 are >= 4.1.0; npm audit reports 0 critical; npm run test:run is green; package-lock.json updated."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-03T14:05:00Z"
     origin: plan
     origin_ref: null
     git:
@@ -211,10 +211,10 @@ items:
       implements: [REQ-007]
       derives_from: [DEC-005]
     acceptance_criteria: "saveExpenses/loadExpenses round-trip via a cookie; missing/corrupt cookie → []; invalid rows dropped on load; a 4 KB capacity warning is surfaced; tests/storage.test.ts updated (not weakened) and green."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-03T14:05:00Z"
     origin: design
     origin_ref: DEC-005
     git:

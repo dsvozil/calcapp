@@ -80,12 +80,15 @@ workflow:
     - activity: review
       completed_at: "2026-12-03T13:45:00Z"
       notes: "6 perspectives + devil-advocate (isolated). 31 findings — 6 HIGH, 13 MEDIUM, 12 LOW. RVW-001/002 execution-confirmed bugs. FIX inserted."
-  active: fix
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-03T14:05:00Z"
+      notes: "6 HIGH fixed (RVW-001..006): date/decode guards + Max-Age + capacity tests (da29eac); npm ci reconcile (operational); traceability matrix (fa7c4e8). 50/50 green. 25 MED/LOW deferred to a stabilization sprint."
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T13:45:00Z"
+  last_evaluated: "2026-12-03T14:05:00Z"
   scope_changes:
     - timestamp: "2026-12-03T12:48:11Z"
       trigger: plan

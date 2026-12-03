@@ -415,8 +415,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 1
     summarized: false
 
-last_activity: "/gse:review"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T13:45:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:fix"              # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T14:05:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -446,13 +446,17 @@ activity_history:                      # per-sprint activity log (reset at sprin
     completed_at: "2026-12-03T13:45:00Z"
     sprint: 1
     notes: "6 perspectives + devil-advocate; 31 findings (6 HIGH, 13 MED, 12 LOW); RVW-001/002 execution-confirmed bugs."
+  - activity: /gse:fix
+    completed_at: "2026-12-03T14:05:00Z"
+    sprint: 1
+    notes: "6 HIGH fixed (RVW-001..006); 50/50 green; 25 MED/LOW deferred to a stabilization sprint."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot: {TASK-001: reviewed, TASK-002: reviewed, TASK-003: reviewed, TASK-004: reviewed, TASK-005: reviewed, TASK-006: fixing, TASK-007: fixing, TASK-008: fixing}  # comparison source for sessions_without_progress
 
 # Review findings counter (used by hooks)
-review_findings_open: 19
+review_findings_open: 13
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
 # Capped at last 20 entries; older entries are summarized per audit.md Step 6.

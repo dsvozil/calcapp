@@ -31,42 +31,42 @@ gse:
 - **location:** `src/storage.ts:35-39` → `src/expense.ts:40`
 - **finding:** `parseStoredExpense` type-guards `amount` but hands `raw.date as string` to `validateExpense`, which calls `input.date.trim()`. A stored row `{amount:5, category:'Food'}` (or `date:12345`) throws `TypeError`; `parseList` guards only `JSON.parse`, so it escapes `loadExpenses()` → `Home`/`AddExpense` **crash on render**. Falsifies REQ-007 AC3 and the test that claims to cover it.
 - **suggestion:** guard `typeof raw.date !== 'string' → null` before calling `validateExpense`; add a date-less row test.
-- **task:** TASK-008 · **status:** open
+- **task:** TASK-008 · **status:** fixed · **fixed_by_commit:** da29eac
 
 ### RVW-002 [HIGH] — Unguarded `decodeURIComponent` throws on a malformed cookie {#rvw-002}
 - **perspective:** code-reviewer, security-auditor, architect
 - **location:** `src/storage.ts:60`
 - **finding:** `readCookie` calls `decodeURIComponent(match[1])` with no `try/catch`; a value containing `%` or `%E0%A4%A` throws `URIError` out of `loadExpenses()`. Violates REQ-007 AC2 ("corrupt value → []") and the design's "never throws".
 - **suggestion:** `try { return decodeURIComponent(raw) } catch { return null }`.
-- **task:** TASK-008 · **status:** open
+- **task:** TASK-008 · **status:** fixed · **fixed_by_commit:** da29eac
 
 ### RVW-003 [HIGH] — Cookie write omits `Max-Age`; design/DEC assert a control the code omits {#rvw-003}
 - **perspective:** architect (HIGH), code-reviewer, security-auditor, requirements-analyst, devil-advocate
 - **location:** `src/storage.ts:82` vs `design.md:95`, `DEC-005`
 - **finding:** the contract and DEC-005/SEC-002 name a "short `Max-Age`" mitigation; the code writes none → a session cookie discarded on browser close, weakening REQ-007's durability claim and dropping a documented mitigation.
 - **suggestion:** add a bounded `; Max-Age=<n>` **or** amend the design/DEC-005 to state session-scope explicitly.
-- **task:** TASK-008 · **status:** open
+- **task:** TASK-008 · **status:** fixed · **fixed_by_commit:** da29eac
 
 ### RVW-004 [HIGH] — Test evidence ran on vitest 4.0.18, not the bumped 4.1.12; "0 advisories" not demonstrable {#rvw-004}
 - **perspective:** test-strategist, devil-advocate
 - **location:** `package.json:41` / `package-lock.json` (4.1.12) vs `node_modules/vitest` (**4.0.18**, carries a CRITICAL advisory ≥4.0.0 <4.1.0)
 - **finding:** TASK-007's commit claims "0 advisories" from a `npm audit` run against an inconsistent tree (the worktrees symlink the stale `node_modules`). A fresh `npm ci` installs 4.1.12, but the reviewed tree runs the vulnerable version.
 - **suggestion:** `npm ci` to reconcile, re-run `npm audit`, correct the TASK-007 claim.
-- **task:** TASK-007 · **status:** open
+- **task:** TASK-007 · **status:** fixed · **fixed_by_commit:** (operational — npm ci, no commit)
 
 ### RVW-005 [HIGH] — Capacity-warning UI (REQ-007 AC4) has no test {#rvw-005}
 - **perspective:** test-strategist, requirements-analyst
 - **location:** `src/pages/AddExpense.tsx:19-23` (uncovered), `tests/AddExpense.test.tsx`
 - **finding:** the core TASK-008 behaviour — on over-capacity save, stay on `/add` and show `role="alert"` instead of navigating — is never exercised. `isNearCapacity` and the banner have zero tests.
 - **suggestion:** integration test seeding ~4 KB, submit, assert `getByRole('alert')` and still on `/add`; unit-test `isNearCapacity` at the 90% boundary.
-- **task:** TASK-008 · **status:** open
+- **task:** TASK-008 · **status:** fixed · **fixed_by_commit:** da29eac
 
 ### RVW-006 [HIGH] — REQ traceability matrix empty; `tested_by` never populated {#rvw-006}
 - **perspective:** requirements-analyst
 - **location:** `reqs.md:134-145` (matrix), `tested_by (—)` at every REQ
 - **finding:** TESTS is marked complete and OQ-002 resolved ("manual update at REVIEW"), yet both matrix columns are blank. The data exists in `test-strategy.md:83-92`. DELIVER blocks on REQ→TST for `must` REQs.
 - **suggestion:** populate the matrix + each `tested_by` from the strategy now.
-- **task:** TASK-006 · **status:** open
+- **task:** TASK-006 · **status:** fixed · **fixed_by_commit:** fa7c4e8
 
 ---
 
