@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { formatAmount, monthTotal } from '../money'
-import { loadExpenses, saveExpenses } from '../storage'
+import { isNearCapacity, loadExpenses, saveExpenses } from '../storage'
 import type { Expense } from '../storage'
 
 // "This month" is the current calendar month in local time, matching the dates
@@ -22,6 +22,7 @@ export default function Home() {
     if (!window.confirm('Delete this expense?')) return
 
     const remaining = expenses.filter((expense) => expense.id !== id)
+    // Deleting only frees space, so the save cannot be capacity-blocked here.
     saveExpenses(remaining)
     setExpenses(remaining)
   }
@@ -29,6 +30,11 @@ export default function Home() {
   return (
     <main className="app">
       <h1>CalcApp</h1>
+      {isNearCapacity(expenses) && (
+        <p role="status">
+          You are running out of space — delete some old expenses or the next one may not save.
+        </p>
+      )}
       <p>Total: {formatAmount(total)}</p>
       {expenses.length === 0 ? (
         <p>No expenses yet</p>
