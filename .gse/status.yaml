@@ -69,6 +69,12 @@ learning_preambles:                    # list of { topic, offered_at, sprint, re
     response: quick
     lrn_ref: LRN-002
     timestamp: "2026-12-03T12:46:00Z"
+  - topic: "Why your acceptance criteria ARE the future tests"
+    offered_at: "2026-12-03T12:55:00Z"
+    sprint: 1
+    response: deep
+    lrn_ref: LRN-003
+    timestamp: "2026-12-03T12:56:00Z"
 
 # P14 coach agent — inferred-gap ledger (only populated if coach.proactive_gap_detection: true)
 # Running record of friction patterns the coach observes during the sprint (pedagogy axis).
