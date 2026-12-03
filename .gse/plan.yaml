@@ -46,8 +46,8 @@ tasks:
 
 budget:
   total: 14                             # 11 + TASK-008 (DEC-005 scope change) — over the 10-pt cap
-  consumed: 0
-  remaining: 14
+  consumed: 14                           # all 8 tasks produced (status: review)
+  remaining: 0
   cap: 10                               # config.yaml complexity.budget_per_sprint
 
 workflow:
@@ -74,12 +74,15 @@ workflow:
     - activity: tests
       completed_at: "2026-12-03T13:24:00Z"
       notes: "test-strategy.md approved: web pyramid, 11 TSTs (8 validation, 1 verification, 2 policy), coverage ≥90% (REQ-101). TST impl check: 11 declared / 0 referenced (retrofit — TASK-006 annotates)."
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-03T13:30:00Z"
+      notes: "8 tasks produced: TASK-001..005 artefacts existed from REQS/DESIGN; TASK-006 policy tests (5f06c62); TASK-007 vitest bump → 0 advisories (72b46f5); TASK-008 cookie storage, RED+GREEN (73709cb, 580f14a). 44/44 tests green on the feature branches."
+  active: review
+  pending: [deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T13:24:00Z"
+  last_evaluated: "2026-12-03T13:30:00Z"
   scope_changes:
     - timestamp: "2026-12-03T12:48:11Z"
       trigger: plan
