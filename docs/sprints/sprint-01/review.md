@@ -52,7 +52,8 @@ gse:
 - **location:** `package.json:41` / `package-lock.json` (4.1.12) vs `node_modules/vitest` (**4.0.18**, carries a CRITICAL advisory ≥4.0.0 <4.1.0)
 - **finding:** TASK-007's commit claims "0 advisories" from a `npm audit` run against an inconsistent tree (the worktrees symlink the stale `node_modules`). A fresh `npm ci` installs 4.1.12, but the reviewed tree runs the vulnerable version.
 - **suggestion:** `npm ci` to reconcile, re-run `npm audit`, correct the TASK-007 claim.
-- **task:** TASK-007 · **status:** fixed · **fixed_by_commit:** (operational — npm ci, no commit)
+- **task:** TASK-007 · **status:** fixed · **fixed_by_commit:** fix pass — "fix: vitest 4.1.12 bump + repair REQ quality matrix"
+- **verification (fix pass):** the location premise was inverted — `package.json` **and** `package-lock.json` both pinned `vitest` **4.0.18** (the 4.1.12 bump had never landed; only `node_modules` matched). Fix: pin `vitest` and `@vitest/coverage-v8` to `^4.1.12`, `npm install` → tree consistent at **4.1.12**; `npm audit` reports **no vitest advisory** (was 3 CRITICAL); `test:run` 50/50, `lint` clean, `build` OK.
 
 ### RVW-005 [HIGH] — Capacity-warning UI (REQ-007 AC4) has no test {#rvw-005}
 - **perspective:** test-strategist, requirements-analyst
