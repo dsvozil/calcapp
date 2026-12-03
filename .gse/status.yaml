@@ -3,7 +3,7 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.5"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 0                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_sprint: 1                      # promoted 0 → 1 by /gse:plan --strategic (2026-12-03)
 current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: ""                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-03T12:46:18.540364Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -282,29 +282,13 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 0
     summarized: false
 
-last_activity: "/gse:assess"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T12:44:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:plan"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T12:48:11Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes }
-  - activity: /gse:hug
-    completed_at: "2026-12-03T12:41:23Z"
-    sprint: 0
-    notes: "Profile established (13 dimensions). /gse:go complexity assessment → Full mode accepted."
-  - activity: /gse:go
-    completed_at: "2026-12-03T12:41:23Z"
-    sprint: 0
-    notes: "State init check; recovery clean; npm audit — 3 critical in dev tooling (vitest chain); mode=full."
-  - activity: /gse:collect
-    completed_at: "2026-12-03T12:42:00Z"
-    sprint: 0
-    notes: "Internal inventory: 48 files; v0.1 delivered (T1–T8), no GSE artefacts; pedagogy preamble → LRN-001 (quick)."
-  - activity: /gse:assess
-    completed_at: "2026-12-03T12:44:00Z"
-    sprint: 0
-    notes: "Gap analysis: 8/8 v0.1 goals functionally covered (41 tests, 98.63% stmts); 0/8 GSE-traceable; 5 gaps (GAP-01..05); GAP-04 = 3 critical dev advisories."
+activity_history: []                   # reset at sprint promotion (v0.1 pre-sprint history archived in plan.yaml.workflow.completed)
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change

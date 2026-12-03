@@ -1,0 +1,83 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+# Target: .gse/plan.yaml
+# This is the AUTHORITATIVE schema — plan.md and spec reference this template.
+
+version: 1
+id: PLN-001
+sprint: 1
+mode: full
+status: active
+goal: "Retrofit GSE artefacts (REQ/DES/TST) onto the delivered v0.1, establishing end-to-end traceability."
+
+tasks:
+  - id: TASK-001
+    order: 1
+    complexity: 1
+    branch: gse/sprint-01/docs/req-expense
+  - id: TASK-002
+    order: 2
+    complexity: 1
+    branch: gse/sprint-01/docs/req-money
+  - id: TASK-003
+    order: 3
+    complexity: 1
+    branch: gse/sprint-01/docs/req-storage
+  - id: TASK-004
+    order: 4
+    complexity: 3
+    branch: gse/sprint-01/docs/req-ui
+  - id: TASK-005
+    order: 5
+    complexity: 3
+    branch: gse/sprint-01/docs/design-v01
+  - id: TASK-006
+    order: 6
+    complexity: 1
+    branch: gse/sprint-01/test/test-strategy
+  - id: TASK-007
+    order: 7
+    complexity: 1
+    branch: gse/sprint-01/chore/vitest-bump
+
+budget:
+  total: 11                             # sum of selected task complexity (11 > config cap 10 — over-budget accepted, DEC-003)
+  consumed: 0
+  remaining: 11
+  cap: 10                               # config.yaml complexity.budget_per_sprint
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - activity: collect
+      completed_at: "2026-12-03T12:42:00Z"
+      notes: "Internal inventory: 48 files; v0.1 delivered (T1–T8), no GSE artefacts."
+    - activity: assess
+      completed_at: "2026-12-03T12:44:00Z"
+      notes: "8/8 v0.1 goals functionally covered; 0/8 GSE-traceable; 5 gaps (GAP-01..05)."
+    - activity: plan
+      completed_at: "2026-12-03T12:48:11Z"
+      notes: "Sprint 1 created (PLN-001): 7 tasks, 11/10 pts (over-budget accepted)."
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
+  skipped: []
+
+coherence:
+  last_evaluated: "2026-12-03T12:48:11Z"
+  scope_changes:
+    - timestamp: "2026-12-03T12:48:11Z"
+      trigger: plan
+      description: "REQ/DES/TST split into per-module tasks (4 REQ tasks) at the learner's request; over-budget accepted at 11/10."
+      budget_impact: "+1 pt vs the 10-pt cap"
+  alerts: [budget_pressure]
+
+risks:
+  - description: "All seven tasks modify GSE/artefact files but several share the same sprint artefact directory (docs/sprints/sprint-01/); sequential integration avoids conflicts."
+    likelihood: medium
+    mitigation: "Deliver each task on its own branch; integrate sequentially at REVIEW/DELIVER."
+  - description: "TASK-007 changes the pinned test stack (vitest chain)."
+    likelihood: low
+    mitigation: "Re-run test:run + lint after the bump; revert if red."
+
+created: "2026-12-03T12:48:11Z"
+updated: "2026-12-03T12:48:11Z"

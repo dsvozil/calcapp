@@ -3,52 +3,199 @@
 # Items are either in the pool (sprint: null) or assigned to a sprint.
 # Git state is tracked per-TASK — no separate worktree tracking file.
 
-items: []
-  # list of:
-  # - id: TASK-NNN                       # Unique, never recycled
-  #   title: ""                          # Short one-line title
-  #   description: ""                    # Optional longer description (distinct from title)
-  #   artefact_type: code                # code | requirement | design | test | doc | config | import | spike
-  #   sprint: null                       # null = pool (unplanned), integer = assigned to sprint
-  #   priority: must                     # must | should | could
-  #   complexity: null                   # integer points (P10 unit), null if unestimated
-  #   traces:
-  #     implements: []                   # requirements this task implements [REQ-NNN, ...]
-  #     derives_from: []                 # design/intent this derives from [DES-NNN, INT-NNN, ...]
-  #   acceptance_criteria: ""            # User-visible success definition
-  #   status: open                       # open | planned | in-progress | review | reviewed | fixing | done | delivered | deferred
-  #                                      # `review`   : produced, awaiting /gse:review
-  #                                      # `reviewed` : reviewed clean (no HIGH/MEDIUM findings) — ready to merge
-  #                                      # `done`     : reviewed + fixed (FIX applied) — ready to merge
-  #                                      # `delivered`: merged by /gse:deliver
-  #   requires_review: true              # set false for complexity <= 1 OR --no-review OR spikes
-  #   delivered_at: null                 # ISO 8601 timestamp, set by /gse:deliver Step 5 — Cleanup
-  #   completed_at: null                 # ISO 8601 timestamp, set when status → done or reviewed (terminal pre-merge states)
-  #   origin: user                       # plan | review | collect | user | import | ad-hoc | advisor
-  #                                      # `advisor`: a ticket left by an external advisor (trainer, mentor, expert)
-  #                                      # as a GitHub issue labelled `gse-advisor` — studied in /gse:plan --strategic Step 0.4
-  #   origin_ref: null                   # Reference to originating artefact (advisor: the issue URL)
-  #   git:
-  #     branch: null                     # e.g., gse/sprint-01/feat/auth
-  #     branch_status: null              # null | planned | active | merged | deleted
-  #     worktree: null                   # e.g., .worktrees/sprint-01-feat-auth
-  #     worktree_status: null            # null | active | removed
-  #     last_commit: null                # ISO 8601 timestamp
-  #     uncommitted_changes: 0
-  #   github_issue: null                 # GitHub issue number, null if not enabled (top-level, not nested in traces)
-  #   # --- artefact_type: spike extensions ---
-  #   question: null                     # spike-specific: the technical question to answer
-  #   complexity_cap: null               # spike-specific: integer cap (max 3 per spec §12.3 — Unified Backlog spike rules)
-  #   deliverable: true                  # false for spikes (cannot be merged to main)
-  #   outcome: null                      # spike-specific: pending | yes | no | partial (after completion)
-  #   # Test evidence — written by /gse:produce and /gse:tests --run,
-  #   # read by /gse:review guardrail and /gse:deliver.
-  #   test_evidence:
-  #     status: absent                   # absent | pass | fail | skipped
-  #     campaign_ref: null               # path to test-reports/campaign-*.md
-  #     timestamp: null                  # ISO 8601 of last run
-  #     pass_rate: null                  # % of tests passing (0-100)
-  #     code_coverage: null              # % line coverage (0-100)
-  #     summary: null                    # human-readable one-liner
-  #   created: ""                        # ISO 8601 timestamp
-  #   updated: ""                        # ISO 8601 timestamp
+items:
+  - id: TASK-001
+    title: "REQ: expense model & validation"
+    description: "Write REQ- artefacts (Given/When/Then) for the v0.1 expense model and validation rules."
+    artefact_type: requirement
+    sprint: 1
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [GAP-01]
+    acceptance_criteria: "A REQ- artefact defines the Expense type and every validation rule (positive amount, known category, non-empty date) as Given/When/Then, and each rule traces to an existing test in tests/expense.test.ts."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: null
+    git:
+      branch: gse/sprint-01/docs/req-expense
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T12:48:11Z"
+    updated: "2026-12-03T12:48:11Z"
+
+  - id: TASK-002
+    title: "REQ: money helpers"
+    description: "Write REQ- artefacts (Given/When/Then) for formatAmount and monthTotal."
+    artefact_type: requirement
+    sprint: 1
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [GAP-01]
+    acceptance_criteria: "A REQ- artefact defines formatAmount (e.g. 42.5 → '42.50 €') and monthTotal (sum of a given calendar month only) as Given/When/Then, traced to tests/money.test.ts."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: null
+    git:
+      branch: gse/sprint-01/docs/req-money
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T12:48:11Z"
+    updated: "2026-12-03T12:48:11Z"
+
+  - id: TASK-003
+    title: "REQ: storage & load-time validation"
+    description: "Write REQ- artefacts (Given/When/Then) for the localStorage persistence layer."
+    artefact_type: requirement
+    sprint: 1
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [GAP-01]
+    acceptance_criteria: "A REQ- artefact defines save/load semantics — round-trip fidelity, missing key → [], corrupt JSON → [], invalid rows dropped — as Given/When/Then, traced to tests/storage.test.ts."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: null
+    git:
+      branch: gse/sprint-01/docs/req-storage
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T12:48:11Z"
+    updated: "2026-12-03T12:48:11Z"
+
+  - id: TASK-004
+    title: "REQ: UI flows (routing, add, dashboard, delete)"
+    description: "Write REQ- artefacts (Given/When/Then) for the user-facing flows."
+    artefact_type: requirement
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: [GAP-01]
+    acceptance_criteria: "REQ- artefacts cover routing (/ and /add with mutual links), the add form (labelled fields, onAdd callback), the dashboard list (newest-first) and month total, the empty state ('No expenses yet', 0.00 €) and delete-with-confirmation — each as Given/When/Then, traced to tests/App, ExpenseForm, AddExpense, Home."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: null
+    git:
+      branch: gse/sprint-01/docs/req-ui
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T12:48:11Z"
+    updated: "2026-12-03T12:48:11Z"
+
+  - id: TASK-005
+    title: "DES: component structure, routing & data model"
+    description: "Write DES- artefacts for the v0.1 architecture."
+    artefact_type: design
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: [GAP-02]
+    acceptance_criteria: "A DES- artefact documents the module decomposition (App/routes, pages, ExpenseForm, expense, money, storage), the route table, the Expense data model and the localStorage schema, each decision linked to the REQ- it satisfies."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: null
+    git:
+      branch: gse/sprint-01/docs/design-v01
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T12:48:11Z"
+    updated: "2026-12-03T12:48:11Z"
+
+  - id: TASK-006
+    title: "TST: test strategy — REQ → existing tests"
+    description: "Write the sprint test strategy and REQ→test traceability matrix."
+    artefact_type: test
+    sprint: 1
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [GAP-03]
+    acceptance_criteria: "test-strategy.md defines the verification pyramid, coverage targets, and a REQ→test traceability matrix covering every v0.1 REQ with at least one existing test."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: null
+    git:
+      branch: gse/sprint-01/test/test-strategy
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T12:48:11Z"
+    updated: "2026-12-03T12:48:11Z"
+
+  - id: TASK-007
+    title: "Bump the vitest chain to clear 3 critical advisories"
+    description: "Upgrade vitest / @vitest/coverage-v8 past 4.1.0 (GAP-04). Touches the pinned stack — approved by the learner at PLAN."
+    artefact_type: config
+    sprint: 1
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [GAP-04]
+    acceptance_criteria: "vitest and @vitest/coverage-v8 are >= 4.1.0; npm audit reports 0 critical; npm run test:run is green; package-lock.json updated."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: null
+    git:
+      branch: gse/sprint-01/chore/vitest-bump
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T12:48:11Z"
+    updated: "2026-12-03T12:48:11Z"
