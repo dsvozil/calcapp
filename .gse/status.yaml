@@ -4,7 +4,7 @@
 
 gse_version: "0.93.5"                  # filled by /gse:hug from VERSION registry at project init
 current_sprint: 1                      # promoted 0 → 1 by /gse:plan --strategic (2026-12-03)
-current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 5.9                           # Composite score 0-10 (mean of enabled dimensions)
+  score: 7.1                           # Composite score 0-10 (mean of enabled dimensions) — at delivery
   dimensions:
-    requirements_coverage: 8           # 0-10: % of REQ with linked passing tests (matrix stale → -)
-    test_pass_rate: 10                 # 0-10: % of tests passing (48/48)
-    design_debt: 6                     # 0-10: inverse of known shortcuts (contract drift)
-    review_findings: 2                 # 0-10: ratio of resolved findings (0/19 resolved)
+    requirements_coverage: 9           # 0-10: % of REQ with linked passing tests (matrix populated)
+    test_pass_rate: 10                 # 0-10: % of tests passing (50/50)
+    design_debt: 7                     # 0-10: inverse of known shortcuts
+    review_findings: 5                 # 0-10: ratio of resolved findings (6/19 HIGH+MED resolved)
     complexity_budget: 2               # 0-10: budget consumption ratio (14/10 over)
-    traceability: 5                    # 0-10: % of artefacts with traces (reqs matrix empty)
-    git_hygiene: 8                     # 0-10: branch health (3 feature + integration)
-    ai_integrity: 6                    # 0-10: unverified assertions, engagement
-  last_computed: "2026-12-03T13:45:00Z"  # ISO 8601 timestamp
+    traceability: 8                    # 0-10: % of artefacts with traces
+    git_hygiene: 9                     # 0-10: branch health (sprint merged, cleaned)
+    ai_integrity: 7                    # 0-10: unverified assertions, engagement
+  last_computed: "2026-12-03T14:20:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -415,8 +415,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 1
     summarized: false
 
-last_activity: "/gse:fix"              # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T14:05:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:deliver"          # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T14:20:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -450,6 +450,10 @@ activity_history:                      # per-sprint activity log (reset at sprin
     completed_at: "2026-12-03T14:05:00Z"
     sprint: 1
     notes: "6 HIGH fixed (RVW-001..006); 50/50 green; 25 MED/LOW deferred to a stabilization sprint."
+  - activity: /gse:deliver
+    completed_at: "2026-12-03T14:20:00Z"
+    sprint: 1
+    notes: "Merged integration → main (--no-ff); tagged v0.1.0; 8 tasks delivered; worktrees+branches cleaned (5 backup tags)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
