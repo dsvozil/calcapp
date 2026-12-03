@@ -256,6 +256,27 @@ REQ-101 (coverage)   ── derives_from ──▶ TASK-006
 
 ---
 
+## The review caught six HIGH findings
+
+`/gse-review` produced **31 findings — 6 HIGH · 13 MEDIUM · 12 LOW**. The six HIGH, and how
+they were fixed:
+
+| ID | Finding | Fix | Commit |
+|---|---|---|---|
+| RVW-001 | Non-string `date` in stored JSON crashes `loadExpenses()` | type-guard `raw.date` before `validateExpense` | `da29eac` |
+| RVW-002 | Unguarded `decodeURIComponent` throws on a malformed cookie | `try/catch` → treat as absent (`[]`) | `da29eac` |
+| RVW-003 | Cookie write omitted `Max-Age` (design/DEC-005 claimed it) | write `Max-Age=90 days` | `da29eac` |
+| RVW-004 | Evidence ran on vitest 4.0.18, not the bumped 4.1.12 | reconcile the tree with `npm ci`, re-audit | operational (no commit) |
+| RVW-005 | Over-capacity warning UI (REQ-007 AC4) had no test | add `tests/capacity.test.tsx` | `da29eac` |
+| RVW-006 | REQ traceability matrix empty, `tested_by` never populated | populate matrix + `tested_by` | `fa7c4e8` |
+
+> RVW-001 and RVW-002 were **execution-confirmed bugs** — a crash on load and a crash on a
+> malformed cookie. The review found them *before* a user did.
+
+<!-- Ties the deck together: REQ-007 is the requirement the review checks the code against, and the devil's advocate appears on RVW-003/004. -->
+
+---
+
 ## Takeaway
 
 1. The day-2 plan said **what to build**; the requirements say **who it is for and why**.
@@ -263,6 +284,7 @@ REQ-101 (coverage)   ── derives_from ──▶ TASK-006
 3. Tasks are disposable; requirements survive the sprint. Write tasks to work, requirements to last.
 4. A Gate you always accept is not a Gate: at least one change or refusal per activity.
 5. REQ records what you asked; **DESIGN exposes what you assumed** — so ask the *how*, too.
+6. The review is where requirements meet code: every HIGH/MEDIUM finding must be **fixed, dismissed with a reason, or sent back** — never ignored.
 
 **Next:** the same cycle, on your own project.
 
