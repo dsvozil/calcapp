@@ -92,6 +92,26 @@ Preview: TASK-008 — Add flow with capacity guard (feature)
   - Over-cap delete           → deleting rows brings the payload back under the guard.
 ```
 
+## Watch List
+
+_MEDIUM UX findings from the Step 2.5 pass — to re-check at REVIEW against the built DOM (per the learner's "watch list" decision)._
+
+- **UXH-002** — the *save-failure* inline message must be `role="alert"` (assertive) + focus moved to it; keep it visually distinct from the advisory `role="status"` banner.
+- **UXH-003** — reword the banner to lead with consequence + action: *"You're running out of space — delete some old expenses or the next one may not save."* Drop "cookie"/"4 KB" from the UI.
+- **UXH-004** — add a "Manage expenses" link in the banner; on save-failure keep the typed draft (form stays mounted).
+- **UXH-005** — tie each validation error to its field via `aria-describedby` (not just `aria-invalid`), rendered adjacent to the field.
+- **UXH-006** — derive the banner from `expenses` state so it clears reactively after a deletion.
+
 ## UX Notes
 
-_(Populated by the Step 2.5 `ux-advocate` heuristic pass.)_
+_LOW findings (Step 2.5 pass) — for visibility at PRODUCE and REVIEW._
+
+- **[LOW]** Pin warning-surface contrast ≥ 4.5:1; keep the `⚠` glyph + wording as a non-colour signal (WCAG 1.4.3 / 1.4.1).
+- **[LOW]** Add `aria-current="page"` on the active nav link and `aria-label` on `<nav>` (WCAG 2.4.8 / 2.4.1).
+- **[LOW]** Provide a focus/announcement cue on SPA route change (`/add` → `/`) — heading focus or a page-loaded live cue (WCAG 2.4.3).
+- **[LOW]** Add `inputMode="decimal"` / `min` to the amount field; note REQ-003 reports only the first offending field (successive errors on resubmit).
+- **Positive (no action):** empty state, `window.confirm` before delete, and wrapped `<label>`+field give a solid baseline; `role="status"` for the *advisory* banner is the right choice.
+
+## Accepted Risk
+
+- **UXH-001 (HIGH)** — migration silent-data-loss path **accepted via DEC-008**. See `.gse/decisions.md`. The cheap mitigation (clear the legacy key only after a verified write) remains available and is preferred before any non-dev use.

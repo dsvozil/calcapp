@@ -120,3 +120,17 @@ Each DEC-NNN entry follows this canonical structure. The `sprint:` field is REQU
 - **Consequences (P8):** *Now* — adds one policy test. *3 months* — prevents accidental React coupling in domain code. *1 year* — easier framework migration. Reversibility: low cost (delete the policy test).
 - **Review trigger:** if the domain modules are moved under `src/domain/` (switch the policy to a glob).
 - **Traces:** derives_from: [REQ-003, REQ-004, REQ-007] | impacts: [TASK-002, TASK-003]
+
+### DEC-008 — Accept UXH-001 (migration silent-data-loss risk)
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Accept, without amending REQ-007, the HIGH UX finding **UXH-001**: the localStorage→cookie migration may silently lose expenses exceeding the ≈4 KB cookie cap (the legacy key could be cleared regardless of write success).
+- **Context:** PREVIEW Step 2.5 `ux-advocate` pass found a HIGH data-loss path in the migration defined by TASK-008 / REQ-007.
+- **Options considered:** (1) Amend REQ-007 — clear the legacy key only after a *confirmed* successful write; if the payload exceeds the cap, keep the legacy data and show a non-blocking notice [recommended]; (2) accept via DEC [chosen].
+- **Rationale:** Learner accepted the risk to keep sprint scope fixed. The app is pre-1.0 with single-user dev data, which bounds the blast radius.
+- **Consequences (P8):** *Now* — a user whose legacy data exceeds 4 KB may lose it on first load after TASK-008, silently. *3 months* — likely unnoticed in single-user dev use; catastrophic for any real dataset. *1 year* — must be resolved before non-dev usage. **Reversibility: high cost** once data is lost (unrecoverable).
+- **Review trigger:** before TASK-008 is delivered to any non-dev dataset. The cheap mitigation (clear the legacy key only after a verified write) stays available and is strongly preferred.
+- **Traces:** derives_from: [REQ-007] | impacts: [TASK-008]
