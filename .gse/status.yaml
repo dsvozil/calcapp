@@ -415,8 +415,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 1
     summarized: false
 
-last_activity: "/gse:deliver"          # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T14:20:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:health"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T14:40:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
