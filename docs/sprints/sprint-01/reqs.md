@@ -106,14 +106,15 @@ gse:
 
 - **Type:** functional
 - **Actor:** the app user
-- **Capability:** have expenses persist across reloads, with corrupted data handled safely
-- **Rationale:** the app is single-user and offline; durability without a server
+- **Capability:** have expenses persist across reloads **in a browser cookie** (per DEC-005, superseding v0.1's localStorage), with corrupted data handled safely
+- **Rationale:** the app is single-user and offline; durability without a server. Cookie chosen by the learner at DESIGN (DEC-005) — capacity-limited.
 - **Priority:** Must
 - **Acceptance Criteria:**
-  1. Given `saveExpenses()` writes a list, then `loadExpenses()` returns exactly that list.
-  2. Given a missing key or corrupt JSON under `calcapp.expenses`, then `loadExpenses()` returns `[]`.
+  1. Given `saveExpenses()` writes a list, then `loadExpenses()` returns exactly that list from the cookie.
+  2. Given a missing cookie (or corrupt cookie value), then `loadExpenses()` returns `[]`.
   3. Given stored rows that fail validation, then the invalid rows are dropped on load rather than breaking the page.
-- **Traces:** derives_from (TASK-003) | tested_by (—)
+  4. Given the stored cookie payload approaches 4 KB, then the app surfaces a warning rather than silently dropping data *(capacity guard, per DEC-005)*.
+- **Traces:** derives_from (TASK-003, TASK-008) | tested_by (—)
 
 ## Non-Functional Requirements
 
@@ -174,23 +175,23 @@ _Questions that need resolution before requirements are finalized. Structured en
 - **OQ-001** — Should the coverage target apply to all of `src/` or only to files touched by this sprint?
   - resolves_in: DESIGN
   - impact: behavioral
-  - status: pending
+  - status: resolved
   - raised_at: REQ-101
-  - resolved_at: ""
-  - resolved_in: ""
-  - answer: ""
-  - answered_by: ""
-  - confidence: ""
-  - traces: []
+  - resolved_at: "2026-12-03"
+  - resolved_in: DESIGN
+  - answer: "All of src/ — a project-wide ≥ 90% statement floor (matches REQ-101's wording)."
+  - answered_by: user
+  - confidence: Verified
+  - traces: [REQ-101]
 
 - **OQ-002** — How should the traceability matrix be kept current — manually at REVIEW, or generated from test annotations?
   - resolves_in: DESIGN
   - impact: cosmetic
-  - status: pending
+  - status: resolved
   - raised_at: REQ-001
-  - resolved_at: ""
-  - resolved_in: ""
-  - answer: ""
-  - answered_by: ""
-  - confidence: ""
-  - traces: []
+  - resolved_at: "2026-12-03"
+  - resolved_in: DESIGN
+  - answer: "Manual update at REVIEW (matrix is small; no test-annotation tooling overhead)."
+  - answered_by: user
+  - confidence: Verified
+  - traces: [REQ-001]

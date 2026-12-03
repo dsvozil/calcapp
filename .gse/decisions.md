@@ -77,3 +77,18 @@ Each DEC-NNN entry follows this canonical structure. The `sprint:` field is REQU
 - **Rationale:** The learner chose to hold sprint scope steady and make the gaps explicit rather than correct them mid-retrofit. Both gaps are low-severity operational: RQ-001 affects enforcement, not the requirement's measurability (the 90% target is still manually checkable at DELIVER); RQ-002 affects test coverage of a boundary the code already handles.
 - **Consequences (P8):** *Now* — REQ-101's verification path is unrealized (CI will not fail below 90%); REQ-003 leaves one rejection path untested. *3 months* — a future contributor may trust a green CI as proof of the coverage target; add thresholds or a manual DELIVER check to prevent that. *1 year* — negligible if the app stays client-only. Reversible at any time (add thresholds, amend the REQ).
 - **Traces:** derives_from: [REQ-101, REQ-003]
+
+### DEC-005 — Persistence mechanism: browser cookie (supersedes v0.1 localStorage)
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Decision:** Persist expenses in a browser cookie instead of v0.1's `localStorage` (`calcapp.expenses`). This is a behavioural change, not a retrofit.
+- **Context:** DESIGN Step 4 architecture decision. v0.1 stores data in `localStorage` (≈5 MB, client-only). The learner chose cookie persistence after a full consequence analysis.
+- **Options considered:** (1) localStorage — agent recommendation; (2) IndexedDB; (3) server-side; (4) cookie — learner's choice.
+- **Excluded alternative:** *Server-side persistence* — a credible long-term path, excluded because no backend exists and it would add a new component + API + auth (far larger than this sprint).
+- **Rationale:** Learner's explicit, informed choice ("use a cookie"), accepting the capacity and security trade-offs after the agent's P15/P8 analysis.
+- **Consequences (P8):** *Now* — `src/storage.ts` and `tests/storage.test.ts` rewritten (TASK-008); cookies cap at ≈4 KB, materially limiting stored expenses (~30–50 rows); a client-readable cookie is exposed to any script on the page (XSS) and `HttpOnly` is impossible for a client-only store; cookies ride every HTTP request (moot — no server). *3 months* — silent data loss risk once the 4 KB cap is approached; migration of existing `localStorage` data needed. *1 year* — likely revisited on capacity grounds; **reversibility: medium cost** (rewrite `storage.ts` + tests).
+- **Review trigger:** when stored expenses approach the 4 KB cap, or if a backend is introduced.
+- **Traces:** derives_from: [REQ-007] | impacts: [TASK-003, TASK-008]

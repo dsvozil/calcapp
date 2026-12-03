@@ -8,7 +8,7 @@ id: PLN-001
 sprint: 1
 mode: full
 status: active
-goal: "Retrofit GSE artefacts (REQ/DES/TST) onto the delivered v0.1, establishing end-to-end traceability."
+goal: "Retrofit GSE artefacts (REQ/DES/TST) onto the delivered v0.1, establishing end-to-end traceability; plus migrate persistence to a browser cookie (DEC-005)."
 
 tasks:
   - id: TASK-001
@@ -39,11 +39,15 @@ tasks:
     order: 7
     complexity: 1
     branch: gse/sprint-01/chore/vitest-bump
+  - id: TASK-008
+    order: 8
+    complexity: 3
+    branch: gse/sprint-01/feat/cookie-storage
 
 budget:
-  total: 11                             # sum of selected task complexity (11 > config cap 10 — over-budget accepted, DEC-003)
+  total: 14                             # 11 + TASK-008 (DEC-005 scope change) — over the 10-pt cap
   consumed: 0
-  remaining: 11
+  remaining: 14
   cap: 10                               # config.yaml complexity.budget_per_sprint
 
 workflow:
@@ -72,7 +76,11 @@ coherence:
       trigger: plan
       description: "REQ/DES/TST split into per-module tasks (4 REQ tasks) at the learner's request; over-budget accepted at 11/10."
       budget_impact: "+1 pt vs the 10-pt cap"
-  alerts: [budget_pressure]
+    - timestamp: "2026-12-03T13:02:00Z"
+      trigger: design
+      description: "DEC-005 — persistence changed from localStorage to a browser cookie; adds TASK-008 [code] (storage.ts + tests rewrite). Sprint goal now includes a behavioural change, not only artefact retrofit."
+      budget_impact: "+3 pts (11 → 14)"
+  alerts: [budget_pressure, significant_scope_drift]
 
 risks:
   - description: "All seven tasks modify GSE/artefact files but several share the same sprint artefact directory (docs/sprints/sprint-01/); sequential integration avoids conflicts."
@@ -83,4 +91,4 @@ risks:
     mitigation: "Re-run test:run + lint after the bump; revert if red."
 
 created: "2026-12-03T12:48:11Z"
-updated: "2026-12-03T12:58:00Z"
+updated: "2026-12-03T13:02:00Z"

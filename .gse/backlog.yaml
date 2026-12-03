@@ -199,3 +199,31 @@ items:
     github_issue: null
     created: "2026-12-03T12:48:11Z"
     updated: "2026-12-03T12:48:11Z"
+
+  - id: TASK-008
+    title: "Migrate persistence from localStorage to a browser cookie"
+    description: "Rewrite src/storage.ts to read/write a cookie instead of localStorage (per DEC-005), migrate any existing calcapp.expenses data, and add a 4 KB capacity guard."
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: [REQ-007]
+      derives_from: [DEC-005]
+    acceptance_criteria: "saveExpenses/loadExpenses round-trip via a cookie; missing/corrupt cookie → []; invalid rows dropped on load; a 4 KB capacity warning is surfaced; tests/storage.test.ts updated (not weakened) and green."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: design
+    origin_ref: DEC-005
+    git:
+      branch: gse/sprint-01/feat/cookie-storage
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-03T13:02:00Z"
+    updated: "2026-12-03T13:02:00Z"
