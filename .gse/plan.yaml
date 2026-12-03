@@ -65,12 +65,15 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-03T12:58:00Z"
       notes: "8 REQs (7 FR + 1 NFR REQ-101) approved; analyst audit → DEC-004 (RQ-001/002 accepted), RQ-003/004/005 fixed."
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-12-03T13:10:00Z"
+      notes: "design.md approved; DEC-005 (cookies) + DEC-006 + DEC-007; architect (RVW-001..008) + security (SEC-001..006) findings applied; TASK-008 added."
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T12:58:00Z"
+  last_evaluated: "2026-12-03T13:10:00Z"
   scope_changes:
     - timestamp: "2026-12-03T12:48:11Z"
       trigger: plan

@@ -3,7 +3,7 @@ gse:
   type: design
   sprint: 1
   branch: gse/sprint-01/integration
-  status: draft
+  status: approved
   created: "2026-12-03"
   updated: "2026-12-03"
   traces:
@@ -149,3 +149,14 @@ No circular dependencies.
 
 - **TASK-008** must implement the migration (RVW-002), the `SaveResult` contract (RVW-001/SEC-003), cookie attributes/encoding (SEC-001), and route load-time validation through `validateExpense` (RVW-003).
 - **REQ-007 AC4** (capacity warning) is now satisfiable via `SaveResult.reason === 'capacity'` surfaced in the Add/Home UI.
+
+## Inform-tier Decisions
+
+_Autonomous, low-risk choices made during DESIGN (P7). Accepted as-is at closure (spec P16 — Inform-Tier Summary)._
+
+- Domain interfaces return a **Result object** (`{ ok } | { ok: false; reason }`) rather than throwing.
+- Migration from localStorage → cookie is a **one-shot inside `loadExpenses`** (no separate migration module/task).
+- Component diagram rendered as **ASCII** (not Mermaid).
+- Framework-free policy test expressed as an **allow-list** of the three domain files (domain modules stay flat under `src/`).
+- Load-time validation **reuses `validateExpense`** rather than introducing a schema library.
+- Design captured in a **single `design.md`** (no separate `interfaces.md`).
