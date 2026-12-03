@@ -158,10 +158,10 @@ _Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:
 |-------------------|----------|--------------|-----------------|
 | Performance       | ✗        | —            | No performance NFR (offline, single-user — acknowledged acceptable for MVP) |
 | Security          | ✗        | —            | No security NFR (no server, no auth, no secrets in v0.1 — acknowledged acceptable) |
-| Reliability       | ◐        | REQ-007 | — | TST-007, TST-011 | approved |
-| Usability         | ◐        | REQ-003 | — | TST-003 | approved |
-| Maintainability   | ✓        | REQ-101 | — | TST-008 | approved |
-| Accessibility     | ◐        | REQ-003 | — | TST-003 | approved |
+| Reliability       | ◐        | REQ-007      | Data integrity on corrupt storage covered; no uptime target (client-only — N/A) |
+| Usability         | ◐        | REQ-003      | Error messages + `aria-invalid` covered; no onboarding requirement |
+| Maintainability   | ✓        | REQ-101      | Coverage ≥ 90% target defined and measurable |
+| Accessibility     | ◐        | REQ-003      | Labelled fields + `aria-invalid`; full WCAG target not set (deferred) |
 | Compatibility     | ✗        | —            | No browser/platform matrix (deferred) |
 
 > **Re-entry trigger (RQ-005).** Re-evaluate the Performance, Security and Accessibility NFRs
