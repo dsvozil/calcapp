@@ -55,8 +55,11 @@ workflow:
     - activity: tests
       completed_at: "2026-12-04T12:42:13Z"
       notes: "Strategy revision 2 + TST-012 (93/93 green)."
-  active: fix
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-04T13:25:00Z"
+      notes: "Round 2: all 30 findings resolved (27 fixed in the pass, 3 by strategy rev 2, RVW-037 in the review commit). TCP-002: 104/104 green, 99.27% coverage; every src file listed. TASK-011 → done."
+  active: deliver
+  pending: []
   skipped:
     - activity: design
       reason: "No structural change — the existing design (docs/sprints/sprint-01/design.md) still applies."

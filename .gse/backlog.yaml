@@ -71,11 +71,11 @@ items:
       implements: [REQ-101, REQ-102]
       derives_from: [GAP-06]
     acceptance_criteria: "docs/sprints/sprint-02/test-strategy.md is status: approved; every declared TST is referenced by a test or code artefact; the coverage target is enforced in CI; each pyramid level is justified by risk."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
-    review_findings_fixed: 22
+    completed_at: "2026-12-04T13:25:00Z"
+    review_findings_fixed: 30
     origin: assess
     origin_ref: "Gap analysis 2026-12-04 (GAP-06)"
     git:

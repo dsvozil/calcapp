@@ -223,14 +223,14 @@ HIGH + MEDIUM findings exist → TASK-011 moves to `status: fixing`. Run `/gse:f
 - **location:** `tests/Home.test.tsx:94-107`
 - **finding:** `npm run test:coverage` — the exact CI command — **fails intermittently**: "TST-004c renders a large list migrated from legacy localStorage — Test timed out in 5000ms" (observed durations 5221 / 5533 / 5676 / 6177 / 8659 ms). Rendering 1000 `<li>` through React 19 + jsdom under v8 instrumentation is borderline against the 5 s default; `vi.useFakeTimers()` compounds it. The REQ-101 evidence is therefore not reproducible.
 - **suggestion:** reduce the row count (≈200 still far exceeds the ≈27-row cookie cap) or give the test an explicit `{ timeout: 20000 }`; re-run and re-record TCP-001.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-024 [HIGH] — REQ-101 AC2 unmet: unimported `src/` files are absent from the coverage map, yet the campaign claims "every src/ file appears"
 - **perspective:** requirements-analyst (corroborated by code-reviewer) · **confidence:** Verified (executed)
 - **location:** `vite.config.ts:38-42` · `docs/sprints/sprint-02/test-reports/campaign-001.md:24` · `src/main.tsx`
 - **finding:** Vitest 4 collects only files imported by tests; the table lists 7 files and **omits `src/main.tsx`**. `skipFull: false` only un-hides files already instrumented. REQ-101 AC2 ("no `src/` file is absent from the coverage map") is a `must` criterion and is **not satisfied**; the campaign's claim is false.
 - **suggestion:** set `coverage.include: ['src/**/*.{ts,tsx}']` (or `all: true`) so every file appears, or amend AC2; correct the campaign claim.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ## Round-2 MEDIUM
 
@@ -238,44 +238,44 @@ HIGH + MEDIUM findings exist → TASK-011 moves to `status: fixing`. Run `/gse:f
 - **perspective:** security-auditor · **confidence:** Moderate · **location:** `src/storage.ts:9,82,92,100,116`
 - **finding:** `encodedLength` measures only `name=value`, but the write appends `; Path=/; SameSite=Strict; Max-Age=…` (+ `; Secure`) — ~42–50 B more. RFC 6265 counts attributes, so a payload within ~50 B of 4096 can be **silently dropped by the browser**, and `loadExpenses` removes the legacy `localStorage` key as soon as the guard's `ok` is returned (a length check, not a verified write) — the residual DEC-008/UXH-001 data-loss path.
 - **suggestion:** reserve attribute headroom (≈4000) or verify the write by reading the cookie back before clearing the legacy key.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-026 [MEDIUM] — TST-004b's "beyond the bound" case does not exercise the fallback (passes for the wrong reason)
 - **perspective:** architect, code-reviewer, test-strategist · **confidence:** Verified (executed)
 - **location:** `tests/money.test.ts:82-96` · `src/money.ts:26-31`
 - **finding:** `90071992547409.91 × 100 = 9007199254740991 = Number.MAX_SAFE_INTEGER` → the code takes the **rounding** branch; the literal and the rounded value are the same double, so the assertion passes whether or not the fix is present. A regression to the pre-fix unconditional rounding would still pass.
 - **suggestion:** assert a value where rounding changes the result (`123456789012345.678` → guarded `…345.67` vs unconditional `…345.69`).
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-027 [MEDIUM] — `money.ts`'s comment and DEC-010 say "raw finite sum … never a non-finite value", but the overflow case returns `Infinity`
 - **perspective:** architect, code-reviewer, devil's advocate (my pass) · **confidence:** Verified (executed) · **location:** `src/money.ts:16-22` · `.gse/decisions.md` (DEC-010)
 - **finding:** `monthTotal([1e308,1e308])` returns `Infinity`, and the test asserts it — the comment/DEC claim is false. The UI is safe only because `formatAmount` catches it; `monthTotal`'s own contract now permits `±Infinity`.
 - **suggestion:** reword the comment and DEC-010 to state the true contract, or clamp.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-028 [MEDIUM] — `formatAmount(1e23)` renders the double's exact value, not the number the user entered
 - **perspective:** ux-advocate · **confidence:** Verified (executed) · **location:** `src/money.ts:17-18`
 - **finding:** `formatAmount(1e23)` → `'99999999999999991611392.00 €'` (the double's exact binary value). The BigInt branch assumes exact integers; for `|n| ≥ 1e23` the double is not the decimal shown. Tests stop at `1e21` (both exact), so this is unexercised.
 - **suggestion:** cap the accepted amount in `validateExpense`, or format from the exact value; add a ≥1e23 assertion.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-029 [MEDIUM] — The displayed month total can disagree with the sum of the displayed rows
 - **perspective:** ux-advocate (corroborated by my pass) · **confidence:** Verified (executed) · **location:** `src/money.ts:15,30-31` · `src/pages/Home.tsx:38,45`
 - **finding:** Rows round individually (`toFixed(2)`) while the total rounds the sum. One `0.015` row shows `0.01 €` but total `0.02 €`; `0.004 + 0.004` shows `0.00 € + 0.00 €` but total `0.01 €`. Reachable via the legacy-migration path (sub-cent stored data).
 - **suggestion:** round consistently (sum the rounded rows, or format the total from the rows); assert `total === sum(displayed rows)`.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-030 [MEDIUM] — A non-finite total renders as an unexplained `'—'`
 - **perspective:** ux-advocate · **confidence:** Verified · **location:** `src/money.ts:6,13` · `src/pages/Home.tsx:38`
 - **finding:** In the overflow case the dashboard's most prominent value becomes `Total: —` — no currency, no `aria-label`, no recovery hint, inconsistent with every other amount. Reachable by the same path the round-1 HIGH (RVW-002) was rated for.
 - **suggestion:** render a legible state (e.g. `aria-label="Total unavailable"` + dash, or a short notice); assert the announced text.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-031 [MEDIUM] — `meta.test.ts` is tautological and cwd-dependent
 - **perspective:** security-auditor, code-reviewer, test-strategist · **confidence:** Verified · **location:** `tests/meta.test.ts:6-15`
 - **finding:** It regex-matches `vite.config.ts` text (`/statements:\s*90/`, which also matches `900`) and greps `ci.yml` — it verifies *wiring*, not enforcement, and would pass on a commented-out value. Paths resolve from `process.cwd()` (the fragility RVW-009 removed elsewhere).
 - **suggestion:** keep as a labelled wiring smoke-test, tighten the regex, resolve paths from the config's location; rely on the real coverage run for the behavioural guarantee.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-032 [MEDIUM] — REQ-102's verifying test was a fiction (traced to TST-008, which tests REQ-101)
 - **perspective:** test-strategist, requirements-analyst · **confidence:** Verified · **location:** `docs/sprints/sprint-02/reqs.md:88` · `test-strategy.md` matrix
@@ -299,75 +299,75 @@ HIGH + MEDIUM findings exist → TASK-011 moves to `status: fixing`. Run `/gse:f
 - **perspective:** requirements-analyst, architect, code-reviewer · **confidence:** High · **location:** `docs/sprints/sprint-01/reqs.md` (REQ-004 AC2) · `design.md:85-87` · DEC-010
 - **finding:** DEC-010 records the decision, but REQ-004 still says "plain `toFixed`" and `design.md` still documents `formatAmount(n) -> string` with no error path — while the code now returns `'—'`, expands ≥1e21, and bounds `monthTotal`. The REQ→design→code link is stale at the requirement and design levels.
 - **suggestion:** amend REQ-004's ACs (or add a sprint-2 REQ) and add an explicit "amends: design.md ▸ Interface Contracts" line to DEC-010 (design.md is frozen).
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-036 [MEDIUM] — Stale evidence: TASK-011's recorded `test_evidence` and the produce report contradict the campaign
 - **perspective:** requirements-analyst, architect, ux-advocate · **confidence:** Verified · **location:** `.gse/backlog.yaml` (`test_evidence`) · `docs/sprints/sprint-02/produce-TASK-011.md:18` · `campaign-001.md`
 - **finding:** The backlog and produce report say "69/69, 98.33%"; the campaign says 75/75, 98.36%. The produce report's Inform-tier decisions #2 ("formatAmount throws") and #5 ("1000-item unreachable") were both reversed. The campaign also folds the PRODUCE and FIX runs into one TCP.
 - **suggestion:** reconcile to the final figures; supersede decisions #2/#5; record the fix run as its own TCP.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-037 [MEDIUM] — State-integrity defect: `.gse/backlog.yaml` TASK-011's `git:` block has duplicate keys
 - **perspective:** requirements-analyst · **confidence:** Verified (PyYAML) · **location:** `.gse/backlog.yaml` (TASK-011 `git:`)
 - **finding:** `worktree`, `worktree_status`, `last_commit`, `uncommitted_changes` each appear **twice** (populated, then `null`). Last-wins parsers silently discard the real branch/worktree state — a P15 state-integrity violation introduced during PRODUCE.
 - **suggestion:** remove the duplicated keys; keep the populated block.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-038 [MEDIUM] — Large-list support: no virtualisation; the test is ~50× below the reachable bound; the migration render is unbounded
 - **perspective:** ux-advocate, security-auditor · **confidence:** High · **location:** `src/pages/Home.tsx:42-51` · `src/storage.ts:112-118` · `tests/Home.test.tsx:94-107`
 - **finding:** The reachable bound is ~tens of thousands of rows (`localStorage` ≈5 MB), not 1000; `Home` renders every row with no windowing, and the over-cap write fails so the legacy key is retained and the full list re-parsed/re-rendered on every load. The test asserts a count, not time.
 - **suggestion:** cap/paginate or virtualise; add a bound test or state the accepted limit.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-039 [MEDIUM] — Every row's Delete button has the identical accessible name "Delete"
 - **perspective:** ux-advocate · **confidence:** High · **location:** `src/pages/Home.tsx:46-48`
 - **finding:** With a long list, a screen-reader user hears "Delete, Delete, Delete…" with no way to tell which expense each belongs to; the risk of deleting the wrong row is high.
 - **suggestion:** `aria-label={\`Delete ${formatAmount(amount)} ${category} ${date}\`}`; assert two rows' buttons have distinct names.
-- **status:** open
+- **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ## Round-2 LOW
 
 ### RVW-040 [LOW] — Delete on an over-cap migrated list silently does not persist
-- **perspective:** security-auditor · **location:** `src/pages/Home.tsx:18-28` · **finding:** `handleDelete` ignores the `SaveResult` and always `setExpenses(remaining)`; the row vanishes from the UI but stays in `localStorage` and reappears on reload. The inline comment claiming the save "cannot be capacity-blocked here" is false for the migration path. · **status:** open
+- **perspective:** security-auditor · **location:** `src/pages/Home.tsx:18-28` · **finding:** `handleDelete` ignores the `SaveResult` and always `setExpenses(remaining)`; the row vanishes from the UI but stays in `localStorage` and reappears on reload. The inline comment claiming the save "cannot be capacity-blocked here" is false for the migration path. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-041 [LOW] — RVW-012's error boundary was never added; the ledger overstates it
-- **perspective:** security-auditor, ux-advocate, code-reviewer · **location:** `src/App.tsx:19-27` · **finding:** No `errorElement`/boundary exists; the fix removed the known trigger (RVW-002) but added no defence-in-depth, and marked RVW-012 "fixed". Any future render throw still blanks the route. · **status:** open
+- **perspective:** security-auditor, ux-advocate, code-reviewer · **location:** `src/App.tsx:19-27` · **finding:** No `errorElement`/boundary exists; the fix removed the known trigger (RVW-002) but added no defence-in-depth, and marked RVW-012 "fixed". Any future render throw still blanks the route. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-042 [LOW] — Worktree detection is still path-segment-based, symlink-blind, and hardcodes `.worktrees`
-- **perspective:** code-reviewer, architect, devil's advocate (my pass) · **location:** `vite.config.ts:14-19` · **finding:** `configDir.split(sep).includes('.worktrees')` misdetects a repo checked out under a `.worktrees` path; `fileURLToPath` doesn't resolve symlinks; `.worktrees` is hardcoded vs the configurable `git.worktree_dir`. A `.git`-is-a-file check would be exact. · **status:** open
+- **perspective:** code-reviewer, architect, devil's advocate (my pass) · **location:** `vite.config.ts:14-19` · **finding:** `configDir.split(sep).includes('.worktrees')` misdetects a repo checked out under a `.worktrees` path; `fileURLToPath` doesn't resolve symlinks; `.worktrees` is hardcoded vs the configurable `git.worktree_dir`. A `.git`-is-a-file check would be exact. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-043 [LOW] — The coverage `reporter` override silently drops the default html/json/clover reporters
-- **perspective:** code-reviewer, test-strategist · **location:** `vite.config.ts:40-42` · **finding:** `reporter: [['text', {skipFull:false}]]` replaces the default set; no machine-readable coverage artifact is produced anymore. · **status:** open
+- **perspective:** code-reviewer, test-strategist · **location:** `vite.config.ts:40-42` · **finding:** `reporter: [['text', {skipFull:false}]]` replaces the default set; no machine-readable coverage artifact is produced anymore. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-044 [LOW] — TST-005 / TST-006 remain comment-only (RVW-017 not fully closed)
-- **perspective:** requirements-analyst, test-strategist · **location:** `tests/Home.test.tsx:1,16` · **finding:** The `describe` is the slash-token `TST-004c/005/006`, which no literal `TST-005`/`TST-006` grep matches; the cases are not individually tagged. · **status:** open
+- **perspective:** requirements-analyst, test-strategist · **location:** `tests/Home.test.tsx:1,16` · **finding:** The `describe` is the slash-token `TST-004c/005/006`, which no literal `TST-005`/`TST-006` grep matches; the cases are not individually tagged. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-045 [LOW] — Declared edge cases with no assertion
-- **perspective:** test-strategist · **location:** `tests/storage.test.ts:110-116` · **finding:** "cookie-unsafe characters survive" (the fixture has none), "large amounts inflate the payload" (no 1e9-scale seed), the invalid-id guard (`storage.ts:32`) and id-less delete (`Home.tsx:21`) are declared or uncovered but unasserted. · **status:** open
+- **perspective:** test-strategist · **location:** `tests/storage.test.ts:110-116` · **finding:** "cookie-unsafe characters survive" (the fixture has none), "large amounts inflate the payload" (no 1e9-scale seed), the invalid-id guard (`storage.ts:32`) and id-less delete (`Home.tsx:21`) are declared or uncovered but unasserted. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-046 [LOW] — The large-list test asserts only a count, not the branch it claims
-- **perspective:** ux-advocate, code-reviewer · **location:** `tests/Home.test.tsx:94-107` · **finding:** It never asserts the cookie write was refused or the legacy key retained (the condition that makes the path repeat on every load). · **status:** open
+- **perspective:** ux-advocate, code-reviewer · **location:** `tests/Home.test.tsx:94-107` · **finding:** It never asserts the cookie write was refused or the legacy key retained (the condition that makes the path repeat on every load). · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-047 [LOW] — The byte-cap test re-derives the implementation formula and hardcodes the key
-- **perspective:** architect, code-reviewer · **location:** `tests/storage.test.ts:151-168` · **finding:** It recomputes `encodedLength`'s exact formula and hardcodes `calcapp.expenses` instead of importing `STORAGE_KEY`; it cannot catch a guard/cookie-size divergence (and shares RVW-025's attribute blind spot). · **status:** open
+- **perspective:** architect, code-reviewer · **location:** `tests/storage.test.ts:151-168` · **finding:** It recomputes `encodedLength`'s exact formula and hardcodes `calcapp.expenses` instead of importing `STORAGE_KEY`; it cannot catch a guard/cookie-size divergence (and shares RVW-025's attribute blind spot). · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-048 [LOW] — The decision journal is out of chronological order
-- **perspective:** architect · **location:** `.gse/decisions.md` · **finding:** DEC-009 (the earliest sprint-2 decision) appears after DEC-010/DEC-011. · **status:** open
+- **perspective:** architect · **location:** `.gse/decisions.md` · **finding:** DEC-009 (the earliest sprint-2 decision) appears after DEC-010/DEC-011. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-049 [LOW] — DEC-011's supersede of DEC-004 is over-broad
-- **perspective:** architect · **location:** `.gse/decisions.md` (DEC-011) · **finding:** DEC-004 accepted two gaps (RQ-001, RQ-002); DEC-011 closes only RQ-001 but marks `supersedes: [DEC-004]` wholesale. · **status:** open
+- **perspective:** architect · **location:** `.gse/decisions.md` (DEC-011) · **finding:** DEC-004 accepted two gaps (RQ-001, RQ-002); DEC-011 closes only RQ-001 but marks `supersedes: [DEC-004]` wholesale. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-050 [LOW] — The Integration and Acceptance level definitions overlap
-- **perspective:** architect · **location:** `test-strategy.md:49-50` · **finding:** `Home.test.tsx` and `capacity.test.tsx` mount the real routes and assert user-visible outcomes (Acceptance's definition) yet are classified Integration; a reader cannot decide a level from the definitions alone. · **status:** open
+- **perspective:** architect · **location:** `test-strategy.md:49-50` · **finding:** `Home.test.tsx` and `capacity.test.tsx` mount the real routes and assert user-visible outcomes (Acceptance's definition) yet are classified Integration; a reader cannot decide a level from the definitions alone. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-051 [LOW] — The quality-matrix carry-forward note says "rows are unchanged" but the Maintainability row changed
-- **perspective:** requirements-analyst · **location:** `docs/sprints/sprint-02/reqs.md` · **finding:** The note overstates fidelity (Maintainability now reads "REQ-101, REQ-102 … now enforced"). · **status:** open
+- **perspective:** requirements-analyst · **location:** `docs/sprints/sprint-02/reqs.md` · **finding:** The note overstates fidelity (Maintainability now reads "REQ-101, REQ-102 … now enforced"). · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ### RVW-052 [LOW] — The capacity banner / save alert accessibility gaps remain and are implicitly claimed as covered
-- **perspective:** ux-advocate · **location:** `src/pages/Home.tsx:34` · `src/pages/AddExpense.tsx:33-37` · `src/ExpenseForm.tsx:47` · **finding:** No regression, but the initial-mount `role="status"` announcement, alert focus movement, and field↔message `aria-describedby` association are untested while `reqs.md` lists Usability/Accessibility as covered. · **status:** open
+- **perspective:** ux-advocate · **location:** `src/pages/Home.tsx:34` · `src/pages/AddExpense.tsx:33-37` · `src/ExpenseForm.tsx:47` · **finding:** No regression, but the initial-mount `role="status"` announcement, alert focus movement, and field↔message `aria-describedby` association are untested while `reqs.md` lists Usability/Accessibility as covered. · **status:** fixed · **fixed_by_commit:** round-2 fix series (d6576f2…cf5eb1d)
 
 ## Round-2 next step
 
-2 HIGH + 15 MEDIUM findings remain (3 MEDIUM already fixed by the strategy revision). TASK-011 stays in **`fixing`**.
+All 30 round-2 findings are resolved: 27 fixed in the round-2 fix pass, 3 (RVW-032/033/034) by the strategy revision, and RVW-037 in the review commit. TASK-011 → **`done`**.
 Recommended FIX order: **RVW-023, RVW-024** (HIGH — the evidence must be reproducible and REQ-101 AC2 met), then **RVW-025…RVW-039**, then the LOWs. Re-run the canonical test run and re-record TCP-001 (with command, timestamp, environment) after RVW-023.
 
