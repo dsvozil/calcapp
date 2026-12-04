@@ -7,7 +7,7 @@ version: 1
 id: PLN-002
 sprint: 2
 mode: full
-status: active
+status: completed
 goal: "Redo the test strategy — replace the sprint-1 retrofit with a real, approved strategy (TASK-011). Tests-only scope, chosen by the learner."
 
 tasks:
@@ -58,7 +58,10 @@ workflow:
     - activity: fix
       completed_at: "2026-12-04T13:25:00Z"
       notes: "Round 2: all 30 findings resolved (27 fixed in the pass, 3 by strategy rev 2, RVW-037 in the review commit). TCP-002: 104/104 green, 99.27% coverage; every src file listed. TASK-011 → done."
-  active: deliver
+    - activity: deliver
+      completed_at: "2026-12-04T13:30:00Z"
+      notes: "Merged --no-ff task→integration→main; tagged v0.1.1; worktree + branches cleaned (3 backup tags); release.md + plan-summary.md written."
+  active: null
   pending: []
   skipped:
     - activity: design
@@ -92,4 +95,4 @@ risks:
     mitigation: "Coach advise: schedule TASK-009 no later than sprint 3 (recorded in status.yaml workflow_observations)."
 
 created: "2026-12-04T09:40:00Z"
-updated: "2026-12-04T09:40:00Z"
+updated: "2026-12-04T13:30:00Z"
