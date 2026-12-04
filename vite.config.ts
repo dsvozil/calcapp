@@ -37,6 +37,9 @@ export default defineConfig({
     exclude: notYourCode,
     coverage: {
       exclude: notYourCode,
+      // REQ-101 AC2: include every source file (imported or not) so the table has no gap.
+      // `main.tsx` is the Vite bootstrap and legitimately shows 0% (RVW-024).
+      include: ['src/**/*.{ts,tsx}'],
       // REQ-101: enforce the ≥90% statements target in CI (was reported only — RQ-001 / DEC-004).
       thresholds: { statements: 90 },
       // Show every src/ file in the text table so REQ-101 AC2 ("no src/ file absent

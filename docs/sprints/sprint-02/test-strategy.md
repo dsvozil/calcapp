@@ -62,7 +62,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
 - **Domain:** web (React 19 SPA, Vitest + Testing Library + jsdom)
 - **Pyramid target:** Unit 60% / Integration 25% / Acceptance 10% / Policy 5%
 - **Pyramid measured (75 cases):** Unit 34 (45%) / Integration 30 (40%) / Acceptance 5 (7%) / Policy 4 (5%) / Meta 2 (3%). **Deviation accepted** — the skew is integration-heavy because the storage/capacity/dashboard behaviours are genuinely cross-module; it is recorded rather than asserted away.
-- **Coverage target:** statements for `src/` ≥ 90% (REQ-101) — **enforced in CI**. Scope caveat: the report collects only files imported by tests, so an unimported entry file (e.g. `src/main.tsx`) is absent from the table; either `coverage.include`/`all` is set or AC2's wording is amended (open item).
+- **Coverage target:** statements for `src/` ≥ 90% (REQ-101) — **enforced in CI**. Scope: `coverage.include` lists every `src/**/*.{ts,tsx}`, so the table has no gap (REQ-101 AC2); `main.tsx` is the Vite bootstrap and shows 0%.
 - **Framework:** Vitest 4 (+ `@vitest/coverage-v8`)
 - **Revisit when:** a new screen/UI feature is added; stored expenses approach the ≈4 KB cookie cap (which holds ≈20–27 rows with real `crypto.randomUUID` ids); a security-sensitive module appears; the project mode changes.
 - **CI:** `.github/workflows/ci.yml` runs `npm run lint`, `npm run test:coverage`, `npm run build` on push/PR; the ≥90% target is gated by `test.coverage.thresholds` in `vite.config.ts`.
@@ -265,7 +265,7 @@ default html/json artifacts; and the coverage scope omits unimported files.
 
 ## Open items (from the round-2 review)
 
-1. **Coverage scope (REQ-101 AC2):** set `coverage.include`/`all` so every `src/` file appears, or amend AC2; the campaign's "every src/ file" claim is currently false.
+1. ~~Coverage scope (REQ-101 AC2)~~ — **fixed (RVW-024):** `coverage.include` now lists every `src/**/*.{ts,tsx}`; the table has no gap (`main.tsx` 0%).
 2. **`monthTotal` bound test:** use a value that actually discriminates the fallback (`123456789012345.678`).
 3. **`meta.test.ts`:** tighten the regex; resolve paths from `import.meta.url`; or replace with a behavioural check.
 4. **1000-row render test:** reduce the count or raise its timeout (flake under coverage).
