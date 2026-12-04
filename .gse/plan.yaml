@@ -18,8 +18,8 @@ tasks:
 
 budget:
   total: 3                               # single task; well under the 10-pt cap
-  consumed: 0
-  remaining: 3
+  consumed: 3
+  remaining: 0
   cap: 10
 
 workflow:
@@ -38,10 +38,13 @@ workflow:
       completed_at: "2026-12-04T10:04:56Z"
       notes: "test-strategy.md rewritten (why + per-test level unit/integration/acceptance/policy + edge cases incl. boundary amounts and ~1000 items); approved. Surfaced 2 real defects: formatAmount(1e21) exponential, monthTotal float accumulation."
     - activity: reqs
-      completed_at: "2026-12-04T10:20:00Z"
+      completed_at: "2026-12-04T10:08:00Z"
       notes: "Carry-forward REQS (docs/sprints/sprint-02/reqs.md), run to satisfy the PRODUCE requirements guardrail: re-affirms REQ-001..007 + REQ-101, adds REQ-102 (test-strategy fidelity). Out of canonical order (after tests) — see coherence.scope_changes."
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-12-04T10:12:34Z"
+      notes: "TASK-011 produced on gse/sprint-02/test/test-strategy (worktree). 3 commits (8899da5). 69/69 tests green, coverage 98.33% (enforced). Fixed 2 defects (formatAmount ≥1e21, monthTotal cent-rounding); wired TST ids; worktree-aware coverage exclude. TCP-001 recorded."
+  active: review
+  pending: [deliver]
   skipped:
     - activity: design
       reason: "No structural change — the existing design (docs/sprints/sprint-01/design.md) still applies."
@@ -55,7 +58,7 @@ coherence:
       trigger: plan
       description: "Sprint 2 opened as a tests-only successor sprint (test-strategy redo). Workflow thinned: reqs/design/preview skipped — no new requirements, design or UI. Recorded as DEC-009."
       budget_impact: "+3 pts (TASK-011); 3/10 of the cap"
-    - timestamp: "2026-12-04T10:20:00Z"
+    - timestamp: "2026-12-04T10:08:00Z"
       trigger: guardrail
       description: "PRODUCE requirements guardrail fired (no sprint-2 reqs.md). Remediated by running a carry-forward REQS (docs/sprints/sprint-02/reqs.md) — re-affirms REQ-001..007 + REQ-101, adds REQ-102. reqs moved from skipped to completed (out of canonical order: after tests)."
       budget_impact: "0 pts (documentation)"

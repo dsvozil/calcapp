@@ -516,8 +516,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:reqs"             # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T10:20:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:produce"          # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T10:12:34Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -528,13 +528,17 @@ activity_history:                      # per-sprint activity log (reset at sprin
     sprint: 2
     notes: "test-strategy.md rewritten at the right altitude (why + per-test level + edge cases incl. boundary amounts & ~1000 items); approved. Surfaced 2 real defects (formatAmount 1e21, monthTotal float)."
   - activity: /gse:reqs
-    completed_at: "2026-12-04T10:20:00Z"
+    completed_at: "2026-12-04T10:08:00Z"
     sprint: 2
     notes: "Carry-forward REQS (sprint-02/reqs.md) to satisfy the PRODUCE requirements guardrail; re-affirms REQ-001..007 + REQ-101, adds REQ-102. Out of canonical order (after tests)."
+  - activity: /gse:produce
+    completed_at: "2026-12-04T10:12:34Z"
+    sprint: 2
+    notes: "TASK-011 on gse/sprint-02/test/test-strategy (worktree): wired TST ids, boundary/large-list assertions, coverage threshold, fixed formatAmount ≥1e21 + monthTotal rounding. 69/69 green, 98.33% coverage. TCP-001. 3 commits (8899da5)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {TASK-011: planned}  # sprint 2 promotion (2026-12-04)
+task_status_snapshot: {TASK-011: review}  # after /gse:produce (2026-12-04)
 
 # Review findings counter (used by hooks)
 review_findings_open: 13
