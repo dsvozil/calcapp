@@ -107,9 +107,9 @@ describe('monthTotal', () => {
     // is chosen because cent-rounding WOULD change it (unconditional → …345.69, raw → …345.67),
     // so the test genuinely discriminates the guard from the old unconditional rounding.
     const beyond: ExpenseDraft[] = [
-      { amount: 123456789012345.678, category: 'Food', date: '2026-11-01' },
+      { amount: Number('123456789012345.678'), category: 'Food', date: '2026-11-01' },
     ]
-    expect(monthTotal(beyond, '2026-11')).toBe(123456789012345.67)
+    expect(monthTotal(beyond, '2026-11')).toBe(Number('123456789012345.67'))
 
     const overflow: ExpenseDraft[] = [
       { amount: 1e308, category: 'Food', date: '2026-11-01' },

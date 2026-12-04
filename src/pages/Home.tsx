@@ -35,7 +35,13 @@ export default function Home() {
           You are running out of space — delete some old expenses or the next one may not save.
         </p>
       )}
-      <p>Total: {formatAmount(total)}</p>
+      {Number.isFinite(total) ? (
+        <p>Total: {formatAmount(total)}</p>
+      ) : (
+        <p>
+          Total unavailable — the amount is too large to display <span aria-hidden="true">(—)</span>
+        </p>
+      )}
       {expenses.length === 0 ? (
         <p>No expenses yet</p>
       ) : (

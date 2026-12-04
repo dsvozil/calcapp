@@ -106,4 +106,18 @@ describe('TST-004c/005/006 dashboard', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(200)
     expect(screen.getByText('Total: 200.00 €')).toBeInTheDocument()
   })
+
+  it('TST-004c shows a legible total when the sum overflows (RVW-030)', () => {
+    const huge: StoredExpense[] = [
+      { id: 'a', amount: 1e308, category: 'Food', date: '2026-11-01' },
+      { id: 'b', amount: 1e308, category: 'Food', date: '2026-11-02' },
+    ]
+    saveExpenses(huge)
+
+    renderDashboard()
+
+    // The bare '—' is replaced by a legible, announced message.
+    expect(screen.getByText(/Total unavailable/)).toBeInTheDocument()
+    expect(screen.queryByText(/Total: —/)).not.toBeInTheDocument()
+  })
 })
