@@ -43,7 +43,10 @@ workflow:
     - activity: produce
       completed_at: "2026-12-04T10:12:34Z"
       notes: "TASK-011 produced on gse/sprint-02/test/test-strategy (worktree). 3 commits (8899da5). 69/69 tests green, coverage 98.33% (enforced). Fixed 2 defects (formatAmount ≥1e21, monthTotal cent-rounding); wired TST ids; worktree-aware coverage exclude. TCP-001 recorded."
-  active: review
+    - activity: review
+      completed_at: "2026-12-04T10:35:00Z"
+      notes: "6 perspectives + devil-advocate (isolated). 22 findings — 2 HIGH, 9 MEDIUM, 11 LOW; 9 [AI-INTEGRITY]. RVW-001 (TSTs unreferenced), RVW-002 (formatAmount render-crash path). TASK-011 → fixing; FIX inserted."
+  active: fix
   pending: [deliver]
   skipped:
     - activity: design
@@ -62,6 +65,10 @@ coherence:
       trigger: guardrail
       description: "PRODUCE requirements guardrail fired (no sprint-2 reqs.md). Remediated by running a carry-forward REQS (docs/sprints/sprint-02/reqs.md) — re-affirms REQ-001..007 + REQ-101, adds REQ-102. reqs moved from skipped to completed (out of canonical order: after tests)."
       budget_impact: "0 pts (documentation)"
+    - timestamp: "2026-12-04T10:35:00Z"
+      trigger: review
+      description: "22 findings (2 HIGH, 9 MEDIUM, 11 LOW) → fix inserted before deliver (spec §14 / design §10.1)."
+      budget_impact: "pending (FIX scope)"
   alerts: []
 
 risks:

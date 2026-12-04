@@ -71,7 +71,7 @@ items:
       implements: [REQ-101]
       derives_from: [GAP-06]
     acceptance_criteria: "docs/sprints/sprint-02/test-strategy.md is status: approved; every declared TST is referenced by a test or code artefact; the coverage target is enforced in CI; each pyramid level is justified by risk."
-    status: review
+    status: fixing
     requires_review: true
     delivered_at: null
     completed_at: null
@@ -89,5 +89,12 @@ items:
       last_commit: null
       uncommitted_changes: 0
     github_issue: null
+    test_evidence:
+      status: pass
+      campaign_ref: docs/sprints/sprint-02/test-reports/campaign-001.md
+      timestamp: "2026-12-04T10:11:56Z"
+      pass_rate: 100
+      code_coverage: 98.33
+      summary: "69/69 tests pass; 98.33% statements (threshold 90 enforced)"
     created: "2026-12-04T09:25:42Z"
-    updated: "2026-12-04T09:40:00Z"
+    updated: "2026-12-04T10:12:34Z"
