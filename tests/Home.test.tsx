@@ -121,6 +121,26 @@ describe('TST-004c/005/006 dashboard', () => {
     expect(screen.queryByText(/Total: —/)).not.toBeInTheDocument()
   })
 
+  it('TST-006 keeps the row and warns when a delete cannot persist (RVW-040)', () => {
+    // A migrated list over the cookie cap: a delete cannot be written back.
+    const many = Array.from({ length: 250 }, (_, i) => ({
+      id: `id-${i}`,
+      amount: 1,
+      category: 'Food',
+      date: '2026-11-01',
+    }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(many))
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+
+    renderDashboard()
+
+    fireEvent.click(screen.getByRole('button', { name: /Delete.*Food/ }))
+
+    // The failure is surfaced and the list is unchanged (the delete did not persist).
+    expect(screen.getByRole('alert')).toHaveTextContent(/almost full/i)
+    expect(screen.getAllByRole('listitem')).toHaveLength(200)
+  })
+
   it('TST-006 gives each delete button a distinguishing accessible name (RVW-039)', () => {
     const stored: StoredExpense[] = [
       { id: 'a', amount: 42.5, category: 'Food', date: '2026-11-10' },

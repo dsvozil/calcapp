@@ -16,6 +16,7 @@ const RENDER_LIMIT = 200
 
 export default function Home() {
   const [expenses, setExpenses] = useState<Expense[]>(() => loadExpenses())
+  const [saveError, setSaveError] = useState<string | null>(null)
   const total = monthTotal(expenses, currentMonth())
   const newestFirst = [...expenses].sort((a, b) => b.date.localeCompare(a.date))
 
@@ -26,8 +27,14 @@ export default function Home() {
     if (!window.confirm('Delete this expense?')) return
 
     const remaining = expenses.filter((expense) => expense.id !== id)
-    // Deleting only frees space, so the save cannot be capacity-blocked here.
-    saveExpenses(remaining)
+    // Honour the write: a migrated list can already exceed the cookie cap, so the delete
+    // may not persist. Only update the UI when the save succeeded (RVW-040).
+    const result = saveExpenses(remaining)
+    if (!result.ok) {
+      setSaveError(result.message)
+      return
+    }
+    setSaveError(null)
     setExpenses(remaining)
   }
 
@@ -46,6 +53,7 @@ export default function Home() {
           Total unavailable — the amount is too large to display <span aria-hidden="true">(—)</span>
         </p>
       )}
+      {saveError && <p role="alert">{saveError}</p>}
       {expenses.length === 0 ? (
         <p>No expenses yet</p>
       ) : (
