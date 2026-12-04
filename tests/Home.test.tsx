@@ -105,6 +105,11 @@ describe('TST-004c/005/006 dashboard', () => {
 
     expect(screen.getAllByRole('listitem')).toHaveLength(200)
     expect(screen.getByText('Total: 200.00 €')).toBeInTheDocument()
+
+    // The cookie write is refused (200 rows exceed the cap) and the legacy key is retained,
+    // so the migration repeats on every load — the hazard the test exists to document (RVW-046).
+    expect(document.cookie).not.toContain(STORAGE_KEY)
+    expect(localStorage.getItem(STORAGE_KEY)).not.toBeNull()
   })
 
   it('TST-004c shows a legible total when the sum overflows (RVW-030)', () => {
