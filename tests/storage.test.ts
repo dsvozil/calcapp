@@ -146,10 +146,16 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
   })
 
+  // RVW-025 — the browser measures the whole Set-Cookie string; the guard must leave
+  // room for the attribute suffix so a payload at the cap is not silently dropped.
+  it('TST-007 reserves attribute headroom under the 4096-byte cookie limit', () => {
+    const attributeSuffix = '; Path=/; SameSite=Strict; Max-Age=7776000; Secure'.length
+    expect(MAX_COOKIE_BYTES + attributeSuffix).toBeLessThanOrEqual(4096)
+  })
+
   // The capacity guard is byte-driven: a payload at the byte cap is accepted, one
   // byte over is refused. (RVW-010 — replaces a duplicate of the 200-row test.)
-  it('TST-007 accepts a payload at the byte cap and refuses one just over it', () => {
-    const row = (i: number) => ({
+  it('TST-007 accepts a payload at the byte cap and refuses one just over it', () => {    const row = (i: number) => ({
       id: `id-${i}`,
       amount: 1,
       category: 'Food' as const,

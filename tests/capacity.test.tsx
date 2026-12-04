@@ -4,7 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import type { ExpenseDraft } from '../src/expense'
-import { isNearCapacity, saveExpenses } from '../src/storage'
+import { isNearCapacity, saveExpenses, MAX_COOKIE_BYTES } from '../src/storage'
 
 const ROW: ExpenseDraft = { amount: 1, category: 'Other', date: '2026-01-01' }
 
@@ -59,7 +59,8 @@ describe('capacity warning (REQ-007 AC4)', () => {
   })
 
   it('TST-007b stays on /add and shows an alert when the save would exceed capacity', () => {
-    saveExpenses(fillTo(4080))
+    // Fill to the guard's cap, so adding one more row trips it (RVW-025 — cap is no longer 4096).
+    saveExpenses(fillTo(MAX_COOKIE_BYTES))
 
     renderAt('/add')
     submitExpense()

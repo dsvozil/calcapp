@@ -150,7 +150,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
   - **capacity guard** — a payload over the cap is refused (`reason: 'capacity'`) and the previous value is **not overwritten**; **byte-exact boundary** (accept at cap, refuse one over)
   - **migration** — legacy `localStorage` data is migrated into the cookie once and the legacy key cleared
   - **large amounts** inflate the payload (byte-driven, not row-driven) — **declared; test pending**
-  - **guard scope caveat:** `encodedLength` measures only `name=value`, not the `; Path; SameSite; Max-Age` suffix (~42–50 B) — the guard can be ~50 B optimistic vs the browser's 4096 limit, and the migration clears the legacy key on that `ok` (open item — the residual DEC-008 data-loss path).
+  - **guard scope:** `encodedLength` measures the payload (`name=value`); the guard reserves 64 bytes of headroom for the `; Path; SameSite; Max-Age[; Secure]` suffix so the whole Set-Cookie stays under 4096 (RVW-025)
 - **Level:** integration
 
 ### TST-002 — `ExpenseForm` (component + validation) (validates REQ-002)
