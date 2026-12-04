@@ -1,13 +1,15 @@
-// TST-008 — the ≥90% coverage target is configured and enforced in CI (validates REQ-101 AC3).
-// The target is a config/CI property, so this meta-test asserts the wiring rather than a runtime path. RVW-001.
+// TST-008 — the ≥90% coverage target is configured and wired into CI (validates REQ-101 AC3).
+// WIRING SMOKE-TEST: this asserts config *text*, not enforcement behaviour — the behavioural
+// guarantee is the real coverage run (CI fails below the threshold). Tightened per RVW-031.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8')
 
-describe('TST-008 coverage enforcement', () => {
-  it('TST-008 vite.config.ts sets a >=90% statement threshold', () => {
-    expect(read('vite.config.ts')).toMatch(/statements:\s*90/)
+describe('TST-008 coverage wiring (smoke)', () => {
+  it('TST-008 vite.config.ts declares the statements threshold as 90', () => {
+    // Anchored inside the thresholds block so `900` / `9000` do not match.
+    expect(read('vite.config.ts')).toMatch(/thresholds:\s*\{[^}]*statements:\s*90\b/)
   })
 
   it('TST-008 CI runs the coverage script', () => {
