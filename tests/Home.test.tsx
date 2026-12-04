@@ -120,4 +120,20 @@ describe('TST-004c/005/006 dashboard', () => {
     expect(screen.getByText(/Total unavailable/)).toBeInTheDocument()
     expect(screen.queryByText(/Total: —/)).not.toBeInTheDocument()
   })
+
+  it('TST-004c caps the rendered list and notes the remainder (RVW-038)', () => {
+    const many = Array.from({ length: 250 }, (_, i) => ({
+      id: `id-${i}`,
+      amount: 1,
+      category: 'Food',
+      date: '2026-11-01',
+    }))
+    // Via the migration path (a 250-row cookie write is refused).
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(many))
+
+    renderDashboard()
+
+    expect(screen.getAllByRole('listitem')).toHaveLength(200)
+    expect(screen.getByText(/Showing the newest 200 of 250 expenses/)).toBeInTheDocument()
+  })
 })

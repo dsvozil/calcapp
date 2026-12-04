@@ -165,7 +165,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
 - **Edge cases:**
   - lists every expense **newest-first**; each row shows amount / category / date; total counts **only the current month**
   - **no expenses** → `'No expenses yet'` + `'Total: 0.00 €'`
-  - **large list (~200)** → reachable via the legacy-migration path (`Home` renders all rows); 200 is ~7× the cookie cap and stays inside the coverage timeout (RVW-023)
+  - **large list** → reachable via the legacy-migration path; `Home` renders the newest 200 rows and notes the remainder, so a huge migrated list cannot freeze the paint (RVW-023 / RVW-038)
   - **row/total consistency:** `monthTotal` sums the displayed (cent-rounded) row values, so the total equals the sum of the rows (RVW-029)
 - **Level:** integration
 

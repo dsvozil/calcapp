@@ -10,6 +10,10 @@ function currentMonth(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 }
 
+// Cap the rendered rows so a very large migrated list (localStorage ≈5 MB) cannot freeze
+// the first paint. The total still covers every row (RVW-038).
+const RENDER_LIMIT = 200
+
 export default function Home() {
   const [expenses, setExpenses] = useState<Expense[]>(() => loadExpenses())
   const total = monthTotal(expenses, currentMonth())
@@ -45,16 +49,23 @@ export default function Home() {
       {expenses.length === 0 ? (
         <p>No expenses yet</p>
       ) : (
-        <ul>
-          {newestFirst.map((expense) => (
-            <li key={expense.id}>
-              {formatAmount(expense.amount)} — {expense.category} — {expense.date}{' '}
-              <button type="button" onClick={() => handleDelete(expense.id)}>
-                Delete
-              </button>
-            </li>
-          ))}
-        </ul>
+        <>
+          {newestFirst.length > RENDER_LIMIT && (
+            <p>
+              Showing the newest {RENDER_LIMIT} of {newestFirst.length} expenses.
+            </p>
+          )}
+          <ul>
+            {newestFirst.slice(0, RENDER_LIMIT).map((expense) => (
+              <li key={expense.id}>
+                {formatAmount(expense.amount)} — {expense.category} — {expense.date}{' '}
+                <button type="button" onClick={() => handleDelete(expense.id)}>
+                  Delete
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </main>
   )
