@@ -89,10 +89,11 @@ describe('TST-004c/005/006 dashboard', () => {
     expect(loadExpenses()).toEqual(stored)
   })
 
-  // RVW-011 — a ~1000-row list IS renderable: the legacy localStorage migration path
-  // returns the full list even when the cookie write is refused (DEC-008 risk area).
+  // RVW-011 / RVW-023 — a large list IS renderable via the legacy localStorage migration
+  // path, which returns the full list even when the cookie write is refused (DEC-008 risk
+  // area). 200 rows is ~7× the ≈27-row cookie cap and stays well inside the coverage timeout.
   it('TST-004c renders a large list migrated from legacy localStorage', () => {
-    const legacy = Array.from({ length: 1000 }, (_, i) => ({
+    const legacy = Array.from({ length: 200 }, (_, i) => ({
       id: `id-${i}`,
       amount: 1,
       category: 'Food',
@@ -102,7 +103,7 @@ describe('TST-004c/005/006 dashboard', () => {
 
     renderDashboard()
 
-    expect(screen.getAllByRole('listitem')).toHaveLength(1000)
-    expect(screen.getByText('Total: 1000.00 €')).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(200)
+    expect(screen.getByText('Total: 200.00 €')).toBeInTheDocument()
   })
 })

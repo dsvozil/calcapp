@@ -165,7 +165,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
 - **Edge cases:**
   - lists every expense **newest-first**; each row shows amount / category / date; total counts **only the current month**
   - **no expenses** → `'No expenses yet'` + `'Total: 0.00 €'`
-  - **large list (~1000)** → reachable via the legacy-migration path (`Home` renders all rows); **must stay within the default 5 s timeout under coverage** — the row count or an explicit timeout is an open item (flake risk)
+  - **large list (~200)** → reachable via the legacy-migration path (`Home` renders all rows); 200 is ~7× the cookie cap and stays inside the coverage timeout (RVW-023)
   - **known UX gap:** the displayed total can disagree with the sum of the displayed rows for sub-cent values (`0.015` → row `0.01 €` / total `0.02 €`) — open item.
 - **Level:** integration
 
