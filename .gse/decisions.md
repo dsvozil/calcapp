@@ -135,6 +135,33 @@ Each DEC-NNN entry follows this canonical structure. The `sprint:` field is REQU
 - **Review trigger:** before TASK-008 is delivered to any non-dev dataset. The cheap mitigation (clear the legacy key only after a verified write) stays available and is strongly preferred.
 - **Traces:** derives_from: [REQ-007] | impacts: [TASK-008]
 
+### DEC-010 — `money.ts` display contract: non-throwing, bounded cent-rounding
+
+- **Sprint:** 2
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** Amend the `money.ts` contract (RVW-003/004): `formatAmount` **never throws** — a non-finite amount renders the neutral placeholder `'—'`, and values ≥ 1e21 are expanded to plain decimal chosen by magnitude; `monthTotal` cent-rounds only while the scaled value stays a safe integer (`|total| ≤ ~9e13`) and returns the raw finite sum beyond.
+- **Context:** TASK-011's PRODUCE fixed two defects but, doing so, made `formatAmount` throw and `monthTotal` round beyond its exact range — captured in no design artefact because DESIGN was skipped (DEC-009) and flagged by the review (RVW-003 contract drift, RVW-004 untraced change, RVW-005 precision).
+- **Options considered:** (1) return a `Result` object [rejected — changes the call signature used in render]; (2) keep throwing + document [rejected — crashes the render, RVW-002]; (3) non-throwing placeholder + bounded rounding [chosen].
+- **Excluded alternative:** *Introduce a decimal library for exact money arithmetic* — credible long-term; excluded as a new dependency (needs learner agreement; AGENTS.md pins the stack) for a two-decimal display need.
+- **Rationale:** Restores the domain layer's documented "no throwing — return a value/Result" convention and removes the reachable render crash without a new dependency.
+- **Consequences (P8):** *Now* — `formatAmount` degrades to `'—'` instead of crashing; `monthTotal` is exact to cents within ~9e13 and returns the raw sum beyond. *3 months* — a future non-display consumer of `monthTotal` must respect the ~9e13 bound. *1 year* — revisit if exact money arithmetic is needed. Reversibility: low cost.
+- **Traces:** derives_from: [RVW-002, RVW-003, RVW-004, RVW-005] | impacts: [TASK-011]
+
+### DEC-011 — Coverage target now enforced (supersedes DEC-004)
+
+- **Sprint:** 2
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** Add `test.coverage.thresholds.statements: 90` to `vite.config.ts`, closing the RQ-001 gap that DEC-004 had accepted as-is (RVW-013).
+- **Context:** DEC-004 accepted RQ-001 (CI reported but did not gate the 90% target) and *excluded* exactly this change to keep sprint 1's scope fixed. Sprint 2's governing NFR REQ-101 AC3 makes enforcement the goal.
+- **Options considered:** (1) close the gap now via the threshold [chosen]; (2) keep reporting only [rejected — leaves REQ-101's claim unenforced]; (3) Discuss.
+- **Rationale:** A green CI that does not fail below the target is a false signal; the config change is one line and the stack stays pinned.
+- **Consequences (P8):** *Now* — CI fails below 90% statements; the target is verifiable. *3 months* — an unrelated drop blocks CI until addressed (intended). *1 year* — guardrail normal. Reversibility: low cost.
+- **Traces:** derives_from: [RVW-013, DEC-004, REQ-101] | supersedes: [DEC-004]
+
 ### DEC-009 — Sprint 2: tests-only successor sprint; workflow thinned
 
 - **Sprint:** 2

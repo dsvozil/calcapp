@@ -515,9 +515,37 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-04T09:40:00Z"
     sprint: 2
     summarized: false
+  # --- activity_closure:/gse:review (2026-12-04T10:36:00Z) — axes 3/4/7, coach ses_dbf6167e9ffebcyVHyBHWCye4F ---
+  - axis: quality_trends
+    moment: "activity_closure:/gse:review"
+    observation: "Findings-per-point tripled across the boundary (2.21 → 7.3), and — unlike sprint 1 — both HIGH findings are self-inflicted by this task's own new work: the added formatAmount throw opened a reachable render-crash (RVW-002) and a headline completion claim was overstated (RVW-001). Suite green again (69/69) over paths review shows are broken."
+    evidence: "sprint-01 review.md 31 findings/14 pts = 2.21; sprint-02 review.md 22/3 = 7.3; devil's-advocate 9 [AI-INTEGRITY], claims #1/#6 OVERSTATED/FALSE; caveat: artefact/test work, ratio not strictly comparable"
+    severity: high
+    decision: advise
+    timestamp: "2026-12-04T10:36:00Z"
+    sprint: 2
+    summarized: false
+  - axis: process_deviation
+    moment: "activity_closure:/gse:review"
+    observation: "Sprint 2 declared reqs skipped (DEC-009), then PRODUCE's requirements Hard guardrail fired because no sprint-02 reqs.md existed — REQS was run out of canonical order (after TESTS) as a retroactive remediation. The guardrail worked, but the plan scoped a skip for an activity a later guardrail requires."
+    evidence: "plan.yaml coherence.scope_changes trigger 'guardrail'; activity_history order tests→reqs→produce→review; DEC-009"
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-04T10:36:00Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "activity_closure:/gse:review"
+    observation: "The sprint-promotion forecast ('sprint 2 skips the whole engineering loop') now has its first concrete cost: because DESIGN was skipped, money.ts's contract changes (throwing path, BigInt expansion, monthTotal rounding) landed with no design artefact and no acceptance criterion (RVW-004, with companion contract-drift RVW-003)."
+    evidence: "RVW-004 + RVW-003 (MEDIUM); plan.yaml workflow.skipped [design, preview]; sprint-promotion workflow_health advise (low) predicted the thinning"
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-04T10:36:00Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:review"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T10:35:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:fix"              # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T10:45:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -539,13 +567,17 @@ activity_history:                      # per-sprint activity log (reset at sprin
     completed_at: "2026-12-04T10:35:00Z"
     sprint: 2
     notes: "6 perspectives + devil-advocate (isolated). 22 findings (2 HIGH, 9 MED, 11 LOW); 9 [AI-INTEGRITY]. RVW-001 (TSTs unreferenced), RVW-002 (render-crash path). TASK-011 → fixing; FIX inserted."
+  - activity: /gse:fix
+    completed_at: "2026-12-04T10:45:00Z"
+    sprint: 2
+    notes: "All 22 findings cleared. money.ts non-throwing + bounded rounding (RVW-002/003/005/015); TST-007b/008/011 wired (RVW-001); location-derived worktree exclude (RVW-009); DEC-010/011. 75/75 green, 98.36% coverage. TASK-011 → done."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {TASK-011: fixing}  # after /gse:review (2026-12-04)
+task_status_snapshot: {TASK-011: done}  # after /gse:fix (2026-12-04)
 
 # Review findings counter (used by hooks)
-review_findings_open: 11
+review_findings_open: 0
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
 # Capped at last 20 entries; older entries are summarized per audit.md Step 6.

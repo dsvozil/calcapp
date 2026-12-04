@@ -46,8 +46,11 @@ workflow:
     - activity: review
       completed_at: "2026-12-04T10:35:00Z"
       notes: "6 perspectives + devil-advocate (isolated). 22 findings — 2 HIGH, 9 MEDIUM, 11 LOW; 9 [AI-INTEGRITY]. RVW-001 (TSTs unreferenced), RVW-002 (formatAmount render-crash path). TASK-011 → fixing; FIX inserted."
-  active: fix
-  pending: [deliver]
+    - activity: fix
+      completed_at: "2026-12-04T10:45:00Z"
+      notes: "All 22 findings cleared (2 HIGH + 9 MED + 11 LOW), 4 commits merged to the task branch. money.ts non-throwing + bounded rounding; TST wiring (TST-007b/008/011); location-derived worktree exclude; DEC-010/011. 75/75 green, 98.36% coverage."
+  active: deliver
+  pending: []
   skipped:
     - activity: design
       reason: "No structural change — the existing design (docs/sprints/sprint-01/design.md) still applies."
