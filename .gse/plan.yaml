@@ -83,7 +83,10 @@ workflow:
     - activity: fix
       completed_at: "2026-12-03T14:05:00Z"
       notes: "6 HIGH fixed (RVW-001..006): date/decode guards + Max-Age + capacity tests (da29eac); npm ci reconcile (operational); traceability matrix (fa7c4e8). 50/50 green. 25 MED/LOW deferred to a stabilization sprint."
-  active: deliver
+    - activity: deliver
+      completed_at: "2026-12-03T14:20:00Z"
+      notes: "Merged integration → main (--no-ff); tagged v0.1.0; 8 tasks delivered; worktrees+branches cleaned (5 backup tags). Cursor reconciled at /gse:go (2026-12-04)."
+  active: null
   pending: []
   skipped: []
 
@@ -113,4 +116,4 @@ risks:
     mitigation: "Re-run test:run + lint after the bump; revert if red."
 
 created: "2026-12-03T12:48:11Z"
-updated: "2026-12-03T14:20:00Z"
+updated: "2026-12-04T09:25:42Z"

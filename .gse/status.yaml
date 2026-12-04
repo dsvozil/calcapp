@@ -2,7 +2,7 @@
 # Auto-maintained by the GSE-One agent. Do not edit manually.
 # Schema aligned with current spec (see VERSION file at repository root)
 
-gse_version: "0.93.5"                  # filled by /gse:hug from VERSION registry at project init
+gse_version: "0.93.6"                  # filled by /gse:hug from VERSION registry at project init
 current_sprint: 1                      # promoted 0 → 1 by /gse:plan --strategic (2026-12-03)
 current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
 
@@ -414,6 +414,70 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-03T13:46:30Z"
     sprint: 1
     summarized: false
+  # --- /gse:go after recovery check (2026-12-04T09:25:42Z) — axes 2-8, coach session ses_dbfb4283cffei3qe9GJCV4TZg2 ---
+  - axis: workflow_health
+    moment: "/gse:go after recovery check"
+    observation: "Orchestrator cursor was internally inconsistent after sprint 1 closed — plan.yaml.status: completed but workflow.active still 'deliver' (absent from completed); status.yaml activity_history ended at /gse:deliver with no compound/integrate entries despite commits c735cf5/00ce83a; gse_version 0.93.5 vs installed 0.93.6. Reconciled inline at /gse:go 2026-12-04: deliver moved to completed, active set null, compound/integrate backfilled, gse_version refreshed."
+    evidence: "plan.yaml → workflow.active: deliver, completed ended at fix; status.yaml activity_history ended at /gse:deliver; git log c735cf5 (compound) + 00ce83a (integrate); .opencode/VERSION 0.93.6"
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-04T09:25:42Z"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    observation: "Two merges onto main executed outside the lifecycle Gate in sprint 1 — the protect-main hook guards git commit but not git merge. One was the premature feature merge after a dirty-tree git switch abort (compound theme T2, HIGH); the other the tooling upgrade merge 4073593 (benign, same path). Captured as pool TASK-010 but not yet scheduled; no DEC- records it."
+    evidence: "compound.md theme T2 (premature merge); merge 4073593 chore/gse-one-0936; backlog TASK-010 (1 pt, origin collect); decisions.md has no deviation DEC for the merge path"
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-04T09:25:42Z"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:go after recovery check"
+    observation: "Sprint 1 closed at 14/14 pts but that overstates throughput — TASK-001..005 were artefact tasks satisfied by the REQS/DESIGN activities, not code PRODUCE. Realistic code-bearing throughput ≈ 6 pts (TASK-006/007/008 + 6-HIGH FIX). Recommend scoping the successor as a bounded stabilization sprint (≤8 pts, spec §8) absorbing the 25 deferred MED/LOW findings + TASK-010."
+    evidence: "compound theme T1 (artefact tasks delivered by REQS/DESIGN, branches never created); plan.yaml budget.total 14; pool re-seeded at 6 pts (TASK-009 5 + TASK-010 1); spec §8 stabilization 8 pts"
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-04T09:25:42Z"
+    sprint: 1
+    summarized: false
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    observation: "No drift threshold reached (profile_drift_signals empty). One new signal to carry to /gse:compound Axe 3: the user's 'go back to sprint-1' + earlier 'do not defer, ask me again' lean toward a more supervised decision_involvement than declared collaborative. Single occurrence — below the 3-signal threshold."
+    evidence: "status.yaml → profile_drift_signals: {}; profile.yaml → decision_involvement: collaborative; learning_preambles responses [quick, quick, deep]"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-04T09:25:42Z"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    observation: "Baseline only — needs >=3 sprints. Carry forward the seeded data point (48/48 green yet 31 findings incl. 6 HIGH + 2 execution-confirmed bugs). Update: review_findings_open 19 → 13 after FIX; UXH-001 (HIGH silent data-loss) accepted via DEC-008. Not re-advised."
+    evidence: "review.md 31 findings; status.yaml → review_findings_open 13; DEC-008; docs/sprints/sprint-01/review.md"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-04T09:25:42Z"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:go after recovery check"
+    observation: "No intervention warranted — consecutive_acceptances 0, pushback_dismissed 0. User actively shaped 5/5 Gates against the agent recommendation and demanded tighter control during the merge mishap. High engagement, not rubber-stamped."
+    evidence: "status.yaml → consecutive_acceptances 0, pushback_dismissed 0; decisions.md DEC-002/003/004/005/008 user-modified"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-04T09:25:42Z"
+    sprint: 1
+    summarized: false
+  - axis: sustainability
+    moment: "/gse:go after recovery check"
+    observation: "Not repeating the /gse:pause HIGH advise (14 pts in one ~64-min session). Re-evaluate load shape after the successor sprint is planned; the sprint_velocity advice above already operationalises the remediation."
+    evidence: "status.yaml workflow_observations → /gse:pause sustainability advise (severity high); plan.yaml budget 14/14"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-04T09:25:42Z"
+    sprint: 1
+    summarized: false
 
 last_activity: "/gse:health"           # e.g., /gse:produce
 last_activity_timestamp: "2026-12-03T14:40:00Z"  # ISO 8601 timestamp
@@ -454,10 +518,18 @@ activity_history:                      # per-sprint activity log (reset at sprin
     completed_at: "2026-12-03T14:20:00Z"
     sprint: 1
     notes: "Merged integration → main (--no-ff); tagged v0.1.0; 8 tasks delivered; worktrees+branches cleaned (5 backup tags)."
+  - activity: /gse:compound
+    completed_at: "2026-12-03T13:50:09Z"
+    sprint: 1
+    notes: "3 axes capitalized; methodology feedback export; LRN-004/005/006; sprint archival. Backfilled at /gse:go 2026-12-04 (commit c735cf5) — was missing from the ledger."
+  - activity: /gse:integrate
+    completed_at: "2026-12-03T13:50:40Z"
+    sprint: 1
+    notes: "Routed learnings: TASK-009/010 seeded in pool; LEARN goals updated; no upstream tickets. Backfilled at /gse:go 2026-12-04 (commit 00ce83a) — was missing from the ledger."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {TASK-001: reviewed, TASK-002: reviewed, TASK-003: reviewed, TASK-004: reviewed, TASK-005: reviewed, TASK-006: fixing, TASK-007: fixing, TASK-008: fixing}  # comparison source for sessions_without_progress
+task_status_snapshot: {TASK-009: open, TASK-010: open}  # comparison source for sessions_without_progress — refreshed at /gse:go (sprint 1 closed, tasks archived; pool re-seeded by /gse:integrate)
 
 # Review findings counter (used by hooks)
 review_findings_open: 13
