@@ -86,11 +86,11 @@ My test strategy on paper (5 lines): levels, edge cases.
 
 | Measure | Command | My result |
 |---|---|---|
-| Lint problems | `npm run lint` | |
-| Coverage (statements) | `npm run test:coverage` | |
-| Source files missing from the coverage table | `npm run test:coverage` | |
-| Colour of the last CI run | GitHub, tab Actions | green / red |
-| `/gse-health` compared with my numbers | `/gse-health` | |
+| Lint problems | `npm run lint` | **0** — 0 errors, 0 warnings (`eslint .` exits clean) |
+| Coverage (statements) | `npm run test:coverage` | **99.27%** (137/138 statements) |
+| Source files missing from the coverage table | `npm run test:coverage` | **0** — all 8 `src/` files listed, incl. `main.tsx` (0%, the Vite bootstrap) |
+| Colour of the last CI run | GitHub, tab Actions | **green** (success) — run [47119218224](https://github.com/dsvozil/calcapp/actions/runs/47119218224) on `d13ffcc`, 2026-12-03. **Caveat:** it is 64 commits behind local `main` — the sprint-2 work is not pushed, so CI has **not** run on the 104-test suite |
+| `/gse-health` compared with my numbers | `/gse-health` | **8.9/10**. It agrees with the test/review/traceability numbers but **does not read lint (0), coverage (99.27%) or CI (green)** — none of those is a health dimension (see the model's 8 dimensions: requirements_coverage, test_pass_rate, design_debt, review_findings, complexity_budget, traceability, git_hygiene, ai_integrity) |
 
 ## Day 4 afternoon
 
