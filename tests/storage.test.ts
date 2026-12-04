@@ -67,6 +67,8 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
         { id: 'zero-amount', amount: 0, category: 'Food', date: '2026-11-10' },
         { id: 'unknown-category', amount: 1, category: 'Rent', date: '2026-11-01' },
         { id: 'blank-date', amount: 1, category: 'Food', date: ' ' },
+        { id: '', amount: 1, category: 'Food', date: '2026-11-01' },
+        { id: 42, amount: 1, category: 'Food', date: '2026-11-01' },
         null,
       ]),
     )
@@ -108,11 +110,25 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
 
   // Values with cookie-unsafe characters must survive the encode/decode round-trip.
   it('TST-007 round-trips values containing spaces, commas and quotes', () => {
-    const tricky: ExpenseDraft[] = [{ amount: 1, category: 'Other', date: '2026-01-01' }]
+    const tricky: ExpenseDraft[] = [
+      { amount: 1, category: 'Other', date: '2026-01-01, "quoted"; spaced' },
+    ]
     saveExpenses(tricky)
 
     expect(rawCookie(STORAGE_KEY)).not.toBeNull()
     expect(loadExpenses()).toEqual(tricky)
+  })
+
+  // RVW-045 — the guard is byte-driven; 1e9-scale amounts inflate the payload but a few still fit.
+  it('TST-007 stores a few 1e9-scale amounts and round-trips them', () => {
+    const big: ExpenseDraft[] = Array.from({ length: 3 }, () => ({
+      amount: 1_000_000_000,
+      category: 'Other',
+      date: '2026-01-01',
+    }))
+
+    expect(saveExpenses(big).ok).toBe(true)
+    expect(loadExpenses()).toEqual(big)
   })
 
   // REQ-007 scenario 4 — capacity guard (DEC-005 / RVW-001 / SEC-003).

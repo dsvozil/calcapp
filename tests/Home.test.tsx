@@ -141,6 +141,19 @@ describe('TST-004c/005/006 dashboard', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(200)
   })
 
+  it('TST-006 ignores a delete when the row has no id (RVW-045)', () => {
+    saveExpenses([{ amount: 1, category: 'Food', date: '2026-11-01' }])
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+
+    renderDashboard()
+
+    fireEvent.click(screen.getAllByRole('button', { name: /Delete/ })[0])
+
+    // No id → nothing safe to delete; the list is unchanged and confirm is never consulted.
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    expect(window.confirm).not.toHaveBeenCalled()
+  })
+
   it('TST-006 gives each delete button a distinguishing accessible name (RVW-039)', () => {
     const stored: StoredExpense[] = [
       { id: 'a', amount: 42.5, category: 'Food', date: '2026-11-10' },
