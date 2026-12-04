@@ -177,7 +177,7 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
       category: 'Food' as const,
       date: '2026-01-01',
     })
-    const bytes = (n: number) => `calcapp.expenses=${encodeURIComponent(JSON.stringify(Array.from({ length: n }, (_, i) => row(i))))}`.length
+    const bytes = (n: number) => `${STORAGE_KEY}=${encodeURIComponent(JSON.stringify(Array.from({ length: n }, (_, i) => row(i))))}`.length
 
     let n = 1
     while (bytes(n + 1) <= MAX_COOKIE_BYTES) n += 1
