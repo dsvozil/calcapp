@@ -63,9 +63,9 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       // REQ-101: enforce the ≥90% statements target in CI (was reported only — RQ-001 / DEC-004).
       thresholds: { statements: 90 },
-      // Show every src/ file in the text table so REQ-101 AC2 ("no src/ file absent
-      // from the table") is verifiable from the run output (RVW-018).
-      reporter: [['text', { skipFull: false }]],
+      // Show every src/ file in the text table (REQ-101 AC2) AND keep machine-readable
+      // reports for CI tooling (RVW-018 / RVW-043).
+      reporter: [['text', { skipFull: false }], 'json', 'html'],
     },
   },
 })
