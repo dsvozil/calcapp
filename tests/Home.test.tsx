@@ -24,7 +24,7 @@ describe('TST-004c/005/006 dashboard', () => {
     vi.useRealTimers()
   })
 
-  it('lists every expense newest first and totals the current month', () => {
+  it('TST-004c lists every expense newest first and totals the current month', () => {
     const stored: StoredExpense[] = [
       { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
       { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
@@ -45,14 +45,14 @@ describe('TST-004c/005/006 dashboard', () => {
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
   })
 
-  it('says there is nothing to show and totals 0.00 € when there are no expenses', () => {
+  it('TST-005 says there is nothing to show and totals 0.00 € when there are no expenses', () => {
     renderDashboard()
 
     expect(screen.getByText('No expenses yet')).toBeInTheDocument()
     expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
   })
 
-  it('deletes only the confirmed expense from the list, the total and storage', () => {
+  it('TST-006 deletes only the confirmed expense from the list, the total and storage', () => {
     const stored: StoredExpense[] = [
       { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
       { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
@@ -72,7 +72,7 @@ describe('TST-004c/005/006 dashboard', () => {
     expect(loadExpenses()).toEqual([stored[0]])
   })
 
-  it('keeps the list, the total and storage when the deletion is not confirmed', () => {
+  it('TST-006 keeps the list, the total and storage when the deletion is not confirmed', () => {
     const stored: StoredExpense[] = [
       { id: 'transport', amount: 7.5, category: 'Transport', date: '2026-10-05' },
       { id: 'food', amount: 42.5, category: 'Food', date: '2026-11-10' },
