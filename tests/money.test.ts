@@ -85,6 +85,20 @@ describe('monthTotal', () => {
     expect(monthTotal(tiny, '2026-11')).toBe(0.3)
   })
 
+  it('TST-004b total equals the sum of the displayed rows (RVW-029)', () => {
+    const subCent: ExpenseDraft[] = [
+      { amount: 0.015, category: 'Food', date: '2026-11-01' },
+      { amount: 0.004, category: 'Food', date: '2026-11-02' },
+      { amount: 0.004, category: 'Food', date: '2026-11-03' },
+    ]
+
+    // 0.015 displays as '0.01 €'; the two 0.004 rows display as '0.00 €'. The total must equal
+    // the sum of what is displayed (0.01), not the raw sum (0.023 → 0.02).
+    expect(formatAmount(0.015)).toBe('0.01 €')
+    expect(formatAmount(0.004)).toBe('0.00 €')
+    expect(monthTotal(subCent, '2026-11')).toBe(0.01)
+  })
+
   it('TST-004b keeps a large sum finite and exact-within-bound (RVW-005/026)', () => {
     const withinBound: ExpenseDraft[] = [{ amount: 12345.67, category: 'Food', date: '2026-11-01' }]
     expect(monthTotal(withinBound, '2026-11')).toBe(12345.67)

@@ -166,7 +166,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
   - lists every expense **newest-first**; each row shows amount / category / date; total counts **only the current month**
   - **no expenses** → `'No expenses yet'` + `'Total: 0.00 €'`
   - **large list (~200)** → reachable via the legacy-migration path (`Home` renders all rows); 200 is ~7× the cookie cap and stays inside the coverage timeout (RVW-023)
-  - **known UX gap:** the displayed total can disagree with the sum of the displayed rows for sub-cent values (`0.015` → row `0.01 €` / total `0.02 €`) — open item.
+  - **row/total consistency:** `monthTotal` sums the displayed (cent-rounded) row values, so the total equals the sum of the rows (RVW-029)
 - **Level:** integration
 
 ### TST-006 — delete with confirmation (`Home` + `window.confirm` + storage) (validates REQ-006)

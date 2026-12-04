@@ -22,15 +22,14 @@ export function formatAmount(amount: number): string {
 }
 
 export function monthTotal(expenses: readonly ExpenseDraft[], month: string): number {
+  // Sum the *displayed* (cent-rounded) row values so the total is provably the sum of the
+  // rows the user sees. Rounding each row with `toFixed(2)` matches how `formatAmount`
+  // renders it, so a row and the total can never disagree (RVW-029). The sum is then
+  // cent-rounded too — exactly within the safe-integer bound, raw beyond it (RVW-005).
   const total = expenses
     .filter((expense) => expense.date.slice(0, 7) === month)
-    .reduce((sum, expense) => sum + expense.amount, 0)
+    .reduce((sum, expense) => sum + Number(expense.amount.toFixed(2)), 0)
 
-  // Round to cents for display. `Math.round(total * 100)` is exact only while the
-  // result stays a safe integer (|total| <= MAX_SAFE_INTEGER / 100 ≈ 9.007e13). Beyond
-  // that, return the raw sum unchanged rather than a rounded-wrong value. The raw sum is
-  // ±Infinity when the *inputs* overflow — callers must format it via formatAmount, which
-  // degrades a non-finite value to the placeholder (RVW-002 / RVW-005 / RVW-027).
   const cents = Math.round(total * 100)
   return Number.isSafeInteger(cents) ? cents / 100 : total
 }
