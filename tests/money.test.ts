@@ -79,14 +79,17 @@ describe('monthTotal', () => {
     expect(monthTotal(tiny, '2026-11')).toBe(0.3)
   })
 
-  it('TST-004b keeps a large sum finite and exact-within-bound (RVW-005)', () => {
+  it('TST-004b keeps a large sum finite and exact-within-bound (RVW-005/026)', () => {
     const withinBound: ExpenseDraft[] = [{ amount: 12345.67, category: 'Food', date: '2026-11-01' }]
     expect(monthTotal(withinBound, '2026-11')).toBe(12345.67)
 
-    // Beyond ~9e13 the cent-rounding cannot stay exact — the raw finite sum is returned,
-    // never a rounded (wrong) value or a non-finite one.
-    const beyond: ExpenseDraft[] = [{ amount: 90071992547409.91, category: 'Food', date: '2026-11-01' }]
-    expect(monthTotal(beyond, '2026-11')).toBe(90071992547409.91)
+    // Beyond the bound (|total| > MAX_SAFE_INTEGER / 100) the raw sum is returned. This value
+    // is chosen because cent-rounding WOULD change it (unconditional → …345.69, raw → …345.67),
+    // so the test genuinely discriminates the guard from the old unconditional rounding.
+    const beyond: ExpenseDraft[] = [
+      { amount: 123456789012345.678, category: 'Food', date: '2026-11-01' },
+    ]
+    expect(monthTotal(beyond, '2026-11')).toBe(123456789012345.67)
 
     const overflow: ExpenseDraft[] = [
       { amount: 1e308, category: 'Food', date: '2026-11-01' },
