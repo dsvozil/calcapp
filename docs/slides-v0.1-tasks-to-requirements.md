@@ -151,6 +151,28 @@ From `docs/plan.md` (tag `v0.1`), tasks were the atomic split of the plan:
 
 ---
 
+## The running app — empty state (this session)
+
+![CalcApp dashboard, empty state](img/calcapp-dashboard.png)
+
+_Dashboard at http://localhost:5173/ — "No expenses yet", total `0.00 €`, nav links
+**Dashboard** / **Add Expense**._ *(US-5 / REQ-005; also REQ-001, REQ-004.)*
+
+---
+
+## The running app — expenses listed (this session)
+
+![CalcApp dashboard listing two expenses](img/calcapp-dashboard-expenses.png)
+
+_Two expenses just added through the **Add Expense** form and shown newest-first:
+`17.00 € — Food — 2026-11-27` and `12.15 € — Food — 2026-11-26`, each with a **Delete**
+button. Total `0.00 €` because both dates are in November and "this month" is December._
+
+*(US-4 / REQ-004; the row format is `amount — category — date`, US-4 AC4. Not deleted —
+the two rows stay in the store.)*
+
+---
+
 ## US-6 / REQ-006 — Delete an expense with confirmation
 
 > **As an app user**, I want to remove a single expense after confirming, **so that** I can
