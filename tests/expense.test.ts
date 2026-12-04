@@ -70,7 +70,11 @@ describe('validateExpense', () => {
     },
   )
 
-  it.each([Infinity, -Infinity, NaN])('TST-003 rejects the non-finite amount %j', (amount) => {
+  it.each([
+    ['Infinity', Infinity],
+    ['-Infinity', -Infinity],
+    ['NaN', NaN],
+  ])('TST-003 rejects the non-finite amount %s', (_label, amount) => {
     const result = validateExpense({ amount, category: 'Food', date: '2026-11-10' })
 
     expect(result.ok).toBe(false)

@@ -1,14 +1,18 @@
 import type { ExpenseDraft } from './expense'
 
-export function formatAmount(amount: number): string {
-  if (!Number.isFinite(amount)) {
-    throw new RangeError(`formatAmount expects a finite amount (received ${amount})`)
-  }
+// Domain modules do not throw (design.md ▸ Interface Contracts): a non-finite
+// amount degrades to a neutral placeholder instead of crashing the render
+// (RVW-002 / RVW-003).
+const UNFORMATTABLE = '—'
 
-  const fixed = amount.toFixed(2)
-  // `toFixed` switches to exponential notation for |amount| >= 1e21. Such values
-  // carry no fractional part, so format the integer digits exactly instead.
-  if (!/[eE]/.test(fixed)) return `${fixed} €`
+// `toFixed` switches to exponential notation for |amount| >= 1e21 (RVW-015):
+// the branch is chosen from the magnitude, not from the formatted string.
+const TO_FIXED_LIMIT = 1e21
+
+export function formatAmount(amount: number): string {
+  if (!Number.isFinite(amount)) return UNFORMATTABLE
+
+  if (Math.abs(amount) < TO_FIXED_LIMIT) return `${amount.toFixed(2)} €`
 
   const sign = amount < 0 ? '-' : ''
   return `${sign}${BigInt(Math.trunc(Math.abs(amount))).toString()}.00 €`
@@ -18,7 +22,11 @@ export function monthTotal(expenses: readonly ExpenseDraft[], month: string): nu
   const total = expenses
     .filter((expense) => expense.date.slice(0, 7) === month)
     .reduce((sum, expense) => sum + expense.amount, 0)
-  // Adding floats drifts (0.1 + 0.2 = 0.30000000000000004). Money is shown to
-  // two decimals, so round the total to cents.
-  return Math.round(total * 100) / 100
+
+  // Round to cents for display. `Math.round(total * 100)` is exact only while the
+  // result stays a safe integer (|total| <= ~9e13); above that — or on overflow to
+  // Infinity — keep the raw finite sum rather than introduce error or a
+  // non-finite value (RVW-002 / RVW-005).
+  const cents = Math.round(total * 100)
+  return Number.isSafeInteger(cents) ? cents / 100 : total
 }

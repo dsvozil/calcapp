@@ -1,7 +1,7 @@
 // TST-007 — cookie persistence and load-time validation (validates REQ-007).
 // TASK-008 migrates the store from localStorage to a browser cookie (DEC-005).
 import type { ExpenseDraft } from '../src/expense'
-import { loadExpenses, saveExpenses, STORAGE_KEY } from '../src/storage'
+import { loadExpenses, saveExpenses, STORAGE_KEY, MAX_COOKIE_BYTES } from '../src/storage'
 
 const expenses: ExpenseDraft[] = [
   { amount: 42.5, category: 'Food', date: '2026-11-10' },
@@ -146,21 +146,24 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
   })
 
-  // ~1000 items is far over the ≈4 KB cap (which holds only a few dozen rows).
-  it('TST-007 refuses a ~1000-item list and keeps the previous value', () => {
-    saveExpenses(expenses)
-
-    const huge = Array.from({ length: 1000 }, (_, i) => ({
+  // The capacity guard is byte-driven: a payload at the byte cap is accepted, one
+  // byte over is refused. (RVW-010 — replaces a duplicate of the 200-row test.)
+  it('TST-007 accepts a payload at the byte cap and refuses one just over it', () => {
+    const row = (i: number) => ({
       id: `id-${i}`,
       amount: 1,
       category: 'Food' as const,
       date: '2026-01-01',
-    }))
+    })
+    const bytes = (n: number) => `calcapp.expenses=${encodeURIComponent(JSON.stringify(Array.from({ length: n }, (_, i) => row(i))))}`.length
 
-    const result = saveExpenses(huge)
+    let n = 1
+    while (bytes(n + 1) <= MAX_COOKIE_BYTES) n += 1
 
-    expect(result.ok).toBe(false)
-    if (!result.ok) expect(result.reason).toBe('capacity')
-    expect(loadExpenses()).toEqual(expenses)
+    expect(saveExpenses(Array.from({ length: n }, (_, i) => row(i))).ok).toBe(true)
+
+    const refused = saveExpenses(Array.from({ length: n + 1 }, (_, i) => row(i)))
+    expect(refused.ok).toBe(false)
+    if (!refused.ok) expect(refused.reason).toBe('capacity')
   })
 })

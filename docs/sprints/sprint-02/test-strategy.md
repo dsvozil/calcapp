@@ -8,7 +8,7 @@ gse:
   updated: "2026-12-04"
   traces:
     derives_from: [TASK-011, PLN-002]
-    implements: [REQ-101]
+    implements: [REQ-101, REQ-102]
     decided_by: [DEC-009, DEC-004, DEC-007]
 ---
 
@@ -34,7 +34,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
 
 1. **Shape → most tests are unit.** Validation, money and storage are plain functions with no DOM dependency (enforced by DEC-007). Testing them directly is fast, deterministic and pins the exact rules — so **unit is the largest level**.
 2. **Risk → `storage.ts` gets the densest edge cases.** Cookie persistence (DEC-005) carries an accepted data-loss risk (UXH-001 / DEC-008) and produced the two execution-confirmed bugs (RVW-001/002). It is tested as an **integration** test because it combines storage + validation + the browser cookie API — corruption, malformed encoding, capacity and migration all matter.
-3. **Must-REQs → every REQ has an acceptance test.** All eight REQs are `must`; each has at least one **acceptance** test that drives the rendered app and checks the user-visible outcome, so "done" is defined from the user's point of view.
+3. **Must-REQs → every REQ has at least one test; the primary flows have an acceptance test.** All eight carried-forward REQs are `must`. REQ-001 and REQ-002 are covered at **acceptance** level (driven through the rendered app); the remaining REQs are covered at unit/integration level where that is the honest level for the behaviour (rules in isolation, parts together). "Done" is anchored to the user-visible outcome wherever the REQ describes one.
 
 **Alternative considered:** a full browser E2E layer (Playwright) with visual regression.
 *Now* — adds a browser dependency, CI minutes and flake surface disproportionate to a two-screen app.
@@ -56,7 +56,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
 - **Pyramid target:** Unit 60% / Integration 25% / Acceptance 10% / Policy 5%
 - **Coverage target:** statements for `src/` ≥ 90% (REQ-101) — **enforced in CI** (Change #2)
 - **Framework:** Vitest 4 (+ `@vitest/coverage-v8`)
-- **Revisit when:** a new screen/UI feature is added; stored expenses approach the ≈4 KB cookie cap; a security-sensitive module appears; the project mode changes.
+- **Revisit when:** a new screen/UI feature is added; stored expenses approach the ≈4 KB cookie cap (which holds ≈20–27 rows with real `crypto.randomUUID` ids); a security-sensitive module appears; the project mode changes.
 - **CI:** `.github/workflows/ci.yml` runs `npm run lint`, `npm run test:coverage`, `npm run build` on push/PR; the ≥90% target is now gated by `test.coverage.thresholds` in `vite.config.ts`.
 
 ## What changes vs sprint 1
@@ -106,9 +106,10 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
   - uses a **plain space** — must not contain a non-breaking space `\u00a0` or narrow nbsp `\u202f`
   - **very small** `0.01` → `'0.01 €'`
   - **rounding** `0.005` → `'0.01 €'` and `0.004` → `'0.00 €'` (documented `toFixed(2)` behaviour)
-  - **very large** `999_999_999.99` → `'999_999_999.99 €'`; `1e20` → `'100000000000000000000.00 €'`
-  - **beyond `toFixed` range** `1e21` → must **not** render the exponential `'1e+21 €'` (real defect — decide plain-decimal formatting or an explicit out-of-range guard)
-  - **non-finite** `Infinity` / `NaN` → must not render `'Infinity €'` / `'NaN €'` (guard or document)
+  - **very large** `999999999.99` → `'999999999.99 €'`; `1e20` → `'100000000000000000000.00 €'`
+  - **beyond `toFixed` range** `1e21` → plain decimal `'1000000000000000000000.00 €'`, never the exponential `'1e+21 €'`
+  - **negative large** `-1e21` → `'-1000000000000000000000.00 €'`; `-5` → `'-5.00 €'`; `-0` → `'0.00 €'`
+  - **non-finite** `Infinity` / `NaN` → the neutral placeholder `'—'` (never `'Infinity €'` / `'NaN €'`) — the domain layer does not throw
 - **Level:** unit
 
 ### TST-004b — `monthTotal` (validates REQ-004)
@@ -118,9 +119,8 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
   - mixed months → sums **only** the given month (42.5 + 12 = 54.5)
   - month with **no** matching expense → `0`
   - **empty** list → `0`
-  - **floating-point accumulation**: `0.1 + 0.2` → decide and document the rounding policy (the raw `0.30000000000000004` is a defect if compared exactly)
-  - **very large** rows (1e9-scale) → sum without precision loss up to `Number.MAX_SAFE_INTEGER`
-  - **~1000 items** → sums correctly with no precision loss (pure-function stress case)
+  - **floating-point accumulation**: `0.1 + 0.2` → `0.3` (rounded to cents)
+  - **large sum** → cent-rounding is exact only while `|total| ≤ ~9e13`; beyond that (and on overflow to `Infinity`) the raw finite sum is returned, never a rounded-wrong or a manufactured non-finite value (RVW-005)
 - **Level:** unit
 
 ### TST-011 — domain contracts (verifies DESIGN)
@@ -150,7 +150,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
   - **capacity guard** — a payload >≈4 KB is refused (`reason: 'capacity'`) and the previous value is **not overwritten** (no silent truncation)
   - **migration** — legacy `localStorage` data is migrated into the cookie **once** and the legacy key is cleared
   - **large amounts** inflate the payload: a few 1e9-scale amounts still fit, but the capacity guard is **byte-driven, not row-driven** (one huge value can trip it)
-  - **~1000 items** → far over the ≈4 KB cap (which holds ≈30–50 rows): `saveExpenses` refuses it (`reason: 'capacity'`) and leaves the previous value intact
+  - **byte-exact boundary** → a payload at the ≈4 KB cap is accepted; one byte over is refused (`reason: 'capacity'`) and the previous value is left intact
 - **Level:** integration
 
 ### TST-002 — `ExpenseForm` (component + validation) (validates REQ-002)
@@ -170,7 +170,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
   - lists every expense **newest-first**; each row shows amount / category / date
   - total counts **only the current month** (clock frozen with `vi.setSystemTime`)
   - **no expenses** → `'No expenses yet'` + `'Total: 0.00 €'`
-  - **~1000 items** → **not reachable through the UI**: the cookie caps storage at ≈30–50 rows, so a 1000-row list is exercised at the function level (`monthTotal`) and at the capacity boundary (`storage`), never by rendering
+  - **~1000 items** → **reachable through the UI via the legacy-migration path**: `loadExpenses` returns the migrated list even when the cookie write is refused, so `Home` renders all 1000 rows (DEC-008 risk area); the cookie caps *fresh* storage at ≈20–27 rows
 - **Level:** integration
 
 ### TST-006 — delete with confirmation (`Home` + `window.confirm` + storage) (validates REQ-006)
@@ -245,7 +245,7 @@ so a drop below the REQ-101 target **fails CI** instead of merely reporting.
 
 - **Strategy review (`[STRATEGY]`):** not triggered (budget 3 < 15; non-security domain).
 - **TST-spec review (`[TST-SPEC]`):** not triggered (11 TSTs < 20; no `quality_gap`).
-- **TST implementation check (deterministic):** declares 11, references **0** in `tests/` — Change #3 fixes exactly this.
+- **TST implementation check (deterministic):** after this task every declared TST resolves to a test in `tests/` — TST-007b in `capacity.test.tsx`, TST-008 in `meta.test.ts`, TST-011 in `contracts.test.ts`.
 
 ## Requirements Coverage Matrix
 
@@ -259,6 +259,7 @@ so a drop below the REQ-101 target **fails CI** instead of merely reporting.
 | REQ-006 | must | TST-006 | integration |
 | REQ-007 | must | TST-007, TST-007b, TST-011 | integration + unit |
 | REQ-101 | must | TST-008 | meta (CI) |
+| REQ-102 | must | TST-008 (+ deterministic TST-implementation check) | meta |
 
 ## Open items for PRODUCE (TASK-011)
 

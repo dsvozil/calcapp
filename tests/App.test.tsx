@@ -8,7 +8,7 @@ function renderAt(path: string) {
   return render(<RouterProvider router={router} />)
 }
 
-describe('App', () => {
+describe('TST-001 App navigation', () => {
   it('shows the CalcApp title on the home page', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()

@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import type { ExpenseDraft } from '../src/expense'
-import { loadExpenses, saveExpenses } from '../src/storage'
+import { loadExpenses, saveExpenses, STORAGE_KEY } from '../src/storage'
 
 // Stored expenses carry the id added by the add flow; the list needs it as a key.
 type StoredExpense = ExpenseDraft & { id: string }
@@ -13,7 +13,7 @@ function renderDashboard() {
   return render(<RouterProvider router={router} />)
 }
 
-describe('dashboard', () => {
+describe('TST-004c/005/006 dashboard', () => {
   beforeEach(() => {
     // Freeze the clock so "this month" is always November 2026.
     vi.useFakeTimers()
@@ -87,5 +87,22 @@ describe('dashboard', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
     expect(loadExpenses()).toEqual(stored)
+  })
+
+  // RVW-011 — a ~1000-row list IS renderable: the legacy localStorage migration path
+  // returns the full list even when the cookie write is refused (DEC-008 risk area).
+  it('TST-004c renders a large list migrated from legacy localStorage', () => {
+    const legacy = Array.from({ length: 1000 }, (_, i) => ({
+      id: `id-${i}`,
+      amount: 1,
+      category: 'Food',
+      date: '2026-11-01',
+    }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(legacy))
+
+    renderDashboard()
+
+    expect(screen.getAllByRole('listitem')).toHaveLength(1000)
+    expect(screen.getByText('Total: 1000.00 €')).toBeInTheDocument()
   })
 })

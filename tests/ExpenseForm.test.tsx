@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
 import ExpenseForm from '../src/ExpenseForm'
 
-describe('ExpenseForm', () => {
+describe('TST-002 ExpenseForm', () => {
   it('exposes a labelled amount, category and date field', () => {
     render(<ExpenseForm onAdd={vi.fn()} />)
 

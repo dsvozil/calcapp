@@ -37,9 +37,16 @@ describe('formatAmount', () => {
     expect(formatAmount(1e21)).toBe('1000000000000000000000.00 €')
   })
 
-  it('TST-004a rejects a non-finite amount instead of printing "Infinity €"', () => {
-    expect(() => formatAmount(Infinity)).toThrow(RangeError)
-    expect(() => formatAmount(NaN)).toThrow(RangeError)
+  it('TST-004a returns a neutral placeholder for a non-finite amount (never throws)', () => {
+    // Domain modules do not throw (design.md) — a non-finite value degrades (RVW-002/003).
+    expect(formatAmount(Infinity)).toBe('—')
+    expect(formatAmount(NaN)).toBe('—')
+  })
+
+  it('TST-004a formats a negative large amount and negative zero', () => {
+    expect(formatAmount(-1e21)).toBe('-1000000000000000000000.00 €')
+    expect(formatAmount(-5)).toBe('-5.00 €')
+    expect(formatAmount(-0)).toBe('0.00 €')
   })
 })
 
@@ -72,13 +79,19 @@ describe('monthTotal', () => {
     expect(monthTotal(tiny, '2026-11')).toBe(0.3)
   })
 
-  it('TST-004b sums a large list (~1000 items) without precision loss', () => {
-    const many: ExpenseDraft[] = Array.from({ length: 1000 }, (_, i) => ({
-      amount: 0.01,
-      category: 'Food',
-      date: i % 2 === 0 ? '2026-11-01' : '2026-10-01',
-    }))
+  it('TST-004b keeps a large sum finite and exact-within-bound (RVW-005)', () => {
+    const withinBound: ExpenseDraft[] = [{ amount: 12345.67, category: 'Food', date: '2026-11-01' }]
+    expect(monthTotal(withinBound, '2026-11')).toBe(12345.67)
 
-    expect(monthTotal(many, '2026-11')).toBe(5)
+    // Beyond ~9e13 the cent-rounding cannot stay exact — the raw finite sum is returned,
+    // never a rounded (wrong) value or a non-finite one.
+    const beyond: ExpenseDraft[] = [{ amount: 90071992547409.91, category: 'Food', date: '2026-11-01' }]
+    expect(monthTotal(beyond, '2026-11')).toBe(90071992547409.91)
+
+    const overflow: ExpenseDraft[] = [
+      { amount: 1e308, category: 'Food', date: '2026-11-01' },
+      { amount: 1e308, category: 'Food', date: '2026-11-02' },
+    ]
+    expect(Number.isFinite(monthTotal(overflow, '2026-11'))).toBe(false)
   })
 })

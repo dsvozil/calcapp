@@ -16,7 +16,7 @@ function renderAddPage() {
   )
 }
 
-describe('add expense flow', () => {
+describe('TST-002b add expense flow', () => {
   it('stores the submitted expense once and returns to the dashboard', () => {
     renderAddPage()
 

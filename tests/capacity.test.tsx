@@ -1,4 +1,4 @@
-// TST-007 — capacity warning UI (validates REQ-007 AC4).
+// TST-007b — capacity warning UI (validates REQ-007 AC4).
 // RVW-005: the near-capacity banner and the save-failure alert must render.
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
@@ -32,7 +32,7 @@ function submitExpense() {
 }
 
 describe('capacity warning (REQ-007 AC4)', () => {
-  it('TST-007 shows the advisory banner on /add when near capacity', () => {
+  it('TST-007b shows the advisory banner on /add when near capacity', () => {
     const seeded = fillTo(3800)
     expect(isNearCapacity(seeded)).toBe(true)
     saveExpenses(seeded)
@@ -42,7 +42,7 @@ describe('capacity warning (REQ-007 AC4)', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/running out of space/i)
   })
 
-  it('TST-007 shows the advisory banner on the dashboard when near capacity', () => {
+  it('TST-007b shows the advisory banner on the dashboard when near capacity', () => {
     saveExpenses(fillTo(3800))
 
     renderAt('/')
@@ -50,7 +50,7 @@ describe('capacity warning (REQ-007 AC4)', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/running out of space/i)
   })
 
-  it('TST-007 shows no banner for a small payload', () => {
+  it('TST-007b shows no banner for a small payload', () => {
     saveExpenses([ROW])
 
     renderAt('/add')
@@ -58,7 +58,7 @@ describe('capacity warning (REQ-007 AC4)', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
-  it('TST-007 stays on /add and shows an alert when the save would exceed capacity', () => {
+  it('TST-007b stays on /add and shows an alert when the save would exceed capacity', () => {
     saveExpenses(fillTo(4080))
 
     renderAt('/add')
