@@ -48,6 +48,12 @@ describe('formatAmount', () => {
     expect(formatAmount(-5)).toBe('-5.00 €')
     expect(formatAmount(-0)).toBe('0.00 €')
   })
+
+  it('TST-004a documents the ≥1e23 limit (shows the double exact value)', () => {
+    // Accepted limit (RVW-028): |n| ≥ 1e23 is no longer an exact decimal, so the exact
+    // double value is shown rather than the decimal that was entered.
+    expect(formatAmount(1e23)).toBe('99999999999999991611392.00 €')
+  })
 })
 
 describe('monthTotal', () => {

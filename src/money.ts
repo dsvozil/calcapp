@@ -14,6 +14,9 @@ export function formatAmount(amount: number): string {
 
   if (Math.abs(amount) < TO_FIXED_LIMIT) return `${amount.toFixed(2)} €`
 
+  // The integer digits are printed exactly. For |amount| >= 1e23 the double is no longer an
+  // exact decimal, so this shows the double's exact value (e.g. 1e23 → '99999999999999991611392.00 €'),
+  // not the decimal that was typed. Documented, accepted limit (RVW-028) — see test-strategy.md.
   const sign = amount < 0 ? '-' : ''
   return `${sign}${BigInt(Math.trunc(Math.abs(amount))).toString()}.00 €`
 }

@@ -108,7 +108,7 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
   - **very large** `999999999.99`, `1e20`, `1e21` → plain decimal, never exponential
   - **negative large** `-1e21`; `-5`; `-0` → `'0.00 €'`
   - **non-finite** `Infinity` / `NaN` → the placeholder `'—'` (never throws)
-  - **known limit:** for `|n| ≥ 1e23` the BigInt branch prints the double's exact value (e.g. `1e23` → `'99999999999999991611392.00 €'`), not the decimal the user typed — an open item (cap the accepted amount or format from the exact value).
+  - **known limit (accepted):** for `|n| ≥ 1e23` the BigInt branch prints the double's exact value (e.g. `1e23` → `'99999999999999991611392.00 €'`), not the decimal the user typed; recorded by an assertion (RVW-028).
 - **Level:** unit
 
 ### TST-004b — `monthTotal` (validates REQ-004)
