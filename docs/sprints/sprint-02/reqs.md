@@ -39,7 +39,17 @@ gse:
 | REQ-007 | Persistence and load-time validation | Must | TST-007, TST-007b, TST-011 |
 
 The full acceptance criteria for REQ-001..REQ-007 are unchanged from `sprint-01/reqs.md` and are
-the criteria the sprint-2 test strategy derives its tests from.
+the criteria the sprint-2 test strategy derives its tests from — **except REQ-004**, amended below.
+
+### REQ-004 amendment (sprint 2 — RVW-035)
+
+The display contract changed with **DEC-010**; REQ-004 now carries these acceptance criteria in
+addition to the sprint-1 ones:
+
+1. Given a **non-finite** amount, `formatAmount` renders the placeholder `'—'` (never throws).
+2. Given an amount **≥ 1e21**, `formatAmount` renders a plain decimal (never exponential).
+3. Given a sum **beyond `MAX_SAFE_INTEGER / 100`**, `monthTotal` returns the raw sum (which may be `±Infinity`).
+4. The **displayed total equals the sum of the displayed (cent-rounded) rows**.
 
 ### REQ-101 — Test coverage (Maintainability) — the sprint's governing NFR
 
