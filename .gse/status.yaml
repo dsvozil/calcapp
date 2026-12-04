@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.6"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 1                      # promoted 0 → 1 by /gse:plan --strategic (2026-12-03)
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
+current_sprint: 2                      # promoted 1 → 2 by /gse:plan --strategic (2026-12-04)
+current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -478,58 +478,63 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     timestamp: "2026-12-04T09:25:42Z"
     sprint: 1
     summarized: false
+  # --- sprint promotion /gse:plan --strategic (2026-12-04T09:40:00Z) — axes 3/4/5/8, coach ses_dbf8a03f3ffePVBSFderGs5R1w ---
+  - axis: quality_trends
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "First genuine cross-sprint trend point: review debt unchanged across the sprint-1→2 boundary (13 open, 25 MED/LOW deferred) and sprint 2 does not touch it (TASK-009 stays pooled); separately, sprint 2 re-produces an artefact sprint 1 already emitted (TASK-011 redoes the draft test-strategy.md). Debt carried across a boundary + artefact rework are trend points, not a baseline seed."
+    evidence: "status.yaml → review_findings_open 13; plan-summary → 25 MED/LOW deferred; backlog TASK-009 open/sprint null; TASK-011 derives_from GAP-06 redoing sprint-01/test-strategy.md (status: draft)"
+    severity: medium
+    decision: advise
+    timestamp: "2026-12-04T09:40:00Z"
+    sprint: 2
+    summarized: false
+  - axis: workflow_health
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "Sprint 2 is the first sprint whose workflow skips the whole engineering loop — one artefact task (TASK-011) means no reqs/design/preview and no code produce→review→fix. Deliberate thinning, not a broken sequence, but the loop that produced sprint 1's 6 HIGH findings is idle. TASK-010 (1 pt, code+test) would fit in the 3/10-pt headroom if keeping the loop warm is wanted."
+    evidence: "sprint-1 workflow.completed 9 activities / skipped []; sprint-2 scope = TASK-011 (test) only; backlog TASK-010 (config, 1 pt) unused"
+    severity: low
+    decision: advise
+    timestamp: "2026-12-04T09:40:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sprint_velocity
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "No new pace signal — sprint 2's 3-pt single-task scope is a conservative correction after sprint 1's overshoot; the throughput-accounting caveat is already recorded in the /gse:go after-recovery sprint_velocity advise. Not re-advised."
+    evidence: "PLN-002 budget 3/10; /gse:go after-recovery sprint_velocity advise already in ledger"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-04T09:40:00Z"
+    sprint: 2
+    summarized: false
+  - axis: sustainability
+    moment: "sprint promotion (/gse:plan --strategic)"
+    observation: "Not repeating the /gse:pause HIGH load-shape advise; sprint 2's small scope is the corrective response to it. Re-evaluate after sprint 2's session shape is observed."
+    evidence: "status.yaml workflow_observations → /gse:pause sustainability advise (high); PLN-002 budget 3 pts"
+    severity: low
+    decision: skip
+    timestamp: "2026-12-04T09:40:00Z"
+    sprint: 2
+    summarized: false
 
-last_activity: "/gse:health"           # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T14:40:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:reqs"             # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T10:20:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
 activity_history:                      # per-sprint activity log (reset at sprint promotion)
-  - activity: /gse:reqs
-    completed_at: "2026-12-03T12:58:00Z"
-    sprint: 1
-    notes: "8 REQs approved (7 FR + REQ-101 NFR); requirements-analyst audit → DEC-004; LRN-003 (deep)."
-  - activity: /gse:design
-    completed_at: "2026-12-03T13:10:00Z"
-    sprint: 1
-    notes: "design.md approved; DEC-005/006/007; architect RVW-001..008 + security SEC-001..006 applied; TASK-008 added (cookies)."
-  - activity: /gse:preview
-    completed_at: "2026-12-03T13:18:00Z"
-    sprint: 1
-    notes: "preview.md approved (static); ux-advocate → DEC-008; 5 MED watch list; 4 LOW UX notes."
   - activity: /gse:tests
-    completed_at: "2026-12-03T13:24:00Z"
-    sprint: 1
-    notes: "test-strategy.md approved; 11 TSTs; coverage ≥90%; TST impl gap → TASK-006."
-  - activity: /gse:produce
-    completed_at: "2026-12-03T13:30:00Z"
-    sprint: 1
-    notes: "8 tasks: TASK-001..005 artefacts (from REQS/DESIGN); TASK-006 policy tests; TASK-007 vitest→0 advisories; TASK-008 cookie storage (RED+GREEN). 3 branches."
-  - activity: /gse:review
-    completed_at: "2026-12-03T13:45:00Z"
-    sprint: 1
-    notes: "6 perspectives + devil-advocate; 31 findings (6 HIGH, 13 MED, 12 LOW); RVW-001/002 execution-confirmed bugs."
-  - activity: /gse:fix
-    completed_at: "2026-12-03T14:05:00Z"
-    sprint: 1
-    notes: "6 HIGH fixed (RVW-001..006); 50/50 green; 25 MED/LOW deferred to a stabilization sprint."
-  - activity: /gse:deliver
-    completed_at: "2026-12-03T14:20:00Z"
-    sprint: 1
-    notes: "Merged integration → main (--no-ff); tagged v0.1.0; 8 tasks delivered; worktrees+branches cleaned (5 backup tags)."
-  - activity: /gse:compound
-    completed_at: "2026-12-03T13:50:09Z"
-    sprint: 1
-    notes: "3 axes capitalized; methodology feedback export; LRN-004/005/006; sprint archival. Backfilled at /gse:go 2026-12-04 (commit c735cf5) — was missing from the ledger."
-  - activity: /gse:integrate
-    completed_at: "2026-12-03T13:50:40Z"
-    sprint: 1
-    notes: "Routed learnings: TASK-009/010 seeded in pool; LEARN goals updated; no upstream tickets. Backfilled at /gse:go 2026-12-04 (commit 00ce83a) — was missing from the ledger."
+    completed_at: "2026-12-04T10:04:56Z"
+    sprint: 2
+    notes: "test-strategy.md rewritten at the right altitude (why + per-test level + edge cases incl. boundary amounts & ~1000 items); approved. Surfaced 2 real defects (formatAmount 1e21, monthTotal float)."
+  - activity: /gse:reqs
+    completed_at: "2026-12-04T10:20:00Z"
+    sprint: 2
+    notes: "Carry-forward REQS (sprint-02/reqs.md) to satisfy the PRODUCE requirements guardrail; re-affirms REQ-001..007 + REQ-101, adds REQ-102. Out of canonical order (after tests)."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {TASK-009: open, TASK-010: open}  # comparison source for sessions_without_progress — refreshed at /gse:go (sprint 1 closed, tasks archived; pool re-seeded by /gse:integrate)
+task_status_snapshot: {TASK-011: planned}  # sprint 2 promotion (2026-12-04)
 
 # Review findings counter (used by hooks)
 review_findings_open: 13

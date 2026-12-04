@@ -4,116 +4,70 @@
 # This is the AUTHORITATIVE schema — plan.md and spec reference this template.
 
 version: 1
-id: PLN-001
-sprint: 1
+id: PLN-002
+sprint: 2
 mode: full
-status: completed
-goal: "Retrofit GSE artefacts (REQ/DES/TST) onto the delivered v0.1, establishing end-to-end traceability; plus migrate persistence to a browser cookie (DEC-005)."
+status: active
+goal: "Redo the test strategy — replace the sprint-1 retrofit with a real, approved strategy (TASK-011). Tests-only scope, chosen by the learner."
 
 tasks:
-  - id: TASK-001
+  - id: TASK-011
     order: 1
-    complexity: 1
-    branch: gse/sprint-01/docs/req-expense
-  - id: TASK-002
-    order: 2
-    complexity: 1
-    branch: gse/sprint-01/docs/req-money
-  - id: TASK-003
-    order: 3
-    complexity: 1
-    branch: gse/sprint-01/docs/req-storage
-  - id: TASK-004
-    order: 4
     complexity: 3
-    branch: gse/sprint-01/docs/req-ui
-  - id: TASK-005
-    order: 5
-    complexity: 3
-    branch: gse/sprint-01/docs/design-v01
-  - id: TASK-006
-    order: 6
-    complexity: 1
-    branch: gse/sprint-01/test/test-strategy
-  - id: TASK-007
-    order: 7
-    complexity: 1
-    branch: gse/sprint-01/chore/vitest-bump
-  - id: TASK-008
-    order: 8
-    complexity: 3
-    branch: gse/sprint-01/feat/cookie-storage
+    branch: gse/sprint-02/test/test-strategy
 
 budget:
-  total: 14                             # 11 + TASK-008 (DEC-005 scope change) — over the 10-pt cap
-  consumed: 14                           # all 8 tasks produced (status: review)
-  remaining: 0
-  cap: 10                               # config.yaml complexity.budget_per_sprint
+  total: 3                               # single task; well under the 10-pt cap
+  consumed: 0
+  remaining: 3
+  cap: 10
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
     - activity: collect
-      completed_at: "2026-12-03T12:42:00Z"
-      notes: "Internal inventory: 48 files; v0.1 delivered (T1–T8), no GSE artefacts."
+      completed_at: "2026-12-04T09:25:42Z"
+      notes: "Internal inventory: 9 src + 11 tests (47 cases); sprint-01 delivered/frozen; 0 vulnerabilities."
     - activity: assess
-      completed_at: "2026-12-03T12:44:00Z"
-      notes: "8/8 v0.1 goals functionally covered; 0/8 GSE-traceable; 5 gaps (GAP-01..05)."
+      completed_at: "2026-12-04T09:25:42Z"
+      notes: "6 goals: 4 covered, 1 partial (G5 traceability), 1 at risk (G6 verification). GAP-06 → TASK-011."
     - activity: plan
-      completed_at: "2026-12-03T12:48:11Z"
-      notes: "Sprint 1 created (PLN-001): 7 tasks, 11/10 pts (over-budget accepted)."
-    - activity: reqs
-      completed_at: "2026-12-03T12:58:00Z"
-      notes: "8 REQs (7 FR + 1 NFR REQ-101) approved; analyst audit → DEC-004 (RQ-001/002 accepted), RQ-003/004/005 fixed."
-    - activity: design
-      completed_at: "2026-12-03T13:10:00Z"
-      notes: "design.md approved; DEC-005 (cookies) + DEC-006 + DEC-007; architect (RVW-001..008) + security (SEC-001..006) findings applied; TASK-008 added."
-    - activity: preview
-      completed_at: "2026-12-03T13:18:00Z"
-      notes: "preview.md approved (static variant); ux-advocate pass → DEC-008 (UXH-001 accepted), 5 MED watch list, 4 LOW notes."
+      completed_at: "2026-12-04T09:40:00Z"
+      notes: "PLN-002 created: tests-only, TASK-011 (3/10 pts). reqs/design/preview skipped (no new requirements, design or UI)."
     - activity: tests
-      completed_at: "2026-12-03T13:24:00Z"
-      notes: "test-strategy.md approved: web pyramid, 11 TSTs (8 validation, 1 verification, 2 policy), coverage ≥90% (REQ-101). TST impl check: 11 declared / 0 referenced (retrofit — TASK-006 annotates)."
-    - activity: produce
-      completed_at: "2026-12-03T13:30:00Z"
-      notes: "8 tasks produced: TASK-001..005 artefacts existed from REQS/DESIGN; TASK-006 policy tests (5f06c62); TASK-007 vitest bump → 0 advisories (72b46f5); TASK-008 cookie storage, RED+GREEN (73709cb, 580f14a). 44/44 tests green on the feature branches."
-    - activity: review
-      completed_at: "2026-12-03T13:45:00Z"
-      notes: "6 perspectives + devil-advocate (isolated). 31 findings — 6 HIGH, 13 MEDIUM, 12 LOW. RVW-001/002 execution-confirmed bugs. FIX inserted."
-    - activity: fix
-      completed_at: "2026-12-03T14:05:00Z"
-      notes: "6 HIGH fixed (RVW-001..006): date/decode guards + Max-Age + capacity tests (da29eac); npm ci reconcile (operational); traceability matrix (fa7c4e8). 50/50 green. 25 MED/LOW deferred to a stabilization sprint."
-    - activity: deliver
-      completed_at: "2026-12-03T14:20:00Z"
-      notes: "Merged integration → main (--no-ff); tagged v0.1.0; 8 tasks delivered; worktrees+branches cleaned (5 backup tags). Cursor reconciled at /gse:go (2026-12-04)."
-  active: null
-  pending: []
-  skipped: []
+      completed_at: "2026-12-04T10:04:56Z"
+      notes: "test-strategy.md rewritten (why + per-test level unit/integration/acceptance/policy + edge cases incl. boundary amounts and ~1000 items); approved. Surfaced 2 real defects: formatAmount(1e21) exponential, monthTotal float accumulation."
+    - activity: reqs
+      completed_at: "2026-12-04T10:20:00Z"
+      notes: "Carry-forward REQS (docs/sprints/sprint-02/reqs.md), run to satisfy the PRODUCE requirements guardrail: re-affirms REQ-001..007 + REQ-101, adds REQ-102 (test-strategy fidelity). Out of canonical order (after tests) — see coherence.scope_changes."
+  active: produce
+  pending: [review, deliver]
+  skipped:
+    - activity: design
+      reason: "No structural change — the existing design (docs/sprints/sprint-01/design.md) still applies."
+    - activity: preview
+      reason: "No UI change this sprint."
 
 coherence:
-  last_evaluated: "2026-12-03T14:05:00Z"
+  last_evaluated: "2026-12-04T09:40:00Z"
   scope_changes:
-    - timestamp: "2026-12-03T12:48:11Z"
+    - timestamp: "2026-12-04T09:40:00Z"
       trigger: plan
-      description: "REQ/DES/TST split into per-module tasks (4 REQ tasks) at the learner's request; over-budget accepted at 11/10."
-      budget_impact: "+1 pt vs the 10-pt cap"
-    - timestamp: "2026-12-03T13:02:00Z"
-      trigger: design
-      description: "DEC-005 — persistence changed from localStorage to a browser cookie; adds TASK-008 [code] (storage.ts + tests rewrite). Sprint goal now includes a behavioural change, not only artefact retrofit."
-      budget_impact: "+3 pts (11 → 14)"
-    - timestamp: "2026-12-03T13:45:00Z"
-      trigger: review
-      description: "31 findings (6 HIGH, 13 MEDIUM, 12 LOW) → fix inserted before deliver (spec §14 / design §10.1)."
-      budget_impact: "pending (FIX scope)"
-  alerts: [budget_pressure, significant_scope_drift]
+      description: "Sprint 2 opened as a tests-only successor sprint (test-strategy redo). Workflow thinned: reqs/design/preview skipped — no new requirements, design or UI. Recorded as DEC-009."
+      budget_impact: "+3 pts (TASK-011); 3/10 of the cap"
+    - timestamp: "2026-12-04T10:20:00Z"
+      trigger: guardrail
+      description: "PRODUCE requirements guardrail fired (no sprint-2 reqs.md). Remediated by running a carry-forward REQS (docs/sprints/sprint-02/reqs.md) — re-affirms REQ-001..007 + REQ-101, adds REQ-102. reqs moved from skipped to completed (out of canonical order: after tests)."
+      budget_impact: "0 pts (documentation)"
+  alerts: []
 
 risks:
-  - description: "All seven tasks modify GSE/artefact files but several share the same sprint artefact directory (docs/sprints/sprint-01/); sequential integration avoids conflicts."
+  - description: "The test-strategy redo may surface test changes that belong in code (new tests), pulling scope beyond a single artefact task."
     likelihood: medium
-    mitigation: "Deliver each task on its own branch; integrate sequentially at REVIEW/DELIVER."
-  - description: "TASK-007 changes the pinned test stack (vitest chain)."
-    likelihood: low
-    mitigation: "Re-run test:run + lint after the bump; revert if red."
+    mitigation: "Scope the strategy task to the strategy document; any resulting test code becomes separate TASKs at the next PLAN."
+  - description: "Sprint 2 does not touch the 25 deferred MED/LOW findings; review debt is carried across the boundary."
+    likelihood: medium
+    mitigation: "Coach advise: schedule TASK-009 no later than sprint 3 (recorded in status.yaml workflow_observations)."
 
-created: "2026-12-03T12:48:11Z"
-updated: "2026-12-04T09:25:42Z"
+created: "2026-12-04T09:40:00Z"
+updated: "2026-12-04T09:40:00Z"

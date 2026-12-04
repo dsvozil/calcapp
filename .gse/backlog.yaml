@@ -59,3 +59,31 @@ items:
     github_issue: null
     created: "2026-12-03T14:30:00Z"
     updated: "2026-12-03T14:30:00Z"
+
+  - id: TASK-011
+    title: "Redo the test strategy — replace the sprint-1 retrofit with a real, approved strategy"
+    description: "Sprint 1's docs/sprints/sprint-01/test-strategy.md was a retrofit mapping of the 41 v0.1 tests, left in status: draft. Redo it in sprint 2: justify the test pyramid by risk, state the TDD/ATDD policy, enforce the coverage target in CI, wire the TST IDs into the tests/code, and record the visual-testing decision. Produces docs/sprints/sprint-02/test-strategy.md."
+    artefact_type: test
+    sprint: 2
+    priority: should
+    complexity: 3
+    traces:
+      implements: [REQ-101]
+      derives_from: [GAP-06]
+    acceptance_criteria: "docs/sprints/sprint-02/test-strategy.md is status: approved; every declared TST is referenced by a test or code artefact; the coverage target is enforced in CI; each pyramid level is justified by risk."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: assess
+    origin_ref: "Gap analysis 2026-12-04 (GAP-06)"
+    git:
+      branch: "gse/sprint-02/test/test-strategy"
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    created: "2026-12-04T09:25:42Z"
+    updated: "2026-12-04T09:40:00Z"

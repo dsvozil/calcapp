@@ -134,3 +134,17 @@ Each DEC-NNN entry follows this canonical structure. The `sprint:` field is REQU
 - **Consequences (P8):** *Now* — a user whose legacy data exceeds 4 KB may lose it on first load after TASK-008, silently. *3 months* — likely unnoticed in single-user dev use; catastrophic for any real dataset. *1 year* — must be resolved before non-dev usage. **Reversibility: high cost** once data is lost (unrecoverable).
 - **Review trigger:** before TASK-008 is delivered to any non-dev dataset. The cheap mitigation (clear the legacy key only after a verified write) stays available and is strongly preferred.
 - **Traces:** derives_from: [REQ-007] | impacts: [TASK-008]
+
+### DEC-009 — Sprint 2: tests-only successor sprint; workflow thinned
+
+- **Sprint:** 2
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Decision:** Open sprint 2 as a successor sprint with a single task — TASK-011, "Redo the test strategy" (3 pts). Skip `reqs`, `design` and `preview` in the sprint workflow: there are no new requirements, no structural design change and no UI change. Carry the v0.1 REQS (sprint-01/reqs.md) forward as the source the new strategy derives from.
+- **Context:** Sprint 1 closed and is frozen; its test-strategy.md is `status: draft` and was a retrofit mapping, not a designed strategy. The learner asked to redo the test-strategy phase. Sprint Freeze (P12) forbids editing the closed sprint, so the redo happens in a successor sprint.
+- **Options considered:** (1) Successor sprint with the test-strategy redo only [chosen]; (2) successor sprint including the stabilization backlog (TASK-009 + TASK-010); (3) a quick-path single fix; (4) Discuss.
+- **Excluded alternative:** *Fold TASK-009 (stabilization, 5 pts) and TASK-010 (guardrail, 1 pt) into sprint 2* — the coach's recommended ≤8-pt stabilization shape; excluded because the learner explicitly chose a tests-only sprint, keeping the redo focused.
+- **Rationale:** The strategy is the weakest link in the sprint-1 artefact chain (never approved; TST IDs unwired; coverage unenforced). A small, single-task sprint keeps the correction focused and the budget conservative after sprint 1's overshoot.
+- **Consequences (P8):** *Now* — sprint 2 produces one artefact; the engineering loop (produce→review→fix) is idle and the 25 deferred findings stay pooled. *3 months* — if TASK-009 is not scheduled by sprint 3, the green suite (98.7%) keeps masking the deferred findings. *1 year* — negligible if the strategy is applied and the findings are cleared. Reversible via tactical replan.
+- **Traces:** derives_from: [GAP-06, TASK-011] | impacts: [PLN-002]
