@@ -1,8 +1,9 @@
+// TST-002 — expense form (validates REQ-002).
 import { fireEvent, render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
 import ExpenseForm from '../src/ExpenseForm'
 
-describe('ExpenseForm', () => {
+describe('TST-002 ExpenseForm', () => {
   it('exposes a labelled amount, category and date field', () => {
     render(<ExpenseForm onAdd={vi.fn()} />)
 
@@ -55,5 +56,15 @@ describe('ExpenseForm', () => {
     expect(onAdd).toHaveBeenCalledTimes(1)
     expect(onAdd).toHaveBeenCalledWith({ amount: 42.5, category: 'Food', date: '2026-11-10' })
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('TST-002 ties the offending field to its message via aria-describedby (RVW-052)', () => {
+    render(<ExpenseForm onAdd={vi.fn()} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(screen.getByRole('alert')).toHaveAttribute('id', 'form-error')
+    expect(screen.getByLabelText('Amount')).toHaveAttribute('aria-describedby', 'form-error')
+    expect(screen.getByLabelText('Date')).not.toHaveAttribute('aria-describedby')
   })
 })

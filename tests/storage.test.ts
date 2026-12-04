@@ -1,7 +1,7 @@
 // TST-007 — cookie persistence and load-time validation (validates REQ-007).
 // TASK-008 migrates the store from localStorage to a browser cookie (DEC-005).
 import type { ExpenseDraft } from '../src/expense'
-import { loadExpenses, saveExpenses, STORAGE_KEY } from '../src/storage'
+import { loadExpenses, saveExpenses, STORAGE_KEY, MAX_COOKIE_BYTES } from '../src/storage'
 
 const expenses: ExpenseDraft[] = [
   { amount: 42.5, category: 'Food', date: '2026-11-10' },
@@ -67,6 +67,8 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
         { id: 'zero-amount', amount: 0, category: 'Food', date: '2026-11-10' },
         { id: 'unknown-category', amount: 1, category: 'Rent', date: '2026-11-01' },
         { id: 'blank-date', amount: 1, category: 'Food', date: ' ' },
+        { id: '', amount: 1, category: 'Food', date: '2026-11-01' },
+        { id: 42, amount: 1, category: 'Food', date: '2026-11-01' },
         null,
       ]),
     )
@@ -108,11 +110,25 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
 
   // Values with cookie-unsafe characters must survive the encode/decode round-trip.
   it('TST-007 round-trips values containing spaces, commas and quotes', () => {
-    const tricky: ExpenseDraft[] = [{ amount: 1, category: 'Other', date: '2026-01-01' }]
+    const tricky: ExpenseDraft[] = [
+      { amount: 1, category: 'Other', date: '2026-01-01, "quoted"; spaced' },
+    ]
     saveExpenses(tricky)
 
     expect(rawCookie(STORAGE_KEY)).not.toBeNull()
     expect(loadExpenses()).toEqual(tricky)
+  })
+
+  // RVW-045 — the guard is byte-driven; 1e9-scale amounts inflate the payload but a few still fit.
+  it('TST-007 stores a few 1e9-scale amounts and round-trips them', () => {
+    const big: ExpenseDraft[] = Array.from({ length: 3 }, () => ({
+      amount: 1_000_000_000,
+      category: 'Other',
+      date: '2026-01-01',
+    }))
+
+    expect(saveExpenses(big).ok).toBe(true)
+    expect(loadExpenses()).toEqual(big)
   })
 
   // REQ-007 scenario 4 — capacity guard (DEC-005 / RVW-001 / SEC-003).
@@ -144,5 +160,32 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
     expect(rawCookie(STORAGE_KEY)).not.toBeNull()
     // …and the legacy key is cleared afterwards.
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
+  })
+
+  // RVW-025 — the browser measures the whole Set-Cookie string; the guard must leave
+  // room for the attribute suffix so a payload at the cap is not silently dropped.
+  it('TST-007 reserves attribute headroom under the 4096-byte cookie limit', () => {
+    const attributeSuffix = '; Path=/; SameSite=Strict; Max-Age=7776000; Secure'.length
+    expect(MAX_COOKIE_BYTES + attributeSuffix).toBeLessThanOrEqual(4096)
+  })
+
+  // The capacity guard is byte-driven: a payload at the byte cap is accepted, one
+  // byte over is refused. (RVW-010 — replaces a duplicate of the 200-row test.)
+  it('TST-007 accepts a payload at the byte cap and refuses one just over it', () => {    const row = (i: number) => ({
+      id: `id-${i}`,
+      amount: 1,
+      category: 'Food' as const,
+      date: '2026-01-01',
+    })
+    const bytes = (n: number) => `${STORAGE_KEY}=${encodeURIComponent(JSON.stringify(Array.from({ length: n }, (_, i) => row(i))))}`.length
+
+    let n = 1
+    while (bytes(n + 1) <= MAX_COOKIE_BYTES) n += 1
+
+    expect(saveExpenses(Array.from({ length: n }, (_, i) => row(i))).ok).toBe(true)
+
+    const refused = saveExpenses(Array.from({ length: n + 1 }, (_, i) => row(i)))
+    expect(refused.ok).toBe(false)
+    if (!refused.ok) expect(refused.reason).toBe('capacity')
   })
 })

@@ -3,10 +3,12 @@ import type { ExpenseDraft } from './expense'
 
 export const STORAGE_KEY = 'calcapp.expenses'
 
-// Browser cookies are capped at ~4 KB each (RFC 6265) and the browser silently
-// drops an over-long value. We stay under the cap and REFUSE to write rather
-// than let data disappear without a trace (DEC-005 / SEC-003 / RVW-001).
-export const MAX_COOKIE_BYTES = 4096
+// Browser cookies are capped at ~4 KB each (RFC 6265), measured across the whole
+// Set-Cookie string (name + value + attributes), and the browser silently drops an
+// over-long value. We budget the payload at 4096 minus 64 bytes of attribute headroom
+// (`; Path=/; SameSite=Strict; Max-Age=…[; Secure]`) and REFUSE to write rather than let
+// data disappear without a trace (DEC-005 / SEC-003 / RVW-001 / RVW-025).
+export const MAX_COOKIE_BYTES = 4096 - 64
 
 // Cookie lifetime: 90 days — durable across browser restarts (REQ-007) while
 // staying a bounded "short Max-Age" per DEC-005 / SEC-002 (RVW-003).

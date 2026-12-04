@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import ExpenseForm from '../ExpenseForm'
 import { isNearCapacity, loadExpenses, saveExpenses } from '../storage'
@@ -7,6 +7,13 @@ import type { ExpenseDraft } from '../expense'
 export default function AddExpense() {
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
+  const errorRef = useRef<HTMLParagraphElement>(null)
+
+  // Move focus to the save-failure alert so a keyboard/screen-reader user lands on it
+  // (RVW-052).
+  useEffect(() => {
+    if (error !== null) errorRef.current?.focus()
+  }, [error])
 
   const expenses = loadExpenses()
 
@@ -34,7 +41,11 @@ export default function AddExpense() {
           You are running out of space — delete some old expenses or the next one may not save.
         </p>
       )}
-      {error !== null && <p role="alert">{error}</p>}
+      {error !== null && (
+        <p role="alert" tabIndex={-1} ref={errorRef}>
+          {error}
+        </p>
+      )}
       <ExpenseForm onAdd={handleAdd} />
     </main>
   )

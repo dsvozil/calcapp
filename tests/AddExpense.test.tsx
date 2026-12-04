@@ -1,3 +1,4 @@
+// TST-002b — add flow end-to-end (validates REQ-002).
 import { StrictMode } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
@@ -15,7 +16,7 @@ function renderAddPage() {
   )
 }
 
-describe('add expense flow', () => {
+describe('TST-002b add expense flow', () => {
   it('stores the submitted expense once and returns to the dashboard', () => {
     renderAddPage()
 

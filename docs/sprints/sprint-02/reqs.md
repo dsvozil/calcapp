@@ -39,7 +39,17 @@ gse:
 | REQ-007 | Persistence and load-time validation | Must | TST-007, TST-007b, TST-011 |
 
 The full acceptance criteria for REQ-001..REQ-007 are unchanged from `sprint-01/reqs.md` and are
-the criteria the sprint-2 test strategy derives its tests from.
+the criteria the sprint-2 test strategy derives its tests from — **except REQ-004**, amended below.
+
+### REQ-004 amendment (sprint 2 — RVW-035)
+
+The display contract changed with **DEC-010**; REQ-004 now carries these acceptance criteria in
+addition to the sprint-1 ones:
+
+1. Given a **non-finite** amount, `formatAmount` renders the placeholder `'—'` (never throws).
+2. Given an amount **≥ 1e21**, `formatAmount` renders a plain decimal (never exponential).
+3. Given a sum **beyond `MAX_SAFE_INTEGER / 100`**, `monthTotal` returns the raw sum (which may be `±Infinity`).
+4. The **displayed total equals the sum of the displayed (cent-rounded) rows**.
 
 ### REQ-101 — Test coverage (Maintainability) — the sprint's governing NFR
 
@@ -48,10 +58,12 @@ the criteria the sprint-2 test strategy derives its tests from.
 - **Metric:** statement coverage of `src/`
 - **Target:** ≥ 90% statements (branch reported alongside)
 - **Measurement:** `npm run test:coverage` (Vitest v8); **threshold enforced in CI**
+- **Rationale:** Why — statement coverage is the maintainability signal for a single-developer, offline project with no external consumers; a floor makes "enough tests" objective rather than a feeling.
+- **Actor:** the developer.
 - **Priority:** Must
 - **Acceptance Criteria:**
   1. Given `npm run test:coverage`, then statements for `src/` are ≥ 90%.
-  2. Given the coverage report, then no `src/` file is absent from the table.
+  2. Given the coverage report, then no `src/` file is absent from the coverage map (the report lists every `src/` file).
   3. Given a coverage drop below 90%, then **CI fails** (threshold in `vite.config.ts`) — this sprint closes the RQ-001 / DEC-004 gap where CI only *reported*.
 - **Traces:** derives_from (TASK-006) | implements (sprint 2): **TASK-011** | tested_by (TST-008)
 
@@ -62,11 +74,13 @@ the criteria the sprint-2 test strategy derives its tests from.
 - **Type:** non-functional
 - **Category:** maintainability
 - **Description:** The project's test strategy must be a designed, approved document that classifies every test by level (unit / integration / acceptance / policy), enumerates its edge cases (including boundary amounts and large lists), and traces every `must` REQ to at least one test.
+- **Rationale:** Why — an approved, level-classified strategy makes test intent auditable and pins the edge-case envelope; without it (as in the sprint-1 retrofit) a green suite can still hide broken paths.
+- **Actor:** the developer.
 - **Priority:** Must
 - **Acceptance Criteria:**
   1. Given `docs/sprints/sprint-02/test-strategy.md`, then it is `status: approved` and every TST it declares is referenced by a test in `tests/`.
-  2. Given the strategy, then each of the 8 REQs is traced to at least one test with its level named.
-  3. Given the boundary edge cases (small/large/non-finite amounts, ~1000 items), then they are declared in the strategy and covered by assertions.
+  2. Given the strategy, then each of the eight carried-forward REQs (REQ-001..REQ-007, REQ-101) is traced to at least one test with its level named; REQ-102 is verified by the strategy's approval status and the deterministic TST-implementation check.
+  3. Given the boundary edge cases (small/large/non-finite amounts, large lists), then they are declared in the strategy and covered by assertions.
 - **Traces:** derives_from (PLN-002, GAP-06) | implements (sprint 2): **TASK-011** | tested_by (TST-008)
 
 ## Traceability Matrix
@@ -82,6 +96,22 @@ the criteria the sprint-2 test strategy derives its tests from.
 | REQ-007 | Must | TST-007, TST-007b, TST-011 | approved |
 | REQ-101 | Must | TST-008 | approved |
 | REQ-102 | Must | TST-008 | approved |
+
+## Quality Coverage Matrix
+
+_Results of the ISO 25010-inspired quality assurance checklist (REQS Step 7). **Carried forward from `sprint-01/reqs.md`** — no new NFRs were elicited this sprint; the rows are carried forward, with the **Maintainability** row updated for REQ-102 and coverage enforcement. (RVW-006 / RVW-051.)_
+
+| Quality Dimension | Covered? | Requirements | Gaps / Deferred |
+|-------------------|----------|--------------|-----------------|
+| Performance       | ✗        | —            | No performance NFR (offline, single-user — acknowledged acceptable for MVP) |
+| Security          | ✗        | —            | No security NFR (no server, no auth, no secrets — acknowledged acceptable) |
+| Reliability       | ◐        | REQ-007      | Data-integrity on corrupt storage covered; no uptime target (client-only — N/A) |
+| Usability         | ◐        | REQ-003      | Error messages + `aria-invalid` covered; no onboarding requirement |
+| Maintainability   | ✓        | REQ-101, REQ-102 | Coverage ≥ 90% target defined, measurable and now enforced; strategy fidelity required |
+| Accessibility     | ◐        | REQ-003      | Labelled fields + `aria-invalid`; full WCAG target not set (deferred) |
+| Compatibility     | ✗        | —            | No browser/platform matrix (deferred) |
+
+> **Re-entry trigger.** Re-evaluate Performance, Security and Accessibility NFRs if a server, authentication, or a bundle-size budget is introduced.
 
 ## Open Questions
 

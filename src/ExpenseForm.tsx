@@ -34,9 +34,19 @@ export default function ExpenseForm({ onAdd }: Props) {
     return error?.field === field ? ('true' as const) : undefined
   }
 
+  // Tie the offending field to its message so assistive tech reads the error with the
+  // field, not as a detached alert (RVW-052).
+  function ariaDescribedBy(field: ExpenseField) {
+    return error?.field === field ? 'form-error' : undefined
+  }
+
   return (
     <form onSubmit={handleSubmit}>
-      {error !== null && <p role="alert">{error.message}</p>}
+      {error !== null && (
+        <p id="form-error" role="alert">
+          {error.message}
+        </p>
+      )}
 
       <label>
         Amount
@@ -45,6 +55,7 @@ export default function ExpenseForm({ onAdd }: Props) {
           step="0.01"
           value={amount}
           aria-invalid={ariaInvalid('amount')}
+          aria-describedby={ariaDescribedBy('amount')}
           onChange={(event) => setAmount(event.target.value)}
         />
       </label>
@@ -54,6 +65,7 @@ export default function ExpenseForm({ onAdd }: Props) {
         <select
           value={category}
           aria-invalid={ariaInvalid('category')}
+          aria-describedby={ariaDescribedBy('category')}
           onChange={(event) => setCategory(event.target.value as Category)}
         >
           {CATEGORIES.map((name) => (
@@ -70,6 +82,7 @@ export default function ExpenseForm({ onAdd }: Props) {
           type="date"
           value={date}
           aria-invalid={ariaInvalid('date')}
+          aria-describedby={ariaDescribedBy('date')}
           onChange={(event) => setDate(event.target.value)}
         />
       </label>
