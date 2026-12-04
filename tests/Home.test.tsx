@@ -1,5 +1,5 @@
 // TST-004c / TST-005 / TST-006 — dashboard list, total, empty state, delete (validate REQ-004/005/006).
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import type { ExpenseDraft } from '../src/expense'
@@ -62,7 +62,7 @@ describe('TST-004c/005/006 dashboard', () => {
 
     renderDashboard()
 
-    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+    fireEvent.click(screen.getByRole('button', { name: /Delete.*Food/ }))
 
     const items = screen.getAllByRole('listitem')
     expect(items).toHaveLength(1)
@@ -82,7 +82,7 @@ describe('TST-004c/005/006 dashboard', () => {
 
     renderDashboard()
 
-    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+    fireEvent.click(screen.getByRole('button', { name: /Delete.*Food/ }))
 
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
@@ -119,6 +119,20 @@ describe('TST-004c/005/006 dashboard', () => {
     // The bare '—' is replaced by a legible, announced message.
     expect(screen.getByText(/Total unavailable/)).toBeInTheDocument()
     expect(screen.queryByText(/Total: —/)).not.toBeInTheDocument()
+  })
+
+  it('TST-006 gives each delete button a distinguishing accessible name (RVW-039)', () => {
+    const stored: StoredExpense[] = [
+      { id: 'a', amount: 42.5, category: 'Food', date: '2026-11-10' },
+      { id: 'b', amount: 7.5, category: 'Transport', date: '2026-11-05' },
+    ]
+    saveExpenses(stored)
+
+    renderDashboard()
+
+    // Each button's accessible name includes its row, so they are distinguishable.
+    expect(screen.getByRole('button', { name: /Delete.*42\.50 €.*Food/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Delete.*7\.50 €.*Transport/ })).toBeInTheDocument()
   })
 
   it('TST-004c caps the rendered list and notes the remainder (RVW-038)', () => {

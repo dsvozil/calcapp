@@ -56,14 +56,23 @@ export default function Home() {
             </p>
           )}
           <ul>
-            {newestFirst.slice(0, RENDER_LIMIT).map((expense) => (
-              <li key={expense.id}>
-                {formatAmount(expense.amount)} — {expense.category} — {expense.date}{' '}
-                <button type="button" onClick={() => handleDelete(expense.id)}>
-                  Delete
-                </button>
-              </li>
-            ))}
+            {newestFirst.slice(0, RENDER_LIMIT).map((expense, index) => {
+              const key = expense.id ?? index
+              return (
+                <li key={key}>
+                  <span id={`expense-${key}`}>
+                    {formatAmount(expense.amount)} — {expense.category} — {expense.date}
+                  </span>{' '}
+                  <button
+                    type="button"
+                    aria-labelledby={`delete-${key} expense-${key}`}
+                    onClick={() => handleDelete(expense.id)}
+                  >
+                    <span id={`delete-${key}`}>Delete</span>
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         </>
       )}
