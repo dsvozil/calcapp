@@ -13,17 +13,17 @@ pause_checkpoint: "checkpoint-2026-12-04-1045.yaml"  # filename of the active ch
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 8.7                           # Composite score 0-10 (mean of 8 dimensions) — /gse:deliver 2026-12-04
+  score: 8.9                           # Composite score 0-10 (mean of 8 dimensions) — /gse:health 2026-12-04
   dimensions:
-    requirements_coverage: 10          # all 9 REQs traced to tests
+    requirements_coverage: 10          # 9/9 REQs traced to tests
     test_pass_rate: 10                 # 104/104 passing (99.27% statements)
-    design_debt: 8                     # money.ts contract recorded in DEC-010 (design.md frozen)
-    review_findings: 10                # 0 HIGH/MEDIUM open; 1 LOW (RVW-054)
-    complexity_budget: 7               # 3/10 consumed (sprint 2, closed)
-    traceability: 9                    # all TASKs traced; TST-012 automates strategy fidelity
-    git_hygiene: 7.5                   # main clean + tagged; 6 branches; 1 unmerged docs branch
-    ai_integrity: 8                    # 2 self-observed findings (RVW-053/054); DA round 2 empty
-  last_computed: "2026-12-04T13:30:00Z"  # ISO 8601 timestamp
+    design_debt: 9                     # design.md frozen; money.ts contract lives in DEC-010
+    review_findings: 9.7               # 0 HIGH, 0 MEDIUM, 1 LOW open (RVW-054)
+    complexity_budget: 7               # 7/10 remaining (sprint closed, 3 consumed)
+    traceability: 10                   # all TASKs traced; TST-012 automates strategy fidelity
+    git_hygiene: 6.1                   # 6 stale/unmerged branches (sprint 1 / 0); main clean+tagged
+    ai_integrity: 9.2                  # 2 self-observed findings (RVW-053/054); 0 consecutive acceptances
+  last_computed: "2026-12-04T13:35:00Z"  # ISO 8601 timestamp
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.

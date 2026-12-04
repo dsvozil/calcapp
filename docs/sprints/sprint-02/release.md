@@ -58,7 +58,7 @@ _None — client-only app, no API or data-format change. Existing cookie/localSt
 | Test coverage | 99.27% statements (threshold 90, enforced) |
 | Tests passed | 104 / 104 (13 files) |
 | Review findings open | 1 LOW (RVW-054 — a commit-message count); 0 HIGH, 0 MEDIUM |
-| Health score | 8.7 / 10 |
+| Health score | 8.9 / 10 |
 | Security findings | 0 HIGH open |
 
 ## Known Issues

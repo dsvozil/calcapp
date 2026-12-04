@@ -15,3 +15,15 @@ history:
     git_hygiene: 7.5
     ai_integrity: 8
     note: "Delivered v0.1.0. Two structural zeros (budget consumed; 25 findings deferred to TASK-009). Calibration: budget 14 vs cap 10 — overage accepted twice."
+  - sprint: 2
+    date: "2026-12-04"
+    overall: 8.9
+    requirements_coverage: 10
+    test_pass_rate: 10
+    design_debt: 9
+    review_findings: 9.7
+    complexity_budget: 7
+    traceability: 10
+    git_hygiene: 6.1
+    ai_integrity: 9.2
+    note: "Delivered v0.1.1 (test-strategy redo). Both sprint-1 structural zeros resolved. git_hygiene declined (6 stale branches across sprints). 52 review findings over 2 rounds on a 3-pt task — findings_per_point 17.3."
