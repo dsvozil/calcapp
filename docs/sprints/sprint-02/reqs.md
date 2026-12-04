@@ -99,7 +99,7 @@ addition to the sprint-1 ones:
 
 ## Quality Coverage Matrix
 
-_Results of the ISO 25010-inspired quality assurance checklist (REQS Step 7). **Carried forward from `sprint-01/reqs.md`** — no new NFRs were elicited this sprint, so the rows are unchanged and remain valid for the same v0.1 codebase. (RVW-006.)_
+_Results of the ISO 25010-inspired quality assurance checklist (REQS Step 7). **Carried forward from `sprint-01/reqs.md`** — no new NFRs were elicited this sprint; the rows are carried forward, with the **Maintainability** row updated for REQ-102 and coverage enforcement. (RVW-006 / RVW-051.)_
 
 | Quality Dimension | Covered? | Requirements | Gaps / Deferred |
 |-------------------|----------|--------------|-----------------|
