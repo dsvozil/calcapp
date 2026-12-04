@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 import { configDefaults } from 'vitest/config'
 import react from '@vitejs/plugin-react'
-import { dirname, sep } from 'node:path'
+import { readFileSync, statSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // Node 25+ ships its own Web Storage: its empty `localStorage` hides jsdom's, so every test that
@@ -10,15 +11,35 @@ const nodeWebStorageOff = process.allowedNodeEnvironmentFlags.has('--no-experime
   ? ['--no-experimental-webstorage']
   : []
 
-// GSE-One works in `.worktrees/` (one folder per task): their tests are copies, not yours.
-// But when this config itself runs *inside* a worktree, its own sources live under
-// `.worktrees/` too, so only exclude that directory when we are not the worktree. Detect it
-// from the config's own location, not the cwd (which a `--root` or IDE runner can change) — RVW-009.
+// GSE-One works in a worktree dir (one folder per task): their tests are copies, not yours.
+// Detect *exactly* whether this config runs inside a linked worktree — a worktree has `.git`
+// as a FILE (a pointer), the main checkout has `.git` as a directory. Symlink- and
+// path-independent, unlike a path-segment heuristic (RVW-009 / RVW-042).
 const configDir = dirname(fileURLToPath(import.meta.url))
-const inWorktree = configDir.split(sep).includes('.worktrees')
+
+function isWorktree(dir: string): boolean {
+  try {
+    return statSync(join(dir, '.git')).isFile()
+  } catch {
+    return false
+  }
+}
+
+// The worktree dir name is configurable (.gse/config.yaml → git.worktree_dir); read it rather
+// than hardcoding `.worktrees` (RVW-042).
+function worktreeDir(): string {
+  try {
+    const cfg = readFileSync(join(configDir, '.gse/config.yaml'), 'utf8')
+    const match = cfg.match(/^\s*worktree_dir:\s*(\S+)/m)
+    return match ? match[1].replace(/^["']|["']$/g, '') : '.worktrees'
+  } catch {
+    return '.worktrees'
+  }
+}
+
 const notYourCode = [
   ...configDefaults.exclude,
-  ...(inWorktree ? [] : ['.worktrees/**']),
+  ...(isWorktree(configDir) ? [] : [`${worktreeDir()}/**`]),
   '.gse-sandbox/**',
 ]
 
