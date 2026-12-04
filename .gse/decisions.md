@@ -170,9 +170,9 @@ Each DEC-NNN entry follows this canonical structure. The `sprint:` field is REQU
 - **Type:** behavioral
 - **Tier:** Gate
 - **Date:** 2026-12-04
-- **Decision:** Add `test.coverage.thresholds.statements: 90` to `vite.config.ts`, closing the RQ-001 gap that DEC-004 had accepted as-is (RVW-013).
+- **Decision:** Add `test.coverage.thresholds.statements: 90` to `vite.config.ts`, closing the **RQ-001** gap that DEC-004 had accepted as-is (RVW-013). This supersedes DEC-004 for **RQ-001 only** — DEC-004 also accepted RQ-002 (REQ-003 AC2 omits the off-list-category rejection), which is now covered by a test (`expense.test.ts` "rejects a category outside the fixed list") though REQ-003's text remains unamended (RVW-049).
 - **Context:** DEC-004 accepted RQ-001 (CI reported but did not gate the 90% target) and *excluded* exactly this change to keep sprint 1's scope fixed. Sprint 2's governing NFR REQ-101 AC3 makes enforcement the goal.
 - **Options considered:** (1) close the gap now via the threshold [chosen]; (2) keep reporting only [rejected — leaves REQ-101's claim unenforced]; (3) Discuss.
 - **Rationale:** A green CI that does not fail below the target is a false signal; the config change is one line and the stack stays pinned.
 - **Consequences (P8):** *Now* — CI fails below 90% statements; the target is verifiable. *3 months* — an unrelated drop blocks CI until addressed (intended). *1 year* — guardrail normal. Reversibility: low cost.
-- **Traces:** derives_from: [RVW-013, DEC-004, REQ-101] | supersedes: [DEC-004]
+- **Traces:** derives_from: [RVW-013, DEC-004, REQ-101] | supersedes: [DEC-004 (RQ-001 only)]
