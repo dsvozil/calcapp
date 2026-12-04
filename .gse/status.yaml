@@ -544,8 +544,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 2
     summarized: false
 
-last_activity: "/gse:fix"              # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T10:45:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:tests"            # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T12:42:13Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -571,13 +571,21 @@ activity_history:                      # per-sprint activity log (reset at sprin
     completed_at: "2026-12-04T10:45:00Z"
     sprint: 2
     notes: "All 22 findings cleared. money.ts non-throwing + bounded rounding (RVW-002/003/005/015); TST-007b/008/011 wired (RVW-001); location-derived worktree exclude (RVW-009); DEC-010/011. 75/75 green, 98.36% coverage. TASK-011 → done."
+  - activity: /gse:review
+    completed_at: "2026-12-04T12:40:00Z"
+    sprint: 2
+    notes: "Round 2 (post-fix, very detailed): 6 perspectives + DA (DA returned empty). 30 findings — 2 HIGH, 15 MED, 13 LOW. Round-1 fix verdict: 16 fixed, 5 partial, 1 not fixed — 'all 22 fixed' OVERSTATED. TASK-011 → fixing again."
+  - activity: /gse:tests
+    completed_at: "2026-12-04T12:42:13Z"
+    sprint: 2
+    notes: "Strategy revision 2 (docs/sprints/sprint-02/test-strategy.md, status: draft): corrected pyramid claim, level taxonomy (+Meta), TST-008 section, REQ-102 trace, bound case, counts, decision links. Added TST-012 (tests/strategy.test.ts) → 93/93 green."
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
 task_status_snapshot: {TASK-011: done}  # after /gse:fix (2026-12-04)
 
 # Review findings counter (used by hooks)
-review_findings_open: 0
+review_findings_open: 14
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
 # Capped at last 20 entries; older entries are summarized per audit.md Step 6.
