@@ -88,10 +88,10 @@ items:
     github_issue: null
     test_evidence:
       status: pass
-      campaign_ref: docs/sprints/sprint-02/test-reports/campaign-001.md
-      timestamp: "2026-12-04T10:11:56Z"
+      campaign_ref: docs/sprints/sprint-02/test-reports/campaign-002.md
+      timestamp: "2026-12-04T13:21:18Z"
       pass_rate: 100
-      code_coverage: 98.33
-      summary: "69/69 tests pass; 98.33% statements (threshold 90 enforced)"
+      code_coverage: 99.27
+      summary: "104/104 tests pass; 99.27% statements (threshold 90 enforced)"
     created: "2026-12-04T09:25:42Z"
     updated: "2026-12-04T10:45:00Z"
