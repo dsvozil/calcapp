@@ -134,7 +134,7 @@ describe('TST-004c/005/006 dashboard', () => {
 
     renderDashboard()
 
-    fireEvent.click(screen.getByRole('button', { name: /Delete.*Food/ }))
+    fireEvent.click(screen.getAllByRole('button', { name: /Delete.*Food/ })[0])
 
     // The failure is surfaced and the list is unchanged (the delete did not persist).
     expect(screen.getByRole('alert')).toHaveTextContent(/almost full/i)
