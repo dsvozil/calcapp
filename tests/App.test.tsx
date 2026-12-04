@@ -1,7 +1,7 @@
 // TST-001 — navigation (validates REQ-001).
 import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import App, { routes } from '../src/App'
+import App, { routes, ErrorPage } from '../src/App'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -23,5 +23,21 @@ describe('TST-001 App navigation', () => {
     renderAt(path)
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('link', { name: 'Add Expense' })).toHaveAttribute('href', '/add')
+  })
+
+  it('TST-001 renders a legible error page when a route throws (RVW-041)', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    function Boom(): never {
+      throw new Error('boom')
+    }
+    const router = createMemoryRouter(
+      [{ path: '/', element: <Boom />, errorElement: <ErrorPage /> }],
+      { initialEntries: ['/'] },
+    )
+
+    render(<RouterProvider router={router} />)
+
+    expect(screen.getByRole('alert')).toHaveTextContent(/could not be displayed/i)
+    expect(screen.getByRole('link', { name: 'Back to dashboard' })).toHaveAttribute('href', '/')
   })
 })
