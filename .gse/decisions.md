@@ -141,7 +141,7 @@ Each DEC-NNN entry follows this canonical structure. The `sprint:` field is REQU
 - **Type:** architectural
 - **Tier:** Gate
 - **Date:** 2026-12-04
-- **Decision:** Amend the `money.ts` contract (RVW-003/004): `formatAmount` **never throws** — a non-finite amount renders the neutral placeholder `'—'`, and values ≥ 1e21 are expanded to plain decimal chosen by magnitude; `monthTotal` cent-rounds only while the scaled value stays a safe integer (`|total| ≤ ~9e13`) and returns the raw finite sum beyond.
+- **Decision:** Amend the `money.ts` contract (RVW-003/004): `formatAmount` **never throws** — a non-finite amount renders the neutral placeholder `'—'`, and values ≥ 1e21 are expanded to plain decimal chosen by magnitude; `monthTotal` cent-rounds only while the scaled value stays a safe integer (`|total| ≤ MAX_SAFE_INTEGER / 100 ≈ 9.007e13`) and returns the **raw sum** beyond — which is `±Infinity` when the *inputs* overflow; the display layer degrades a non-finite total to `'—'` (RVW-027).
 - **Context:** TASK-011's PRODUCE fixed two defects but, doing so, made `formatAmount` throw and `monthTotal` round beyond its exact range — captured in no design artefact because DESIGN was skipped (DEC-009) and flagged by the review (RVW-003 contract drift, RVW-004 untraced change, RVW-005 precision).
 - **Options considered:** (1) return a `Result` object [rejected — changes the call signature used in render]; (2) keep throwing + document [rejected — crashes the render, RVW-002]; (3) non-throwing placeholder + bounded rounding [chosen].
 - **Excluded alternative:** *Introduce a decimal library for exact money arithmetic* — credible long-term; excluded as a new dependency (needs learner agreement; AGENTS.md pins the stack) for a two-decimal display need.
