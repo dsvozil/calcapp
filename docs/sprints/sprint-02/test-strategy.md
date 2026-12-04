@@ -57,6 +57,8 @@ pure logic  (no DOM)                    React UI  (needs a DOM)
 | **Policy** | Static scan of the codebase's shape (no runtime). | `policy/*.test.ts` | the architecture rule holds |
 | **Meta** | Asserts a *build/CI configuration* property that has no runtime path. | `meta.test.ts` | the coverage gate is wired |
 
+> **Tie-break (RVW-050).** *Acceptance* is reserved for the **app-shell routing flows** — a page reached through the router and asserted as a user-visible outcome (`App.test.tsx`, `AddExpense.test.tsx`). A page-level test that mounts the routes but asserts a *page's* behaviour (list, total, capacity banner) is **Integration**: it proves the parts agree, not that the flow exists.
+
 ## Test Strategy
 
 - **Domain:** web (React 19 SPA, Vitest + Testing Library + jsdom)
