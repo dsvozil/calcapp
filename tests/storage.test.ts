@@ -145,4 +145,22 @@ describe('saveExpenses and loadExpenses (cookie-backed)', () => {
     // …and the legacy key is cleared afterwards.
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
   })
+
+  // ~1000 items is far over the ≈4 KB cap (which holds only a few dozen rows).
+  it('TST-007 refuses a ~1000-item list and keeps the previous value', () => {
+    saveExpenses(expenses)
+
+    const huge = Array.from({ length: 1000 }, (_, i) => ({
+      id: `id-${i}`,
+      amount: 1,
+      category: 'Food' as const,
+      date: '2026-01-01',
+    }))
+
+    const result = saveExpenses(huge)
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.reason).toBe('capacity')
+    expect(loadExpenses()).toEqual(expenses)
+  })
 })

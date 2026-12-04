@@ -1,3 +1,4 @@
+// TST-001 — navigation (validates REQ-001).
 import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import App, { routes } from '../src/App'

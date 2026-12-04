@@ -1,3 +1,4 @@
+// TST-002 — expense form (validates REQ-002).
 import { fireEvent, render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
 import ExpenseForm from '../src/ExpenseForm'

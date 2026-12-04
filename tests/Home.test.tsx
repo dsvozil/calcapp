@@ -1,3 +1,4 @@
+// TST-004c / TST-005 / TST-006 — dashboard list, total, empty state, delete (validate REQ-004/005/006).
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'

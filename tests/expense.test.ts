@@ -1,3 +1,4 @@
+// TST-003 — expense validation (validates REQ-003).
 import { CATEGORIES, validateExpense } from '../src/expense'
 
 describe('CATEGORIES', () => {
@@ -55,6 +56,22 @@ describe('validateExpense', () => {
 
   it('reports the first offending field, amount before category', () => {
     const result = validateExpense({ amount: 0, category: '', date: '' })
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.message).toMatch(/amount/i)
+  })
+
+  it.each([0.01, '0.01', 1_000_000_000, Number.MAX_SAFE_INTEGER])(
+    'TST-003 accepts the very small / very large amount %j',
+    (amount) => {
+      const result = validateExpense({ amount, category: 'Food', date: '2026-11-10' })
+
+      expect(result.ok).toBe(true)
+    },
+  )
+
+  it.each([Infinity, -Infinity, NaN])('TST-003 rejects the non-finite amount %j', (amount) => {
+    const result = validateExpense({ amount, category: 'Food', date: '2026-11-10' })
 
     expect(result.ok).toBe(false)
     if (!result.ok) expect(result.message).toMatch(/amount/i)
