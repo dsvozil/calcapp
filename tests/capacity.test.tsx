@@ -1,10 +1,10 @@
-// TST-007 — capacity warning UI (validates REQ-007 AC4).
+// TST-007b — capacity warning UI (validates REQ-007 AC4).
 // RVW-005: the near-capacity banner and the save-failure alert must render.
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
 import type { ExpenseDraft } from '../src/expense'
-import { isNearCapacity, saveExpenses } from '../src/storage'
+import { isNearCapacity, saveExpenses, MAX_COOKIE_BYTES } from '../src/storage'
 
 const ROW: ExpenseDraft = { amount: 1, category: 'Other', date: '2026-01-01' }
 
@@ -32,7 +32,7 @@ function submitExpense() {
 }
 
 describe('capacity warning (REQ-007 AC4)', () => {
-  it('TST-007 shows the advisory banner on /add when near capacity', () => {
+  it('TST-007b shows the advisory banner on /add when near capacity', () => {
     const seeded = fillTo(3800)
     expect(isNearCapacity(seeded)).toBe(true)
     saveExpenses(seeded)
@@ -42,7 +42,7 @@ describe('capacity warning (REQ-007 AC4)', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/running out of space/i)
   })
 
-  it('TST-007 shows the advisory banner on the dashboard when near capacity', () => {
+  it('TST-007b shows the advisory banner on the dashboard when near capacity', () => {
     saveExpenses(fillTo(3800))
 
     renderAt('/')
@@ -50,7 +50,7 @@ describe('capacity warning (REQ-007 AC4)', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/running out of space/i)
   })
 
-  it('TST-007 shows no banner for a small payload', () => {
+  it('TST-007b shows no banner for a small payload', () => {
     saveExpenses([ROW])
 
     renderAt('/add')
@@ -58,8 +58,9 @@ describe('capacity warning (REQ-007 AC4)', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
-  it('TST-007 stays on /add and shows an alert when the save would exceed capacity', () => {
-    saveExpenses(fillTo(4080))
+  it('TST-007b stays on /add and shows an alert when the save would exceed capacity', () => {
+    // Fill to the guard's cap, so adding one more row trips it (RVW-025 — cap is no longer 4096).
+    saveExpenses(fillTo(MAX_COOKIE_BYTES))
 
     renderAt('/add')
     submitExpense()
@@ -67,5 +68,7 @@ describe('capacity warning (REQ-007 AC4)', () => {
     // Not navigated away — the failure is surfaced, not swallowed.
     expect(screen.getByRole('heading', { name: 'Add Expense' })).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent(/almost full/i)
+    // Focus moves to the alert so a keyboard/screen-reader user lands on it (RVW-052).
+    expect(screen.getByRole('alert')).toHaveFocus()
   })
 })
