@@ -57,4 +57,14 @@ describe('TST-002 ExpenseForm', () => {
     expect(onAdd).toHaveBeenCalledWith({ amount: 42.5, category: 'Food', date: '2026-11-10' })
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
+
+  it('TST-002 ties the offending field to its message via aria-describedby (RVW-052)', () => {
+    render(<ExpenseForm onAdd={vi.fn()} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(screen.getByRole('alert')).toHaveAttribute('id', 'form-error')
+    expect(screen.getByLabelText('Amount')).toHaveAttribute('aria-describedby', 'form-error')
+    expect(screen.getByLabelText('Date')).not.toHaveAttribute('aria-describedby')
+  })
 })

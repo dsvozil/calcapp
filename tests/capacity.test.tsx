@@ -68,5 +68,7 @@ describe('capacity warning (REQ-007 AC4)', () => {
     // Not navigated away — the failure is surfaced, not swallowed.
     expect(screen.getByRole('heading', { name: 'Add Expense' })).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent(/almost full/i)
+    // Focus moves to the alert so a keyboard/screen-reader user lands on it (RVW-052).
+    expect(screen.getByRole('alert')).toHaveFocus()
   })
 })
