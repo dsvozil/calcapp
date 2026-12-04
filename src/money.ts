@@ -24,9 +24,10 @@ export function monthTotal(expenses: readonly ExpenseDraft[], month: string): nu
     .reduce((sum, expense) => sum + expense.amount, 0)
 
   // Round to cents for display. `Math.round(total * 100)` is exact only while the
-  // result stays a safe integer (|total| <= ~9e13); above that — or on overflow to
-  // Infinity — keep the raw finite sum rather than introduce error or a
-  // non-finite value (RVW-002 / RVW-005).
+  // result stays a safe integer (|total| <= MAX_SAFE_INTEGER / 100 ≈ 9.007e13). Beyond
+  // that, return the raw sum unchanged rather than a rounded-wrong value. The raw sum is
+  // ±Infinity when the *inputs* overflow — callers must format it via formatAmount, which
+  // degrades a non-finite value to the placeholder (RVW-002 / RVW-005 / RVW-027).
   const cents = Math.round(total * 100)
   return Number.isSafeInteger(cents) ? cents / 100 : total
 }
